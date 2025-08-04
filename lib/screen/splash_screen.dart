@@ -1,3 +1,4 @@
+import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/utils/export_files.dart';
 
 
@@ -15,10 +16,11 @@ class _SplashScreenState extends State<SplashScreen> {
 
 
   _buildNavigator () {
-    context.go(RoutePath.slidingOnBoardingScreen);
-    // context.go(RoutePath.homePage);
-    // Future.delayed(const Duration(seconds: 3),() => {context.go(RoutePath.onBoardingScreen)});
-    // Future.delayed(const Duration(seconds: 3),() => {context.go(RoutePath.choosePlanScreen)});
+    // if(StorageHelper().getIsLogin() == true){
+    //   context.go(RoutePath.homePage);
+    // }else {
+      context.go(RoutePath.slidingOnBoardingScreen);
+    // }
   }
 
 

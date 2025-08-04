@@ -24,7 +24,7 @@ class CommonButton extends StatelessWidget {
       child: Tooltip(
         message: toolTipMessage ?? "",
         child: Container(
-          height: height??DimensHelper.dimens_44,
+          height: height??DimensHelper.dimens_50,
           width: width??double.infinity,
           alignment: Alignment.center,
           margin: buttonMargin ?? EdgeInsets.zero,

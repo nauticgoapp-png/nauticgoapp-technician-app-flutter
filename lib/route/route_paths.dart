@@ -6,6 +6,9 @@ class RoutePath {
   static const String slidingOnBoardingScreen = '/slidingOnBoardingScreen';
   static const String loginScreen = '/loginScreen';
   static const String forgotScreen = '/forgotScreen';
+  static const String verificationEmailScreen = '/verificationEmailScreen';
+  static const String recoverPasswordScreen = '/RecoverPasswordScreen';
+
   ///pages tickets--------
   static const String ticketPage = '/TicketPage';
   static const String ticketViewDetail = '/TicketViewDetail';

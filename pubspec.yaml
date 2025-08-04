@@ -17,6 +17,7 @@ dependencies:
   go_router: ^15.1.2    #----route_management
   sizer: ^3.0.4    #----ui_responsive_management
   dio: ^5.8.0+1         #-----https_and_http_network_calling
+  http: ^1.4.0         #-----https_and_http_network_calling
   freezed_annotation:
   json_annotation: ^4.9.0
   flutter_svg: ^2.1.0   # ---- svg image handling
@@ -28,6 +29,10 @@ dependencies:
   flutter_rating_bar: ^4.0.1  # ------ for star rating
   file_picker: ^10.2.0 #--- for pick files and attachments
   intl:
+  device_info_plus: ^11.5.0 #-----for device information .
+  package_info_plus: ^8.3.0  #-----for app information .
+  connectivity_wrapper:
+  delightful_toast: #--- toast bar --------
 
 dev_dependencies:
   freezed:  #-----freeze_model_cubits

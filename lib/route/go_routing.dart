@@ -1,17 +1,21 @@
 import 'package:technician/cubits/chat_cubit/chat_cubit.dart';
 import 'package:technician/cubits/service_status_cubit/service_status_cubit.dart';
 import 'package:technician/cubits/setting_cubit/change_password/change_password_cubit.dart';
+import 'package:technician/main.dart';
 import 'package:technician/route/route_animation.dart';
+import 'package:technician/screen/auths/email_verification_screen.dart';
 import 'package:technician/screen/chat/chat_screen.dart';
 import 'package:technician/screen/chat/client_chat.dart';
 import 'package:technician/screen/settings/contact_admin/contact_admin_view.dart';
 import 'package:technician/screen/settings/settings_screen.dart';
+import '../cubits/auth_cubit/login/login_cubit.dart';
 import '../cubits/contact_support_cubit/contact_support_cubit.dart';
 import '../cubits/new_invoice_cubit/new_invoice_cubit.dart';
 import '../cubits/service_history_cubit/service_history_cubit.dart';
 import '../cubits/setting_cubit/availablity_cubit/availablity_cubit.dart';
 import '../cubits/setting_cubit/notification_setting_cubit/notification_setting_cubit.dart';
-import '../screen/auths/forgot_password_screen.dart';
+import '../screen/auths/forgot_password/forgot_password_screen.dart';
+import '../screen/auths/forgot_password/recover_password_screen.dart';
 import '../screen/auths/login_screen.dart';
 import '../screen/dashboard/dashboard_screen.dart';
 import '../screen/home/home_screen.dart';
@@ -41,6 +45,7 @@ import '../utils/export_files.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: RoutePath.splash,
+  navigatorKey: navigatorKey,
   routes: [
 
     /// 🌊 Splash Screen - Start of App
@@ -72,7 +77,10 @@ final GoRouter appRouter = GoRouter(
           RouterTransitionFactory.getTransitionPage(
             context: context,
             state: state,
-            child: const LoginScreen(),
+            child: BlocProvider(
+              create: (context) => LoginCubit(),
+              child: const LoginScreen(),
+            ),
             type: 'slideBottom',
           ),
     ),
@@ -89,6 +97,37 @@ final GoRouter appRouter = GoRouter(
           ),
     ),
 
+
+
+    GoRoute(
+      path: RoutePath.verificationEmailScreen,
+      name: RoutePath.verificationEmailScreen,
+      pageBuilder: (context, state) {
+        final email = state.uri.queryParameters['email'];
+        final type = state.uri.queryParameters['type'];
+        return RouterTransitionFactory.getTransitionPage(
+          context: context,
+          state: state,
+          child: VerificationEmailScreen(email: email, type: type),
+          type: 'slide',
+        );
+      },
+    ),
+
+    GoRoute(
+      path: RoutePath.recoverPasswordScreen,
+      name: RoutePath.recoverPasswordScreen,
+      pageBuilder: (context, state) {
+        final email = state.uri.queryParameters['email'];
+        return RouterTransitionFactory.getTransitionPage(
+          context: context,
+          state: state,
+          child: RecoverPasswordScreen(email: email),
+          type: 'slideBottom',
+        );
+      },
+
+    ),
 
     GoRoute(
       path: RoutePath.ticketViewDetail,
@@ -354,7 +393,7 @@ final GoRouter appRouter = GoRouter(
           state: state,
           child: BlocProvider(
             create: (context) => ContactSupportCubit(),
-            child: const  ContactAdminFormScreen(),
+            child: const ContactAdminFormScreen(),
           ),
           type: 'slide',
         );

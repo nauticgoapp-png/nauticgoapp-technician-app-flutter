@@ -169,15 +169,15 @@ class _EmailTextFieldState extends State<EmailTextField> {
       onFieldSubmitted: (String v){
         FocusScope.of(context).requestFocus(widget.nextFocus);
       },
-      // validator: (val) {
-      //   if (val!.isEmpty) {
-      //     return AppString.pleaseEnterEmail;
-      //   } else if (!val.contains('@') && !val.contains('.com')){
-      //     return AppString.enterValidEmail;
-      //   }else{
-      //     return null;
-      //   }
-      // },
+      validator: (val) {
+        if (val!.isEmpty) {
+          return AppString.enterEmailAddress;
+        } else if (!val.contains('@') && !val.contains('.com')){
+          return AppString.enterValidEmailAddress;
+        }else{
+          return null;
+        }
+      },
     );
   }
 }

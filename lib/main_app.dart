@@ -3,6 +3,7 @@ import 'package:technician/route/go_routing.dart';
 import 'cubits/dashboard_cubit/dashboard_cubit.dart';
 import 'cubits/register_cubit/register_cubit.dart';
 import 'data/app_theme.dart';
+import 'main.dart';
 import 'utils/export_files.dart';
 
 class MyApp extends StatelessWidget {
@@ -35,6 +36,7 @@ class MyApp extends StatelessWidget {
                     debugShowCheckedModeBanner: false,
                     theme: buildTheme(),
                     routerConfig: appRouter,
+                     scaffoldMessengerKey: snackbarKey,
                   ),
                 ),
               );

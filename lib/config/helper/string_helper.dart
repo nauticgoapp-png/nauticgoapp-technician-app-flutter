@@ -6,6 +6,7 @@ class AppString {
   static const String next  = "Next";
   static const String updatedProfile  = "Update Profile";
   static const String signIn  = "Sign in";
+  static const String connectYourInternet = 'Please check you\'r internet connection';
   static const String createAccount  = "Create Account";
   static const String rememberMe  = "Remember Me";
   static const String forgotPass  = "Forgot Password?";
@@ -22,6 +23,19 @@ class AppString {
   static const String  submitRating = "Submit Rating";
   static const String reportIssue = "Report an Issue";
   static const String triggerSOSNow = "Trigger SOS Now";
+  static const String updatedPassword = "update Password";
+  static const String resendCode  = 'Resend Code';
+  static const String enter6DigitOtp = 'Please enter 6 digit otp';
+  static const String dontHaveCode  = 'Didn’t receive a Code? ';
+  static const String VerifyOTP  = 'VERIFY OTP';
+
+
+
+  //---------
+
+  static const String setNewPassword  = 'Set New Password';
+  static const String setNewPasswordSub  = 'Create a strong new password for your account.';
+
 
 
 
@@ -138,6 +152,7 @@ class AppString {
 
 
   static const String enterEmailAddress = "Enter Email Address";
+  static const String enterValidEmailAddress = "Enter Valid Email";
   static const String enterPhoneNumber = "Enter your phone number";
   static const String pleaseEnterPhoneNumber = "Please enter phone number";
   static const String enterConfirmNewPassword = "Confirm new password";
@@ -396,6 +411,7 @@ static String assignedJobs = 'Assigned Jobs';
 
 
   static const String shareResetLink  = "SEND RESET LINK";
+  static const String sendOtp  = "Send OTP";
   static const String resetPassword  = "Reset Password";
   static const String resetPasswordSub  = "We’ll send you a reset link";
   static const String passwordChange  = "Password Changed";

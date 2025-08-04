@@ -12,11 +12,12 @@ abstract class AppEnvironment {
     switch (env){
 
       case Environment.prod:
-        baseUrl = 'https://text.com';
+        baseUrl = 'https://nauticgo-api.alcax.com';
         break;
 
       case Environment.dev:
-        baseUrl = 'https://text.com';
+        baseUrl = 'https://nauticgo-api.alcax.com';
+        // baseUrl = 'https://845539fb215d.ngrok-free.app/api/v1';
         break;
 
       default:

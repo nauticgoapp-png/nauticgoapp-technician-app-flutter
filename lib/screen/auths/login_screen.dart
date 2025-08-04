@@ -1,3 +1,8 @@
+import 'package:technician/common%20/scaffold_toster.dart';
+import 'package:technician/config/helper/storage_helper.dart';
+import 'package:technician/cubits/auth_cubit/login/login_cubit.dart';
+import 'package:technician/main.dart';
+import 'package:technician/utils/toast_message.dart';
 import '../../utils/export_files.dart';
 import '../../widget/text_fiels.dart';
 
@@ -11,203 +16,210 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
 
 
-  @override
-  void initState() {
-    super.initState();
-    emailFocusNode.addListener(() {if (mounted) {setState(() {});}});
-    passwordFocusNode.addListener(() {if (mounted) {setState(() {});}});
-  }
-
-
-
   final TextEditingController emailController = TextEditingController();
   final FocusNode emailFocusNode = FocusNode();
   final TextEditingController passwordController = TextEditingController();
   final FocusNode passwordFocusNode = FocusNode();
 
-
-  bool rememberMe = false;
-
-  void toggleRememberMe() {
-    setState(() {
-      rememberMe = !rememberMe;
-    });
-  }
+  final formKey = GlobalKey<FormState>();
 
 
-
-  final _formKey = GlobalKey<FormState>();
-
-
-
-  @override
-  void dispose() {
-    if (mounted) {
-      emailFocusNode.dispose();
-      passwordFocusNode.dispose();
-    }
-    super.dispose();
-  }
-
-
+  // @override
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: _buildMain(),
       ),
       // bottomNavigationBar: updateButton(),
     );
-
   }
 
   //------build_main_screen--------
+  _buildMain() {
+    // return BlocBuilder<LoginCubit, LoginState>(
+    //   builder: (context, state) {
+    //     LoginCubit cubit = context.read<LoginCubit>();
+        return Form(
+            key: formKey,
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  const Align(
+                      alignment: Alignment.topLeft,
+                      child: BackButtonWidget()),
 
-  _buildMain(){
-    return Form(
-        key: _formKey,
-        child: SingleChildScrollView(
-          child: Column(
-            // crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+                  vGap(2.0.h),
+                  customAssetImage(
+                      imgName: AppImages.appLogo,
+                      height: 8.0.h
+                  ),
+                  vGap(2.0.h),
 
-             const Align(
-                  alignment: Alignment.topLeft,
-                  child: BackButtonWidget()),
+                  Text(AppString.loginTitle,
+                    style: AppTextStyles().nunitoSansTextStyle(
+                        fontSize: FontHelper.size_18,
+                        fontWeight: FontWeight.w700,
+                        color: ColorHelper.goldColor),),
 
-              vGap(2.0.h),
-              customAssetImage(
-                imgName: AppImages.appLogo,
-                height: 8.0.h
+                  Text(AppString.loginTitleSub, style: AppTextStyles().nunitoSansTextStyle(
+                      fontSize: FontHelper.size_16,
+                      fontWeight: FontWeight.w400,
+                      color: ColorHelper.primaryColor),),
+
+                  vGap(4.0.h),
+
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(AppString.emailAddress,
+                        style: TextStyle(
+                            fontSize: FontHelper.size_14,
+                            color: ColorHelper.primaryColor)),
+                  ),
+
+
+                  vGap(2.0.h),
+
+                  EmailTextField(
+                    readOnly: false,
+                    controller: emailController,
+                    currentFocus: emailFocusNode,
+                    nextFocus: passwordFocusNode,
+                  ),
+
+                  vGap(2.0.h),
+
+
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(AppString.password, style: TextStyle(
+                        fontSize: FontHelper.size_14,
+                        color: ColorHelper.primaryColor)),
+                  ),
+
+                  vGap(2.0.h),
+
+                  PasswordTextField(controller:passwordController,
+                      currentFocus: passwordFocusNode,
+                      nextFocus: emailFocusNode,
+                      hintText: AppString.pleaseEnterPassword
+                  ),
+
+                  vGap(2.0.h),
+
+                  _buildRememberMe(),
+
+                  vGap(8.0.h),
+
+                  _loginButton()
+
+                ],
               ),
-              vGap(2.0.h),
-
-              Text(AppString.loginTitle,
-                style: AppTextStyles().nunitoSansTextStyle(
-                  fontSize: FontHelper.size_18,
-                  fontWeight: FontWeight.w700,
-                  color: ColorHelper.goldColor),),
-
-              Text(AppString.loginTitleSub,style: AppTextStyles().nunitoSansTextStyle(
-                  fontSize: FontHelper.size_16,
-                  fontWeight: FontWeight.w400,
-                  color: ColorHelper.primaryColor),),
-
-              vGap(4.0.h),
-
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Text(AppString.emailAddress,style: TextStyle(
-                    fontSize: FontHelper.size_14,
-                    color: ColorHelper.primaryColor)),
-              ),
-
-
-
-              vGap(2.0.h),
-
-              EmailTextField(
-                readOnly: false,
-                controller: emailController,
-                currentFocus: emailFocusNode,
-                nextFocus:  passwordFocusNode,
-              ),
-
-              vGap(2.0.h),
-
-
-              const Align(
-                 alignment: Alignment.centerLeft,
-                 child: Text(AppString.password,style: TextStyle(
-                    fontSize: FontHelper.size_14,
-                    color: ColorHelper.primaryColor)),
-               ),
-
-              vGap(2.0.h),
-
-              PasswordTextField(controller: passwordController,
-                  currentFocus: passwordFocusNode,
-                  hintText: AppString.pleaseEnterPassword,
-                  nextFocus: emailFocusNode),
-
-              vGap(2.0.h),
-
-              _buildRememberMe(),
-              vGap(8.0.h),
-
-              CommonButton(
-                bgColor: ColorHelper.primaryColor,
-                onPress: () => context.go(RoutePath.homePage),
-                // => context.pushNamed(RoutePath.verificationEmailScreen),
-                buttonText: AppString.logIn,
-              ),
-            ],
-          ),
+            )
         )
-    ).paddingAll(DimensHelper.dimens_30);
+    //     ;
+    //   },
+    // )
+        .paddingAll(DimensHelper.dimens_30);
   }
 
 
 
-/* -----remember me button-------- */
 
-  _buildRememberMe(){
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        GestureDetector(
-          onTap: toggleRememberMe,
-          child: Row(
-            children: [
-              hGap(6.0),
-              Container(
-                height: DimensHelper.dimens_20,
-                width: DimensHelper.dimens_20,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4),
-                  color: rememberMe
-                      ? ColorHelper.primaryColor
-                      : Colors.transparent,
-                  border: Border.all(
-                    color: rememberMe
-                        ? ColorHelper.primaryColor
-                        : ColorHelper.greyColor,
-                    width: 1.5,
-                  ),
-                ),
-                child: rememberMe
-                    ? const Icon(
-                  Icons.check,
-                  size: 14,
-                  color: ColorHelper.whiteColor,
-                )
-                    : const SizedBox(),
-              ),
-              hGap(8.0),
-              Text(
-                  AppString.rememberMe,style: AppTextStyles().nunitoSansTextStyle(
-                  fontSize: FontHelper.size_14,
-                  fontWeight: FontWeight.w600,
-                  color: ColorHelper.greyColor)),
-            ],
-          ),
-        ),
-        GestureDetector(
-          onTap: ()  => context.pushNamed(RoutePath.forgotScreen),
-          child: Text(
-              AppString.forgotPass,
-              style: AppTextStyles().nunitoSansTextStyle(
-                  fontSize: FontHelper.size_14,
-                  fontWeight: FontWeight.w700,
-                  color: ColorHelper.goldColor)),
-        ),
-      ],
+  //-------login handler -------
+  _loginButton() {
+    return BlocProvider(
+      create: (context) => LoginCubit(),
+      child: BlocBuilder<LoginCubit, LoginState>(
+        builder: (context, state) {
+          if (state is LoginLoaded) {
+            // toastMessage(state.resData.message??'');
+            // context.go(RoutePath.homePage);
+          }
+          return CommonButton(
+              bgColor: ColorHelper.primaryColor,
+              onPress: () {
+                setState(() {});
+                if (formKey.currentState!.validate()) {
+                  context.read<LoginCubit>().loginApi(context: context,
+                      email: emailController.text,
+                      pass: passwordController.text
+                  );
+                }else{}
+              },
+              child:
+              state is LoginLoading ? fixSizeLoader() :
+              Text(AppString.logIn,
+                style: AppTextStyles().nunitoSansTextStyle(
+                    fontSize: FontHelper.size_16,
+                    fontWeight: FontWeight.w700,
+                    color: ColorHelper.whiteColor),
+              ));
+        },
+      ),
     );
   }
 
-
-
+/* -----remember me button-------- */
+  _buildRememberMe() {
+    return BlocBuilder<LoginCubit, LoginState>(
+      builder: (context, state) {
+        LoginCubit cubit = context.read<LoginCubit>();
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            GestureDetector(
+              onTap: cubit.toggleRememberMe,
+              child: Row(
+                children: [
+                  hGap(6.0),
+                  Container(
+                    height: DimensHelper.dimens_20,
+                    width: DimensHelper.dimens_20,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      color: cubit.rememberMe
+                          ? ColorHelper.primaryColor
+                          : Colors.transparent,
+                      border: Border.all(
+                        color: cubit.rememberMe
+                            ? ColorHelper.primaryColor
+                            : ColorHelper.greyColor,
+                        width: 1.5,
+                      ),
+                    ),
+                    child: cubit.rememberMe
+                        ? const Icon(
+                      Icons.check,
+                      size: 14,
+                      color: ColorHelper.whiteColor,
+                    )
+                        : const SizedBox(),
+                  ),
+                  hGap(8.0),
+                  Text(
+                      AppString.rememberMe, style: AppTextStyles().nunitoSansTextStyle(
+                      fontSize: FontHelper.size_14,
+                      fontWeight: FontWeight.w600,
+                      color: ColorHelper.greyColor)),
+                ],
+              ),
+            ),
+            GestureDetector(
+              onTap: () => context.pushNamed(RoutePath.forgotScreen),
+              child: Text(
+                  AppString.forgotPass,
+                  style: AppTextStyles().nunitoSansTextStyle(
+                      fontSize: FontHelper.size_14,
+                      fontWeight: FontWeight.w700,
+                      color: ColorHelper.goldColor)),
+            ),
+          ],
+        );
+      },
+    );
+  }
 }
 
 
