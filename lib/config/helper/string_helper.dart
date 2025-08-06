@@ -6,7 +6,7 @@ class AppString {
   static const String next  = "Next";
   static const String updatedProfile  = "Update Profile";
   static const String signIn  = "Sign in";
-  static const String connectYourInternet = 'Please check you\'r internet connection';
+  static const String connectYourInternet = 'Please check you\'r internet connection try after some time.';
   static const String createAccount  = "Create Account";
   static const String rememberMe  = "Remember Me";
   static const String forgotPass  = "Forgot Password?";
@@ -360,7 +360,7 @@ Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapi
   static const String settings = "Settings";
 
 static String todayTicket = 'Today Tickets';
-static String todayTicketSub = '3 Assigned';
+static String todayTicketSub = 'Assigned';
 
 static String unpaidInvoices = 'Unpaid Invoices';
 static String unpaidInvoicesSub = '€266.60';
@@ -417,6 +417,7 @@ static String assignedJobs = 'Assigned Jobs';
   static const String passwordChange  = "Password Changed";
   static const String passwordChangeSub  = "Congratulations, you’ve successfully changed your password.";
   static const String backToLogin  = "BACK TO LOGIN";
+  static const String passwordNotMatch  = "Please check passwords do not match";
 
   ///ticket page strings ---------
 

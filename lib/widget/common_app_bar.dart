@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import '../cubits/dashboard_cubit/dashboard_cubit.dart';
+import 'package:technician/logic/cubits/dashboard_cubit/dashboard_cubit.dart';
 import '../utils/export_files.dart';
 
 AppBar buildAppBar({required BuildContext context,

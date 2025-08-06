@@ -22,9 +22,18 @@ class ApiConstant {
   static String resendOtpEndPoint = '$apiBaseUrl$apiBaseVersionUrl/technician/auth/resend-otp';
   static String forgotPasswordEndPoint = '$apiBaseUrl$apiBaseVersionUrl/technician/auth/forget-password';
   static String logOutEndPoint = '$apiBaseUrl$apiBaseVersionUrl/technician/auth/logout';
-  static String changePasswordEndPoint = '$apiBaseUrl$apiBaseVersionUrl/technician/change-password';
+  static String changePasswordEndPoint = '$apiBaseUrl$apiBaseVersionUrl/technician/account-setting/change-password';
+
+  //------ setting api ----
+  static String staticEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/static-content/list';
+  static String staticPrivacyEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/static-content/list?type=privacy';
 
 
+  //-------dashboard api------
+  static String dashboardMatrixEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/jobs/dashboard-metrics';
+  static String dashboardAssignJobEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/jobs/dashboard-available';
+
+  static String assignTicketDetailsEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets/';
 
 
 

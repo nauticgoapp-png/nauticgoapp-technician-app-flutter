@@ -1,3 +1,5 @@
+import "package:technician/logic/cubits/auth_cubit/log_out/logout_cubit.dart";
+import "package:technician/logic/cubits/auth_cubit/log_out/logout_state.dart";
 import "package:technician/utils/export_files.dart";
 
 class LogoutSheet extends StatelessWidget {
@@ -37,21 +39,31 @@ class LogoutSheet extends StatelessWidget {
 
             Row(children: [
               Expanded(
-                child: CommonButton(
-                  bgColor: ColorHelper.whiteColor,
-                  borderColor: ColorHelper.goldColor,
-                  borderWidth: 1.0,
-                  onPress: () =>   context.go(RoutePath.slidingOnBoardingScreen),
-                  child: Text(AppString.yes,
-                    style: AppTextStyles().nunitoSansTextStyle(
-                        fontSize: FontHelper.size_18,
-                        fontWeight: FontWeight.bold,
-                        color: ColorHelper.goldColor),
+                child: BlocProvider(
+                  create: (context) => LogoutCubit(),
+                  child: BlocBuilder<LogoutCubit, LogoutState>(
+                    builder: (context, state) {
+                      return CommonButton(
+                        bgColor: ColorHelper.whiteColor,
+                        borderColor: ColorHelper.goldColor,
+                        borderWidth: 1.0,
+                        onPress: () {
+                          if(state is LogoutLoading){}
+                          else{context.read<LogoutCubit>().logoutApiCalling();}
+                        },
+                        child: state is LogoutLoading ? fixSizeLoader(color: ColorHelper.primaryColor)  :
+                        Text(AppString.yes,
+                          style: AppTextStyles().nunitoSansTextStyle(
+                              fontSize: FontHelper.size_18,
+                              fontWeight: FontWeight.bold,
+                              color: ColorHelper.goldColor),
+                        ),
+                      );
+                    },
                   ),
-                  // buttonText: AppString.goToDashboard,
-                
                 ),
               ),
+
               hGap(4.0.w),
               Expanded(
                 child: CommonButton(
@@ -62,14 +74,6 @@ class LogoutSheet extends StatelessWidget {
               ),
             ],),
 
-
-
-            // vGap(2.0.h),
-
-
-
-
-
             vGap(2.0.h)
           ],
         ),
@@ -77,6 +81,3 @@ class LogoutSheet extends StatelessWidget {
     );
   }
 }
-
-
-

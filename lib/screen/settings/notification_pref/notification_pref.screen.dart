@@ -1,4 +1,4 @@
-import 'package:technician/cubits/setting_cubit/notification_setting_cubit/notification_setting_cubit.dart';
+import 'package:technician/logic/cubits/setting_cubit/notification_setting_cubit/notification_setting_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 
 class NotificationPrefScreen extends StatelessWidget {

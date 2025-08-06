@@ -7,6 +7,7 @@ class AssignJobCard extends StatelessWidget {
   final String id;
   final String location;
   final VoidCallback onEdit;
+  final VoidCallback fallBack;
   final VoidCallback onDelete;
 
   const AssignJobCard({
@@ -17,6 +18,7 @@ class AssignJobCard extends StatelessWidget {
     required this.id,
     required this.location,
     required this.onEdit,
+    required this.fallBack,
     required this.onDelete,
   });
 
@@ -49,7 +51,8 @@ class AssignJobCard extends StatelessWidget {
                 ),
               ),
               GestureDetector(
-                onTap: () => context.pushNamed(RoutePath.ticketViewDetail),
+                onTap: fallBack ?? (){},
+                    // () => context.pushNamed(RoutePath.ticketViewDetail),
                 child: Row(
                   children:  [
                     Text(

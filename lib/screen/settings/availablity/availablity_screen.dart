@@ -1,4 +1,4 @@
-import 'package:technician/cubits/setting_cubit/availablity_cubit/availablity_cubit.dart';
+import 'package:technician/logic/cubits/setting_cubit/availablity_cubit/availablity_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 
 class AvailablityScreen extends StatelessWidget {

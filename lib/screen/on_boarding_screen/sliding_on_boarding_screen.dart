@@ -1,5 +1,6 @@
-import '../../utils/export_files.dart';
-
+import 'package:technician/logic/cubits/on_boarding_slider_cubit.dart';
+import 'package:technician/logic/cubits/on_boarding_slider_state.dart';
+import 'package:technician/utils/export_files.dart';
 class SlidingOnBoardingScreen extends StatelessWidget {
   const SlidingOnBoardingScreen({super.key});
 

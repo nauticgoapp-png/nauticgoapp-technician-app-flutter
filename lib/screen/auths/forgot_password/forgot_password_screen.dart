@@ -1,5 +1,4 @@
-import 'package:technician/cubits/auth_cubit/forgot_password/forgot_password_cubit.dart';
-
+import 'package:technician/logic/cubits/auth_cubit/forgot_password/forgot_password_cubit.dart';
 import '../../../utils/export_files.dart';
 import '../../../widget/text_fiels.dart';
 

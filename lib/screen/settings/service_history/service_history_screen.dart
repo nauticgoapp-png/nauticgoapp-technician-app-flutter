@@ -1,6 +1,6 @@
+import 'package:technician/logic/cubits/service_history_cubit/service_history_cubit.dart';
 import 'package:technician/screen/settings/payment_dispute/payment_disput.dart';
 import 'package:technician/utils/export_files.dart';
-import '../../../cubits/service_history_cubit/service_history_cubit.dart';
 
 class ServiceHistoryScreen extends StatelessWidget {
   const ServiceHistoryScreen({super.key});

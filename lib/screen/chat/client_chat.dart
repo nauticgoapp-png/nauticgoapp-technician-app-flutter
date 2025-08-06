@@ -1,4 +1,4 @@
-import 'package:technician/cubits/chat_cubit/chat_cubit.dart';
+import 'package:technician/logic/cubits/chat_cubit/chat_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/widget/text_fiels.dart';
 

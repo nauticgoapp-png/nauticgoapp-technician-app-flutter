@@ -1,4 +1,4 @@
-import 'package:technician/cubits/new_invoice_cubit/new_invoice_cubit.dart';
+import 'package:technician/logic/cubits/new_invoice_cubit/new_invoice_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/widget/text_fiels.dart';
 

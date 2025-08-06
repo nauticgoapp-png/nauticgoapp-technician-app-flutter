@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:technician/route/go_routing.dart';
-import 'cubits/dashboard_cubit/dashboard_cubit.dart';
-import 'cubits/register_cubit/register_cubit.dart';
 import 'data/app_theme.dart';
+import 'logic/cubits/dashboard_cubit/dashboard_cubit.dart';
+import 'logic/cubits/register_cubit/register_cubit.dart';
 import 'main.dart';
 import 'utils/export_files.dart';
 

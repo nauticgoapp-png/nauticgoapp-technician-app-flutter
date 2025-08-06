@@ -1,4 +1,4 @@
-import 'package:technician/cubits/service_status_cubit/service_status_cubit.dart';
+import 'package:technician/logic/cubits/service_status_cubit/service_status_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/widget/text_fiels.dart';
 

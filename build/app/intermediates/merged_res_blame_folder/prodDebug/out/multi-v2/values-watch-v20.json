@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.nauticgo.technician.app-mergeProdDebugResources-42:/values-watch-v20/values-watch-v20.xml",
+            "map": [
+                {
+                    "source": "/Users/ajaykumar/.gradle/caches/transforms-3/db00fe71b9593967bfc1f83c601cba9f/transformed/appcompat-1.1.0/res/values-watch-v20/values-watch-v20.xml",
+                    "from": {
+                        "startLines": "2,5,8",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,214,385",
+                        "endLines": "4,7,10",
+                        "endColumns": "12,12,12",
+                        "endOffsets": "209,380,553"
+                    }
+                }
+            ]
+        }
+    ]
+}

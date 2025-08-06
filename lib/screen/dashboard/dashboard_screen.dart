@@ -1,4 +1,4 @@
-import 'package:technician/cubits/dashboard_cubit/dashboard_cubit.dart';
+import 'package:technician/logic/cubits/dashboard_cubit/dashboard_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 
 class DashboardScreen extends StatelessWidget {

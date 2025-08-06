@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
-import 'package:technician/cubits/auth_cubit/resend_otp/resend_otp_cubit.dart';
-import 'package:technician/cubits/auth_cubit/verify_otp/verify_otp_cubit.dart';
+import 'package:technician/logic/cubits/auth_cubit/resend_otp/resend_otp_cubit.dart';
+import 'package:technician/logic/cubits/auth_cubit/verify_otp/verify_otp_cubit.dart';
 import 'package:technician/utils/toast_message.dart';
 import '../../utils/export_files.dart';
 import '../../widget/text_fiels.dart';

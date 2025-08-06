@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.nauticgo.technician.app-mergeProdDebugResources-42:/values-hdpi-v4/values-hdpi-v4.xml",
+            "map": [
+                {
+                    "source": "/Users/ajaykumar/.gradle/caches/transforms-3/db00fe71b9593967bfc1f83c601cba9f/transformed/appcompat-1.1.0/res/values-hdpi-v4/values-hdpi-v4.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "6",
+                        "endColumns": "13",
+                        "endOffsets": "327"
+                    }
+                }
+            ]
+        }
+    ]
+}

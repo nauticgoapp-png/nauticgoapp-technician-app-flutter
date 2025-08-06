@@ -16,11 +16,12 @@ class _SplashScreenState extends State<SplashScreen> {
 
 
   _buildNavigator () {
-    // if(StorageHelper().getIsLogin() == true){
-    //   context.go(RoutePath.homePage);
-    // }else {
+    if(StorageHelper().getIsLogin()) {
+      context.go(RoutePath.homePage);
+    }
+    else {
       context.go(RoutePath.slidingOnBoardingScreen);
-    // }
+    }
   }
 
 

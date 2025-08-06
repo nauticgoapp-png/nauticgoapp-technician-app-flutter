@@ -1,5 +1,4 @@
-
-import '../cubits/ticket_cubit/ticket_filter_cubit.dart';
+import '../logic/cubits/ticket_cubit/ticket_filter_cubit.dart';
 import '../utils/export_files.dart';
 import '../widget/calendar_widget.dart';
 

@@ -1,6 +1,15 @@
-import 'package:technician/cubits/chat_cubit/chat_cubit.dart';
-import 'package:technician/cubits/service_status_cubit/service_status_cubit.dart';
-import 'package:technician/cubits/setting_cubit/change_password/change_password_cubit.dart';
+import 'package:technician/logic/cubits/auth_cubit/login/login_cubit.dart';
+import 'package:technician/logic/cubits/chat_cubit/chat_cubit.dart';
+import 'package:technician/logic/cubits/contact_support_cubit/contact_support_cubit.dart';
+import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/assigned_job_cubit.dart';
+import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_cubit.dart';
+import 'package:technician/logic/cubits/new_invoice_cubit/new_invoice_cubit.dart';
+import 'package:technician/logic/cubits/service_history_cubit/service_history_cubit.dart';
+import 'package:technician/logic/cubits/service_status_cubit/service_status_cubit.dart';
+import 'package:technician/logic/cubits/setting_cubit/availablity_cubit/availablity_cubit.dart';
+import 'package:technician/logic/cubits/setting_cubit/notification_setting_cubit/notification_setting_cubit.dart';
+import 'package:technician/logic/cubits/setting_cubit/static_cubit/static_page_cubit.dart';
+import 'package:technician/logic/cubits/ticket_cubit/ticket_details/ticket_detail_cubit.dart';
 import 'package:technician/main.dart';
 import 'package:technician/route/route_animation.dart';
 import 'package:technician/screen/auths/email_verification_screen.dart';
@@ -8,12 +17,7 @@ import 'package:technician/screen/chat/chat_screen.dart';
 import 'package:technician/screen/chat/client_chat.dart';
 import 'package:technician/screen/settings/contact_admin/contact_admin_view.dart';
 import 'package:technician/screen/settings/settings_screen.dart';
-import '../cubits/auth_cubit/login/login_cubit.dart';
-import '../cubits/contact_support_cubit/contact_support_cubit.dart';
-import '../cubits/new_invoice_cubit/new_invoice_cubit.dart';
-import '../cubits/service_history_cubit/service_history_cubit.dart';
-import '../cubits/setting_cubit/availablity_cubit/availablity_cubit.dart';
-import '../cubits/setting_cubit/notification_setting_cubit/notification_setting_cubit.dart';
+import '../logic/cubits/setting_cubit/change_password_cubit/change_password_cubit.dart';
 import '../screen/auths/forgot_password/forgot_password_screen.dart';
 import '../screen/auths/forgot_password/recover_password_screen.dart';
 import '../screen/auths/login_screen.dart';
@@ -98,7 +102,6 @@ final GoRouter appRouter = GoRouter(
     ),
 
 
-
     GoRoute(
       path: RoutePath.verificationEmailScreen,
       name: RoutePath.verificationEmailScreen,
@@ -133,10 +136,14 @@ final GoRouter appRouter = GoRouter(
       path: RoutePath.ticketViewDetail,
       name: RoutePath.ticketViewDetail,
       pageBuilder: (context, state) {
+        final ticketId = state.uri.queryParameters['ticketId'];
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const TicketViewDetail(),
+          child: BlocProvider(
+            create: (context) => TicketDetailCubit(),
+            child: TicketViewDetail(ticketId: ticketId),
+          ),
           type: 'slideBottom',
         );
       },
@@ -258,7 +265,7 @@ final GoRouter appRouter = GoRouter(
           state: state,
           child: BlocProvider(
             create: (context) => ChangePasswordCubit(),
-            child: const ChangePassword(),
+            child: ChangePassword(),
           ),
           type: 'slide',
         );
@@ -422,7 +429,10 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const PrivacyPolicyScreen(),
+          child: BlocProvider(
+            create: (context) => StaticPageCubit(),
+            child: const PrivacyPolicyScreen(),
+          ),
           type: 'slide',
         );
       },
@@ -445,7 +455,12 @@ final GoRouter appRouter = GoRouter(
               return RouterTransitionFactory.getTransitionPage(
                 context: context,
                 state: state,
-                child: const HomePage(),
+                child: MultiBlocProvider(
+                  providers: [
+                    BlocProvider<MatrixCubit>(lazy: false, create: (context) => MatrixCubit()),
+                    BlocProvider<AssignedJobCubit>(lazy: false, create: (context) => AssignedJobCubit()),
+                  ], child: const HomePage(),
+                ),
                 type: 'slideBottom',
               );
             }

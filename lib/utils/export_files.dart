@@ -29,8 +29,7 @@ export 'package:technician/screen/home/home_plan_card.dart';
 
 export 'package:technician/config/helper/string_helper.dart';
 export 'package:technician/config/themes/text_stying.dart';
-export 'package:technician/cubits/on_boarding_slider_cubit.dart';
-export 'package:technician/cubits/on_boarding_slider_state.dart';
+
 export 'package:technician/extension/padding_margin_extension.dart';
 export 'package:technician/widget/app_buttons.dart';
 export 'package:technician/widget/common_app_bar.dart';
