@@ -25,8 +25,8 @@ class ApiConstant {
   static String changePasswordEndPoint = '$apiBaseUrl$apiBaseVersionUrl/technician/account-setting/change-password';
 
   //------ setting api ----
-  static String staticEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/static-content/list';
-  static String staticPrivacyEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/static-content/list?type=privacy';
+  static String staticEndPoint ='$apiBaseUrl$apiBaseVersionUrl/user/static-content/list';
+  static String staticPrivacyEndPoint ='$apiBaseUrl$apiBaseVersionUrl/user/static-content/list?type=privacy';
 
 
   //-------dashboard api------
@@ -34,6 +34,11 @@ class ApiConstant {
   static String dashboardAssignJobEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/jobs/dashboard-available';
 
   static String assignTicketDetailsEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets/';
+
+
+  //------- setting page api -----
+
+ static String availablityProfileEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/account-setting/technician-profile-availability';
 
 
 

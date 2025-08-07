@@ -2,6 +2,7 @@ import 'package:technician/model/auth_model/login_model.dart';
 import 'package:technician/model/auth_model/otp_verification_model.dart';
 import 'package:technician/model/home_model/assign_job_model.dart';
 import 'package:technician/model/home_model/metrix_model.dart';
+import 'package:technician/model/setting_model/availblity_model.dart';
 import 'package:technician/model/setting_model/static_page_model.dart';
 import 'package:technician/model/ticket_model/assign_ticket_detail_model.dart';
 import '../config/helper/storage_helper.dart';
@@ -91,7 +92,7 @@ class ClientRequest {
   }
 
   static Future<AssignedJobModel> assignedJobModule({page,limit}) async {
-    var result = await _httpHelper.get(url: '${ApiConstant.dashboardAssignJobEndPoint}?page=1&limit=1', isRequireAuthorization: true);
+    var result = await _httpHelper.get(url: '${ApiConstant.dashboardAssignJobEndPoint}?page=1&limit=100', isRequireAuthorization: true);
     return AssignedJobModel.fromJson(result);
   }
 
@@ -100,5 +101,12 @@ class ClientRequest {
     return TicketDetailModel.fromJson(result);
   }
 
+
+  //-----setting api -------
+
+  static Future<AvailabilityModel> availableProfileModule() async {
+    var result = await _httpHelper.get(url: ApiConstant.availablityProfileEndpoint, isRequireAuthorization: true);
+    return AvailabilityModel.fromJson(result);
+  }
 
 }

@@ -1,8 +1,20 @@
 import 'package:technician/logic/cubits/setting_cubit/availablity_cubit/availablity_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 
-class AvailablityScreen extends StatelessWidget {
+class AvailablityScreen extends StatefulWidget {
   const AvailablityScreen({super.key});
+
+  @override
+  State<AvailablityScreen> createState() => _AvailablityScreenState();
+}
+
+class _AvailablityScreenState extends State<AvailablityScreen> {
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) => context.read<AvailablityCubit>().fetchProfileAvailablity());
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,16 +50,38 @@ class AvailablityScreen extends StatelessWidget {
   _buildMainBody() {
     return BlocBuilder<AvailablityCubit, AvailablityState>(
       builder: (context, state) {
-        List<Map<String, dynamic>> currentList;
-        var cubit = context.read<AvailablityCubit>();
-        if (state is AvailablityUpdated) {
-          currentList = state.updatedList;
-        } else if (state is AvailablityInitial) {
-          currentList = cubit.isAvailableList;
-        } else {
-          currentList = cubit.isAvailableList;
+      if (state is AvailablityInitial) {}
+      else if (state is AvailablitySuccess){
+          return ListView.separated(
+            itemCount: state.responseData?.data?.serviceCategories?.length??0,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            separatorBuilder: (context, index) => const SizedBox(height: DimensHelper.dimens_0),
+            itemBuilder: (context, index) {
+              var title = state.responseData?.data?.serviceCategories?[index].name ?? '';
+              bool  isChecked = state.responseData?.data?.serviceCategories?[index].isCheck ?? false;
+              return CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                activeColor: ColorHelper.goldColor,
+                checkColor: ColorHelper.whiteColor,
+                side: const BorderSide(color:ColorHelper.greyTitleText,width: 1.4),
+                checkboxShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DimensHelper.dimens_4)),
+                dense: true,
+                title: Text(title,
+                  style: AppTextStyles().nunitoSansTextStyle(
+                      fontSize: FontHelper.size_16,
+                      fontWeight: FontWeight.w500,
+                      color: ColorHelper.greyTitleText),
+                ),
+                value: isChecked,
+                onChanged: (newValue) {
+                  setState(() => state.responseData?.data?.serviceCategories?[index].isCheck = newValue);
+                },
+                controlAffinity: ListTileControlAffinity.leading,
+              );
+            },
+          );
         }
-
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -59,49 +93,13 @@ class AvailablityScreen extends StatelessWidget {
             ),
 
             vGap(1.0.h),
-
-            ListView.separated(
-              itemCount: cubit.isAvailableList.length,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              separatorBuilder: (context, index) => const SizedBox(height: DimensHelper.dimens_0),
-              itemBuilder: (context, index) {
-                var title = currentList[index]['title'] ?? '';
-                var isChecked = currentList[index]['check_value'] ?? false;
-
-                return CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  activeColor: ColorHelper.goldColor,
-                  checkColor: ColorHelper.whiteColor,
-                  side: const BorderSide(color:ColorHelper.greyTitleText,width: 1.4),
-                  checkboxShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DimensHelper.dimens_4)),
-                  dense: true,
-                  title: Text(title,
-                    style: AppTextStyles().nunitoSansTextStyle(
-                        fontSize: FontHelper.size_16,
-                        fontWeight: FontWeight.w500,
-                        color: ColorHelper.greyTitleText),
-                  ),
-                  value: isChecked,
-                  onChanged: (newValue) {
-                    cubit.updateAvailability(index, newValue);
-                  },
-                  controlAffinity: ListTileControlAffinity.leading,
-                );
-              },
-            ),
-
-
           ],
         );
       },
     ).paddingAll(DimensHelper.dimens_30);
   }
 
-
   //-----build screen child appbar---------
-
-
   _buildChildAppBar() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,11 +112,9 @@ class AvailablityScreen extends StatelessWidget {
               color: ColorHelper.primaryColor),
         ).paddingOnly(top: DimensHelper.dimens_30, bottom: DimensHelper.dimens_10, left: DimensHelper.dimens_30),
 
-        buildCurvedCardContent()
+        buildCurvedCardContent(availablityValue : true)
 
       ],
     );
   }
-
-
 }

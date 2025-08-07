@@ -175,7 +175,7 @@ commonAppBar({required BuildContext context, body, bottomNavigationBar, title, s
 
 //--------------------
 
-Widget buildCurvedCardContent() {
+Widget buildCurvedCardContent({availablityValue}) {
   return Container(
     width: double.infinity,
     decoration: const BoxDecoration(
@@ -201,14 +201,25 @@ Widget buildCurvedCardContent() {
 
         BlocBuilder<DashboardCubit, DashboardState>(
           builder: (context, state) {
-            final isOn = state is DashboardIndexChanged ? state.isSwitchOn : false;
+
+            // final cubit = context.read<DashboardCubit>();
+            //
+            // if (state is DashboardIndexChanged && state.isSwitchOn == false && availablityValue == true) {
+            //   cubit.toggleSwitch(true);
+            // }
+
+            final isSwitchOn = context.watch<DashboardCubit>().isSwitchOn;
+
             return Transform.scale(
               scale: 0.8,
               child: CupertinoSwitch(
                 activeColor: ColorHelper.activeStatusColor,
-                value: isOn,
+                value: isSwitchOn,
                 onChanged: (value) {
                   context.read<DashboardCubit>().toggleSwitch(value);
+
+                  // context.read<DashboardCubit>().toggleSwitch(availablityValue ?? value);
+
                 },
               ),
             );
@@ -219,3 +230,6 @@ Widget buildCurvedCardContent() {
     ),
   );
 }
+
+
+//--- setting page avilable status -------

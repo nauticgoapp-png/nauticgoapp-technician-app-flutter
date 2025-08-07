@@ -2,6 +2,7 @@ import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/assigned_job_
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_state.dart';
 import 'package:technician/utils/export_files.dart';
+import 'package:technician/widget/home_widget/home_assigned_job_loading.dart';
 import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
 import 'assign_job_card.dart';
 
@@ -71,9 +72,7 @@ class _HomePageState extends State<HomePage> {
 
               BlocBuilder<AssignedJobCubit, AssignedJobState>(
                 builder: (context, state) {
-                  if(state is AssignedJobLoading){
-                    // return CircularProgressIndicator();
-                  }
+                  if(state is AssignedJobLoading){return const AssignJobCardShimmer();}
                   else if(state is AssignedJobSuccess) {
                     return ListView.separated(
                       itemCount: state.assignedResponse.data?.assignedTicketList?.length ??0,

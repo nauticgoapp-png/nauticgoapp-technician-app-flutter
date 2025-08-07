@@ -9,3 +9,10 @@ class AvailablityUpdated extends AvailablityState {
 
   AvailablityUpdated(this.updatedList);
 }
+final class AvailablityWaiting extends AvailablityState {}
+final class AvailablitySuccess extends AvailablityState {
+  final AvailabilityModel? responseData;
+  AvailablitySuccess(this.responseData);
+}
+final class AvailablityError extends AvailablityState {}
+

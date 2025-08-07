@@ -1,5 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
+import 'package:technician/model/setting_model/availblity_model.dart';
+import 'package:technician/network_manager/rest_client.dart';
+import 'package:technician/utils/toast_message.dart';
 
 part 'availablity_state.dart';
 
@@ -33,11 +36,21 @@ class AvailablityCubit extends Cubit<AvailablityState> {
   ];
 
   void updateAvailability(int index, bool? newValue) {
-    if (newValue != null) {
-      isAvailableList[index]['check_value'] = newValue;
-      emit(AvailablityUpdated(List.from(isAvailableList)));
+    // if (newValue != null) {
+      // isAvailableList[index]['check_value'] = newValue;
+      // emit(AvailablityUpdated(List.from(isAvailableList)));
 
-    }
+    // }
+  }
+
+  fetchProfileAvailablity(){
+    emit(AvailablityWaiting());
+    ClientRequest.availableProfileModule().then((response){
+      emit(AvailablitySuccess(response));
+    }).onError((err, stackTrace){
+      emit(AvailablityError());
+    });
+
   }
 
 

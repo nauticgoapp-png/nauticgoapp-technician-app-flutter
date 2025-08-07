@@ -1,7 +1,6 @@
 import 'package:maps_launcher/maps_launcher.dart';
 import 'package:technician/logic/cubits/ticket_cubit/ticket_details/ticket_detail_cubit.dart';
 import 'package:technician/model/ticket_model/assign_ticket_detail_model.dart';
-import 'package:technician/network_manager/api_constant.dart';
 import 'package:technician/utils/export_files.dart';
 
 
@@ -71,7 +70,9 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
   _buildMainBody() {
     return BlocBuilder<TicketDetailCubit, TicketDetailState>(
       builder: (context, state) {
-        if(state is TicketDetailWaiting){}
+        if(state is TicketDetailWaiting){
+          return fixSizeLoader(color: ColorHelper.primaryColor);
+        }
         else if(state is TicketDetailSuccess){
           return SingleChildScrollView(
             child: Column(
@@ -137,7 +138,6 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           // vGap(1.0.h),
           comTile(
               icon: AppImages.personIcon,

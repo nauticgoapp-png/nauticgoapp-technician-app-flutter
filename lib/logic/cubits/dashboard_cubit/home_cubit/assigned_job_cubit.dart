@@ -17,7 +17,7 @@ class AssignedJobCubit extends Cubit<AssignedJobState> {
       toastMessage(AppString.connectYourInternet);
     }else{
       emit(AssignedJobLoading());
-      await ClientRequest.assignedJobModule(limit: '1',page: '1').then((value){
+      await ClientRequest.assignedJobModule().then((value){
         emit(AssignedJobSuccess(value));
       }).onError((error, stackTrace){
         emit(AssignedJobError());
