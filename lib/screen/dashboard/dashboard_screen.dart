@@ -20,13 +20,16 @@ class DashboardScreen extends StatelessWidget {
               context.go(RoutePath.homePage);
               break;
             case 1:
-              context.go(RoutePath.ticketPage);
+              context.go(RoutePath.inProgressScreen);
+              // context.go(RoutePath.ticketPage);
               break;
             case 2:
-              context.go(RoutePath.invoicePage);
+              context.go(RoutePath.inProgressScreen);
+              // context.go(RoutePath.invoicePage);
               break;
             case 3:
-              context.go(RoutePath.chatPage);
+              context.go(RoutePath.inProgressScreen);
+              // context.go(RoutePath.chatPage);
               break;
             case 4:
               context.go(RoutePath.settingPage);

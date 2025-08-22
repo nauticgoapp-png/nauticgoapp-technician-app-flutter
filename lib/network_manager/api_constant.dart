@@ -39,6 +39,9 @@ class ApiConstant {
   //------- setting page api -----
 
  static String availablityProfileEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/account-setting/technician-profile-availability';
+ // static String serviceStatusEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/account-setting/technician-profile-availability';
+ static String serviceStatusEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets/service';
+
 
 
 

@@ -1,0 +1,2 @@
+/Users/ajaykumar/Desktop/Worsplace/nauticgo_apps/nauticgo-Technician-App/android/app/.cxx/RelWithDebInfo/53625332/x86/CMakeFiles/edit_cache.dir
+/Users/ajaykumar/Desktop/Worsplace/nauticgo_apps/nauticgo-Technician-App/android/app/.cxx/RelWithDebInfo/53625332/x86/CMakeFiles/rebuild_cache.dir

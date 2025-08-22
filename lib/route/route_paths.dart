@@ -43,5 +43,10 @@ class RoutePath {
 
 
 
+  static const String inProgressScreen = '/InProgressScreen';
+  static const String acceptDeclinedJobScreen = '/AcceptDeclinedJobScreen';
+
+
+
 
 }

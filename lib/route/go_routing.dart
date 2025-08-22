@@ -17,12 +17,14 @@ import 'package:technician/screen/chat/chat_screen.dart';
 import 'package:technician/screen/chat/client_chat.dart';
 import 'package:technician/screen/settings/contact_admin/contact_admin_view.dart';
 import 'package:technician/screen/settings/settings_screen.dart';
+import 'package:technician/screen/ticket/accept_declined_job_screen.dart';
 import '../logic/cubits/setting_cubit/change_password_cubit/change_password_cubit.dart';
 import '../screen/auths/forgot_password/forgot_password_screen.dart';
 import '../screen/auths/forgot_password/recover_password_screen.dart';
 import '../screen/auths/login_screen.dart';
 import '../screen/dashboard/dashboard_screen.dart';
 import '../screen/home/home_screen.dart';
+import '../screen/inprogress_screen.dart';
 import '../screen/invoice/invoice_detail_screen.dart';
 import '../screen/invoice/invoice_screen.dart';
 import '../screen/invoice/payment_status.dart';
@@ -148,17 +150,34 @@ final GoRouter appRouter = GoRouter(
         );
       },
     ),
+    GoRoute(
+      path: RoutePath.acceptDeclinedJobScreen,
+      name: RoutePath.acceptDeclinedJobScreen,
+      pageBuilder: (context, state) {
+        final ticketId = state.uri.queryParameters['ticketId'];
+        return RouterTransitionFactory.getTransitionPage(
+          context: context,
+          state: state,
+          child: BlocProvider(
+            create: (context) => TicketDetailCubit(),
+            child: AcceptDeclinedJobScreen(ticketId: ticketId),
+          ),
+          type: 'slideBottom',
+        );
+      },
+    ),
 
     GoRoute(
       path: RoutePath.serviceStatusScreen,
       name: RoutePath.serviceStatusScreen,
       pageBuilder: (context, state) {
+        final ticketId = state.uri.queryParameters['ticketId'];
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
           child: BlocProvider(
             create: (_) => ServiceStatusCubit(),
-            child: const ServiceStatusScreen(),
+            child:  ServiceStatusScreen(ticketId: ticketId),
           ),
           type: 'slideBottom',
         );
@@ -502,6 +521,20 @@ final GoRouter appRouter = GoRouter(
                 context: context,
                 state: state,
                 child: ChatPage(),
+                type: 'slideBottom',
+              ),
+        ),
+
+
+        //-----in_progress_screen-----
+        GoRoute(
+          path: RoutePath.inProgressScreen,
+          name: RoutePath.inProgressScreen,
+          pageBuilder: (context, state) =>
+              RouterTransitionFactory.getTransitionPage(
+                context: context,
+                state: state,
+                child: const InProgressScreen(),
                 type: 'slideBottom',
               ),
         ),

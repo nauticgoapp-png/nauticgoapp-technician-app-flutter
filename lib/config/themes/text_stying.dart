@@ -27,6 +27,7 @@ class AppTextStyles {
     double? height,
     FontStyle fontStyle = FontStyle.normal,
     TextDecoration? decoration,
+
   }) {
     return GoogleFonts.nunitoSans(
       fontSize: fontSize,

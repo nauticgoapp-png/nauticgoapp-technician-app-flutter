@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
-import 'package:technician/network_manager/rest_client.dart';
+import 'package:technician/network_manager/client_service.dart';
 import 'package:technician/utils/check_internet_wrapper.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/utils/toast_message.dart';

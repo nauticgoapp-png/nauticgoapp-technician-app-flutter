@@ -1,6 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:meta/meta.dart';
+import 'package:technician/model/ticket_model/status_model.dart';
+import 'package:technician/network_manager/client_service.dart';
 
 part 'service_status_state.dart';
 
@@ -20,10 +22,24 @@ class ServiceStatusCubit extends Cubit<ServiceStatusState> {
   final form = GlobalKey<FormState>();
 
 
+  fetchStatus({String? sid}){
+    emit(statusWaiting());
+    ClientRequest.serviceStatusModule(sid).then((response){
+      emit(statusSuccess(response));
+    }).onError((err, stackTrace){
+      emit(statusError());
+    });
+
+  }
+
+
   int value = 0;
 
   void radioSet(int index) {
-    value = index;
-    emit(ServiceStatusLoaded(index));
+    if (state is statusSuccess) {
+      final current = state as statusSuccess;
+      emit(current.copyWith(selectedIndex: index));
+    }
   }
+
 }

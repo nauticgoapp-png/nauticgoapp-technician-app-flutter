@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:delightful_toast/toast/utils/enums.dart';
 import 'package:http/http.dart' as http;
 import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/utils/print_value.dart';
+import '../config/themes/ColorHelper.dart';
 import '../route/route_paths.dart';
 import '../utils/error_response_model/api_error_response_model.dart';
 import '../utils/toast_message.dart';
@@ -21,13 +23,11 @@ class HttpHelper {
     if(isRequireAuthorization){
       return {
         "Content-type": "application/json",
-        // "lng": StorageHelper().getLocale().languageCode,
         "Authorization": 'Bearer ${StorageHelper().getUserBearerToken()}',
       };
     }else{
       return {
         "Content-type": "application/json",
-        // "lng": StorageHelper().getLocale().languageCode
       };
     }
   }
@@ -269,7 +269,8 @@ Map<String, dynamic> _returnResponse({required http.Response response}) {
 
     case 400:
       var decodeError = json.decode(response.body.toString()) as Map<String, dynamic>;
-      toastMessage(decodeError['message']??'');
+      // toastMessage(decodeError['message']??'');
+      toastMessage(decodeError['message']??'',color: ColorHelper.unusedColor,position:  DelightSnackbarPosition.top);
       throw BadRequestException(response.body.toString());
     case 401:
       StorageHelper().clear(routeName: RoutePath.loginScreen);

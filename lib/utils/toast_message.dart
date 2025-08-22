@@ -1,4 +1,5 @@
 import 'package:delightful_toast/delight_toast.dart';
+import 'package:delightful_toast/toast/utils/enums.dart';
 import 'package:flutter/material.dart';
 import 'package:technician/config/helper/dimens_helper.dart';
 import '../common /common_image_widget.dart';
@@ -6,45 +7,43 @@ import '../config/themes/ColorHelper.dart';
 import '../main.dart';
 import 'app_images.dart';
 
-
-void toastMessage(String message) {
+void toastMessage(String message,{DelightSnackbarPosition? position, color}) {
   final context = navigatorKey.currentContext;
   if (context == null) return;
-
   DelightToastBar(
-    autoDismiss: true,
-    snackbarDuration: const Duration(seconds: 2),
-    builder: (context) => Container(
-      decoration: BoxDecoration(
-        color: ColorHelper.primaryColor,
-        borderRadius: BorderRadius.circular(40.0),
-      ),
-      margin: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 20.0),
-      padding: const EdgeInsets.symmetric(horizontal: 10.0,vertical: 6.0),
-      width: double.maxFinite,
-    child: Row(
-      children: [
-        customAssetImage(
-          imgName: AppImages.appLogo,
-          height: DimensHelper.dimens_30,
+      autoDismiss: true,
+      snackbarDuration: const Duration(seconds: 2),
+      position: position ?? DelightSnackbarPosition.bottom,
+      builder: (context) => Container(
+        decoration: BoxDecoration(
+          color: color ?? ColorHelper.primaryColor,
+          borderRadius: BorderRadius.circular(40.0),
         ),
-        hGap(DimensHelper.dimens_12),
-        Expanded(
-          child: Text(
-            message,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w500,
+        margin: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 20.0),
+        padding: const EdgeInsets.symmetric(horizontal: 10.0,vertical: 6.0),
+        width: double.maxFinite,
+        child: Row(
+          children: [
+            customAssetImage(
+              imgName: AppImages.appLogo,
+              height: DimensHelper.dimens_30,
             ),
-          ),
-        ),
-      ],
+            hGap(DimensHelper.dimens_12),
+            Expanded(
+              child: Text(
+                message,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
 
-    ),
-    )
+        ),
+      )
   ).show(context);
 }
-
 
 //-----snack bar message -------
 

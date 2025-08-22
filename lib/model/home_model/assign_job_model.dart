@@ -164,8 +164,8 @@ class FormattedLatLng {
 }
 
 class UnformatLatLngData {
-  int? latitude;
-  int? longitude;
+  dynamic latitude;
+  dynamic longitude;
   String? addressLine1;
   String? city;
   String? state;

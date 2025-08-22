@@ -66,21 +66,21 @@ class Data {
 class ServiceCategories {
   String? sId;
   String? name;
-  bool? isCheck;
+  bool? isSelected;
 
-  ServiceCategories({this.sId, this.name, this.isCheck});
+  ServiceCategories({this.sId, this.name, this.isSelected});
 
   ServiceCategories.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     name = json['name'];
-    isCheck = json['isCheck'];
+    isSelected = json['isSelected'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['_id'] = this.sId;
     data['name'] = this.name;
-    data['isCheck'] = this.isCheck;
+    data['isSelected'] = this.isSelected;
     return data;
   }
 }

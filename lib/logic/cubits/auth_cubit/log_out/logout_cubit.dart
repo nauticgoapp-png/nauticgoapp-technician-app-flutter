@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/config/helper/string_helper.dart';
 import 'package:technician/network_manager/auth_device_data.dart';
-import 'package:technician/network_manager/rest_client.dart';
+import 'package:technician/network_manager/client_service.dart';
 import 'package:technician/utils/check_internet_wrapper.dart';
 import 'package:technician/utils/toast_message.dart';
 

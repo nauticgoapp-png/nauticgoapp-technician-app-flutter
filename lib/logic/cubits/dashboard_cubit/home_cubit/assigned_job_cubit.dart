@@ -2,7 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 import 'package:technician/config/helper/string_helper.dart';
 import 'package:technician/model/home_model/assign_job_model.dart';
-import 'package:technician/network_manager/rest_client.dart';
+import 'package:technician/network_manager/client_service.dart';
 import 'package:technician/utils/check_internet_wrapper.dart';
 import 'package:technician/utils/toast_message.dart';
 

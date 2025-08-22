@@ -57,3 +57,19 @@ Widget shimmerCardLoaderWidget() {
     ),
   );
 }
+
+
+Widget shimmerPlaceholder({double height = 16, double width = 100, radius}) {
+  return Shimmer.fromColors(
+    baseColor: Colors.grey[300]!,
+    highlightColor: Colors.grey[100]!,
+    child: Container(
+      height: height,
+      width: width,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(radius ?? 4),
+      ),
+    ),
+  );
+}

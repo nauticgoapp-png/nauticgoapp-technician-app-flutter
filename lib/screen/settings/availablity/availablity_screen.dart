@@ -28,13 +28,7 @@ class _AvailablityScreenState extends State<AvailablityScreen> {
                   fontWeight: FontWeight.w700,
                   color: ColorHelper.goldColor),
             )),
-        bottomNavigationBar: CommonButton(
-          onPress: (){},
-          bgColor: ColorHelper.primaryColor,
-          buttonText: AppString.saveAvailablity,
-          toolTipMessage: AppString.saveAvailablity,
-          buttonMargin: const EdgeInsets.all(DimensHelper.dimens_30),
-        ),
+        bottomNavigationBar:_buildSubmit(),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -59,7 +53,7 @@ class _AvailablityScreenState extends State<AvailablityScreen> {
             separatorBuilder: (context, index) => const SizedBox(height: DimensHelper.dimens_0),
             itemBuilder: (context, index) {
               var title = state.responseData?.data?.serviceCategories?[index].name ?? '';
-              bool  isChecked = state.responseData?.data?.serviceCategories?[index].isCheck ?? false;
+              bool  isChecked = state.responseData?.data?.serviceCategories?[index].isSelected ?? false;
               return CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
                 activeColor: ColorHelper.goldColor,
@@ -75,7 +69,7 @@ class _AvailablityScreenState extends State<AvailablityScreen> {
                 ),
                 value: isChecked,
                 onChanged: (newValue) {
-                  setState(() => state.responseData?.data?.serviceCategories?[index].isCheck = newValue);
+                  setState(() => state.responseData?.data?.serviceCategories?[index].isSelected = newValue);
                 },
                 controlAffinity: ListTileControlAffinity.leading,
               );
@@ -117,4 +111,18 @@ class _AvailablityScreenState extends State<AvailablityScreen> {
       ],
     );
   }
+
+
+  //----- submit button-----
+
+ _buildSubmit(){
+    return  CommonButton(
+      onPress: (){},
+      bgColor: ColorHelper.primaryColor,
+      buttonText: AppString.saveAvailablity,
+      toolTipMessage: AppString.saveAvailablity,
+      buttonMargin: const EdgeInsets.all(DimensHelper.dimens_30),
+    );
+ }
+
 }
