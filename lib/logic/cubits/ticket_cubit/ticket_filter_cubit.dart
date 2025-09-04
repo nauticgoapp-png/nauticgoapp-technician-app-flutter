@@ -13,22 +13,16 @@ class TicketFilterCubit extends Cubit<TicketFilterState> {
   final FocusNode locationFocusNode = FocusNode();
   final FocusNode statusFocusNode = FocusNode();
 
-
   String? dropdownQuestion;
 
   List dropdownQuestionList = [
-    SelectTypeModel(title: 'Today'),
-    SelectTypeModel(title: 'Tomorrow'),
-    SelectTypeModel(title: 'This Week'),
-    SelectTypeModel(title: 'Next Week'),
-    SelectTypeModel(title: 'This Month'),
-    SelectTypeModel(title: 'Next Month'),
-    SelectTypeModel(title: 'Custom Range'),
+    SelectTypeModel(title: 'Pending'),
+    SelectTypeModel(title: 'Submitted'),
+    SelectTypeModel(title: 'Ongoing')
   ];
 
   List<DropdownMenuItem<String>> get dropDownQuestion {
-    return dropdownQuestionList
-        .map<DropdownMenuItem<String>>((item) => DropdownMenuItem(
+    return dropdownQuestionList.map<DropdownMenuItem<String>>((item) => DropdownMenuItem(
       value: item.title,
       child: Text(item.title),
     ))
@@ -42,22 +36,17 @@ class TicketFilterCubit extends Cubit<TicketFilterState> {
   }
 
   void updateSelectedDateTime(DateTime dateTime) {
-    // print("date------->${DateFormat('dd-MM-yyyy : hh-mm-ss a').format(dateTime)}");
-    dateController.text = DateFormat('MMM dd, yyyy · hh:mm a').format(dateTime);
+    dateController.text = DateFormat('yyyy-MM-dd').format(dateTime);
     emit(TicketFilterDateUpdated());
   }
 
 
-  // showFilterSheet({context}) {
-  //   showModalBottomSheet(
-  //     context: context,
-  //     isScrollControlled: true,
-  //     shape: const RoundedRectangleBorder(
-  //       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-  //     ),
-  //     builder: (_) => const FilterSheet(),
-  //   );
-  // }
+  cleanFilter(){
+    dateController.clear();
+    locationController.clear();
+    statusController.clear();
+  }
+
 
 }
 

@@ -1,9 +1,12 @@
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:technician/config/helper/dimens_helper.dart';
 import 'package:technician/config/helper/font_helper.dart';
+import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/config/themes/ColorHelper.dart';
 import 'package:technician/config/themes/text_stying.dart';
+import 'package:technician/route/route_paths.dart';
 
 class CommonButton extends StatelessWidget {
   final Widget? child;
@@ -70,9 +73,15 @@ commonIconButton({icon,iconColor, bgColor, onPressed, buttonTitle, buttonWidget,
 }
 
 
-Widget opnMapButton({onPressed, buttonText, style}){
+Widget opnMapButton({required BuildContext context, lat, long,  VoidCallback? onPressed, buttonText, style}){
+
   return GestureDetector(
-      onTap: onPressed ?? (){},
+      onTap: onPressed ??  (){
+        StorageHelper().setClientLat(lat);
+        StorageHelper().setClientLong(long);
+        context.pushNamed(RoutePath.navigateToLocationScreen);
+
+      },
   child: Container(
     width: double.maxFinite,
   decoration: BoxDecoration(

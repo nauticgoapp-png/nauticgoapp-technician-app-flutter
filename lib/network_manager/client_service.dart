@@ -1,12 +1,21 @@
 import 'package:technician/model/auth_model/login_model.dart';
 import 'package:technician/model/auth_model/otp_verification_model.dart';
+import 'package:technician/model/chat_model/chat_listing_model.dart';
+import 'package:technician/model/chat_model/user_chat_room_model.dart';
 import 'package:technician/model/home_model/assign_job_model.dart';
 import 'package:technician/model/home_model/metrix_model.dart';
+import 'package:technician/model/invoice_model/invoice_detail_model.dart';
+import 'package:technician/model/invoice_model/invoice_listing_model.dart';
+import 'package:technician/model/invoice_model/payment_status_model.dart';
+import 'package:technician/model/invoice_model/summary.dart';
+import 'package:technician/model/invoice_model/update_invoice_model.dart';
 import 'package:technician/model/setting_model/availblity_model.dart';
 import 'package:technician/model/setting_model/static_page_model.dart';
 import 'package:technician/model/ticket_model/assign_ticket_detail_model.dart';
 import 'package:technician/model/ticket_model/status_model.dart';
+import 'package:technician/model/ticket_model/technician_job_model.dart';
 import '../config/helper/storage_helper.dart';
+import '../model/setting_model/notification_log_model/notification_log_model.dart';
 import 'api_constant.dart';
 import 'http_helper.dart';
 
@@ -115,7 +124,90 @@ class ClientRequest {
 
 
   static Future<StatusModel> serviceStatusModule(String? sid) async {return StatusModel.fromJson(await _httpHelper.get(url: "${ApiConstant.serviceStatusEndpoint}/$sid", isRequireAuthorization: true));}
+  static Future<dynamic> rejectModule({body, String? ticketId}) async {
+    return await _httpHelper.patch(url: '${ApiConstant.ticketAcceptAndDeclinedEndpoint}/$ticketId/update',body: body, isRequireAuthorization: true);
+  }
 
+  static Future<UpdateInvoiceModel> invoiceModule({body, String? ticketId}) async {
+    return UpdateInvoiceModel.fromJson(await _httpHelper.put(url: '${ApiConstant.updateInvoiceEndpoint}/$ticketId/update-invoice',
+        body: body,
+        isRequireAuthorization: true));
+  }
+
+  static Future<InvoiceListingModel> invoiceListingModule({page, limit}) async {
+    var uri = "${ApiConstant.invoiceListingEndpoint}/list?page=${page??'1'}&limit=${limit??'6'}";
+     return InvoiceListingModel.fromJson(await _httpHelper.get(url:uri, isRequireAuthorization: true));
+  }
+
+  static Future<dynamic> invoiceDetailsModule({String? sid}) async {
+      return  await _httpHelper.get(url:'${ApiConstant.invoiceSingleViewEndpoint}/tickets/$sid/invoice',
+          isRequireAuthorization: true);
+  }
+
+  static Future<InvoiceSummaryModel> invoiceSummaryModule({String? sid}) async {
+      return InvoiceSummaryModel.fromJson(await _httpHelper.get(url:'${ApiConstant.invoiceSummeryEndpoint}/$sid',
+          isRequireAuthorization: true));
+  }
+
+  static Future<PaymentStatusModel> paymentStatusModule({String? sid}) async {
+      return PaymentStatusModel.fromJson(await _httpHelper.get(url:'${ApiConstant.paymentStatusEndpoint}/$sid',
+          isRequireAuthorization: true));
+  }
+
+
+
+  static Future<dynamic> availableStatusModule({body, String? ticketId}) async {
+      var result = await _httpHelper.put(url: ApiConstant.availablityStatusEndpoint,
+        body: body,
+        isRequireAuthorization: true);
+      return result;
+  }
+
+
+  static Future<NotificationLogModel> notificationLogModule() async {
+      var result = await _httpHelper.get(url: ApiConstant.notificationLogEndpoint,
+        isRequireAuthorization: true);
+      return NotificationLogModel.fromJson(result);
+  }
+
+  static Future<ChatRoomModel> chatRoomModule({String? roomId}) async {return ChatRoomModel.fromJson(await _httpHelper.get(
+      url: "${ApiConstant.chatRoomListEndPoint}/$roomId", isRequireAuthorization: true));}
+
+  static Future<ChatRoomModel> sendModule({body}) async {return ChatRoomModel.fromJson(await _httpHelper.post(
+      url: ApiConstant.sendMessageEndPoint, body: body, isRequireAuthorization: true));}
+
+
+  static Future<ChatListingModel> chatListingModule({page,limit}) async {return ChatListingModel.fromJson(
+      await _httpHelper.get(url: "${ApiConstant.chatListingEndPoint}?page=${page??'1'}&limit=${limit??'6'}", isRequireAuthorization: true));}
+
+
+
+
+  static Future<TechnicianJobModel> ticketListModule({
+    String? type,
+    int? page,
+    int? limit,
+    String? date,
+    String? location,
+    String? status,
+  }) async {
+    final queryParams = {
+      'type': type ?? 'ticket',
+      'page': (page ?? 1).toString(),
+      'limit': (limit ?? 10).toString(),
+      if (date != null && date.isNotEmpty) 'date': date,
+      if (location != null && location.isNotEmpty) 'location': location,
+      if (status != null && status.isNotEmpty) 'status': status,
+    };
+    final uri = Uri.parse(ApiConstant.ticketListEndpoint).replace(queryParameters: queryParams);
+
+    return TechnicianJobModel.fromJson(
+      await _httpHelper.get(
+        url: uri.toString(),
+        isRequireAuthorization: true,
+      ),
+    );
+  }
 
 
 }

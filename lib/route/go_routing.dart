@@ -1,15 +1,20 @@
+import 'package:technician/logic/chat_cubit/chat_cubit.dart';
+import 'package:technician/logic/chat_cubit/listing_cubit/chat_listing_cubit.dart';
 import 'package:technician/logic/cubits/auth_cubit/login/login_cubit.dart';
 import 'package:technician/logic/cubits/chat_cubit/chat_cubit.dart';
 import 'package:technician/logic/cubits/contact_support_cubit/contact_support_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/assigned_job_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_cubit.dart';
-import 'package:technician/logic/cubits/new_invoice_cubit/new_invoice_cubit.dart';
+import 'package:technician/logic/cubits/dashboard_cubit/invoice_cubit/details/invoice_detail_cubit.dart';
+import 'package:technician/logic/cubits/dashboard_cubit/invoice_cubit/invoice_listing_cubit.dart';
 import 'package:technician/logic/cubits/service_history_cubit/service_history_cubit.dart';
 import 'package:technician/logic/cubits/service_status_cubit/service_status_cubit.dart';
 import 'package:technician/logic/cubits/setting_cubit/availablity_cubit/availablity_cubit.dart';
 import 'package:technician/logic/cubits/setting_cubit/notification_setting_cubit/notification_setting_cubit.dart';
 import 'package:technician/logic/cubits/setting_cubit/static_cubit/static_page_cubit.dart';
+import 'package:technician/logic/cubits/ticket_cubit/ticket_accept_declined_cubit/ticket_accept_declined_cubit.dart';
 import 'package:technician/logic/cubits/ticket_cubit/ticket_details/ticket_detail_cubit.dart';
+import 'package:technician/logic/cubits/ticket_cubit/ticket_list_cubit/ticket_list_cubit.dart';
 import 'package:technician/main.dart';
 import 'package:technician/route/route_animation.dart';
 import 'package:technician/screen/auths/email_verification_screen.dart';
@@ -18,7 +23,12 @@ import 'package:technician/screen/chat/client_chat.dart';
 import 'package:technician/screen/settings/contact_admin/contact_admin_view.dart';
 import 'package:technician/screen/settings/settings_screen.dart';
 import 'package:technician/screen/ticket/accept_declined_job_screen.dart';
+import 'package:technician/screen/ticket/update_invoice/update_invoice_cubit.dart';
+import 'package:technician/services/location_service/location_cubit.dart';
+import '../logic/cubits/service_status_cubit/update_service_status/update_service_ticket_cubit.dart';
 import '../logic/cubits/setting_cubit/change_password_cubit/change_password_cubit.dart';
+import '../logic/cubits/setting_cubit/notification_log/notification_log_cubit.dart';
+import '../model/invoice_model/update_invoice_model.dart';
 import '../screen/auths/forgot_password/forgot_password_screen.dart';
 import '../screen/auths/forgot_password/recover_password_screen.dart';
 import '../screen/auths/login_screen.dart';
@@ -53,7 +63,6 @@ final GoRouter appRouter = GoRouter(
   initialLocation: RoutePath.splash,
   navigatorKey: navigatorKey,
   routes: [
-
     /// 🌊 Splash Screen - Start of App
     GoRoute(
       path: RoutePath.splash,
@@ -61,48 +70,42 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const SplashScreen(),
     ),
 
-
     /// 👇 Sliding Onboarding Screen (Full screen)
     GoRoute(
       path: RoutePath.slidingOnBoardingScreen,
       name: RoutePath.slidingOnBoardingScreen,
-      pageBuilder: (context, state) =>
-          RouterTransitionFactory.getTransitionPage(
-            context: context,
-            state: state,
-            child: const SlidingOnBoardingScreen(),
-            type: 'slideBottom',
-          ),
+      pageBuilder: (context, state) => RouterTransitionFactory.getTransitionPage(
+        context: context,
+        state: state,
+        child: const SlidingOnBoardingScreen(),
+        type: 'slideBottom',
+      ),
     ),
-
 
     GoRoute(
       path: RoutePath.loginScreen,
       name: RoutePath.loginScreen,
-      pageBuilder: (context, state) =>
-          RouterTransitionFactory.getTransitionPage(
-            context: context,
-            state: state,
-            child: BlocProvider(
-              create: (context) => LoginCubit(),
-              child: const LoginScreen(),
-            ),
-            type: 'slideBottom',
-          ),
+      pageBuilder: (context, state) => RouterTransitionFactory.getTransitionPage(
+        context: context,
+        state: state,
+        child: BlocProvider(
+          create: (context) => LoginCubit(),
+          child: const LoginScreen(),
+        ),
+        type: 'slideBottom',
+      ),
     ),
 
     GoRoute(
       path: RoutePath.forgotScreen,
       name: RoutePath.forgotScreen,
-      pageBuilder: (context, state) =>
-          RouterTransitionFactory.getTransitionPage(
-            context: context,
-            state: state,
-            child: const ForgotScreen(),
-            type: 'slideBottom',
-          ),
+      pageBuilder: (context, state) => RouterTransitionFactory.getTransitionPage(
+        context: context,
+        state: state,
+        child: const ForgotScreen(),
+        type: 'slideBottom',
+      ),
     ),
-
 
     GoRoute(
       path: RoutePath.verificationEmailScreen,
@@ -131,7 +134,6 @@ final GoRouter appRouter = GoRouter(
           type: 'slideBottom',
         );
       },
-
     ),
 
     GoRoute(
@@ -155,11 +157,15 @@ final GoRouter appRouter = GoRouter(
       name: RoutePath.acceptDeclinedJobScreen,
       pageBuilder: (context, state) {
         final ticketId = state.uri.queryParameters['ticketId'];
+        final ticketStatus = state.uri.queryParameters['ticketStatus'];
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: BlocProvider(
-            create: (context) => TicketDetailCubit(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (context) => TicketDetailCubit()),
+              BlocProvider(create: (context) => TicketAcceptDeclinedCubit()),
+            ],
             child: AcceptDeclinedJobScreen(ticketId: ticketId),
           ),
           type: 'slideBottom',
@@ -175,9 +181,16 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: BlocProvider(
-            create: (_) => ServiceStatusCubit(),
-            child:  ServiceStatusScreen(ticketId: ticketId),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) => ServiceStatusCubit(),
+              ),
+              BlocProvider(
+                create: (context) => UploadStatusCubit(),
+              ),
+            ],
+            child: ServiceStatusScreen(ticketId: ticketId),
           ),
           type: 'slideBottom',
         );
@@ -188,12 +201,14 @@ final GoRouter appRouter = GoRouter(
       path: RoutePath.newInvoiceScreen,
       name: RoutePath.newInvoiceScreen,
       pageBuilder: (context, state) {
+        final ticketSid = state.uri.queryParameters['ticketSid'];
+        final clientId = state.uri.queryParameters['clientId'];
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
           child: BlocProvider(
-            create: (context) => NewInvoiceCubit(),
-            child: const NewInvoiceScreen(),
+            create: (context) => UpdateInvoiceCubit(),
+            child: NewInvoiceScreen(ticketSid: ticketSid ?? '', clientId: clientId ?? ''),
           ),
           type: 'slideBottom',
         );
@@ -204,18 +219,26 @@ final GoRouter appRouter = GoRouter(
       path: RoutePath.invoiceSummeryScreen,
       name: RoutePath.invoiceSummeryScreen,
       pageBuilder: (context, state) {
+        final labor = state.uri.queryParameters['labor'];
+        final part = state.uri.queryParameters['part'];
+        final travel = state.uri.queryParameters['travel'];
+        final vat = state.uri.queryParameters['vat'];
+        final total = state.uri.queryParameters['total'];
+
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: BlocProvider(
-            create: (context) => NewInvoiceCubit(),
-            child: const InvoiceSummeryScreen(),
+          child: InvoiceSummeryScreen(
+            total: total,
+            labour: labor,
+            part: part,
+            travel: travel,
+            vat: vat,
           ),
           type: 'slideBottom',
         );
       },
     ),
-
 
     GoRoute(
       path: RoutePath.navigateToLocationScreen,
@@ -230,45 +253,59 @@ final GoRouter appRouter = GoRouter(
       },
     ),
 
-
     GoRoute(
       path: RoutePath.invoiceViewDetail,
       name: RoutePath.invoiceViewDetail,
       pageBuilder: (context, state) {
+        final ticketId = state.uri.queryParameters['ticketId'];
+        final invoiceId = state.uri.queryParameters['invoiceId'];
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const InvoiceViewDetail(),
+           child:  BlocProvider(
+             create: (context) => InvoiceDetailCubit()..detailSummaryModule(invoiceId: invoiceId ?? ''),
+             child: InvoiceViewDetail(sId: invoiceId),
+           ),
           type: 'slideBottom',
         );
       },
     ),
-
 
     GoRoute(
       path: RoutePath.paymentStatus,
       name: RoutePath.paymentStatus,
       pageBuilder: (context, state) {
+        final invoiceId = state.uri.queryParameters['invoiceId'];
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const PaymentStatus(),
+          child:   BlocProvider(
+            create: (context) => InvoiceDetailCubit()..paymentStatusModule(invoiceId: invoiceId ?? ''),
+  child:const PaymentStatus(),
+),
           type: 'slideBottom',
         );
       },
     ),
 
-
     GoRoute(
       path: RoutePath.clientChatScreen,
       name: RoutePath.clientChatScreen,
       pageBuilder: (context, state) {
+        final roomId = state.uri.queryParameters['roomId'];
+        final ticketId = state.uri.queryParameters['ticketId'];
+        final userId = state.uri.queryParameters['userId'];
+        final technicianId = state.uri.queryParameters['technicianId'];
+        final adminId = state.uri.queryParameters['adminId'];
+        final ticketIssue = state.uri.queryParameters['ticketIssue'];
+
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
           child: BlocProvider(
             create: (context) => ChatCubit(),
-            child: const ClientChatScreen(),
+            child: ClientChatScreen(
+                ticketIssue: ticketIssue, roomId: roomId, ticketId: ticketId, userId: userId, adminId: adminId, technicianId: technicianId),
           ),
           type: 'slideBottom',
         );
@@ -314,7 +351,10 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const AppNotificationScreen(),
+          child: BlocProvider(
+            create: (context) => NotificationLogCubit(),
+            child: const AppNotificationScreen(),
+          ),
           type: 'slide',
         );
       },
@@ -336,7 +376,6 @@ final GoRouter appRouter = GoRouter(
       },
     ),
 
-
     GoRoute(
       path: RoutePath.paymentDisputeScreen,
       name: RoutePath.paymentDisputeScreen,
@@ -350,7 +389,6 @@ final GoRouter appRouter = GoRouter(
       },
     ),
 
-
     GoRoute(
       path: RoutePath.disputeDetailScreen,
       name: RoutePath.disputeDetailScreen,
@@ -363,7 +401,6 @@ final GoRouter appRouter = GoRouter(
         );
       },
     ),
-
 
     GoRoute(
       path: RoutePath.serviceHistoryScreen,
@@ -381,7 +418,6 @@ final GoRouter appRouter = GoRouter(
       },
     ),
 
-
     GoRoute(
       path: RoutePath.contactAdminScreen,
       name: RoutePath.contactAdminScreen,
@@ -395,7 +431,6 @@ final GoRouter appRouter = GoRouter(
       },
     ),
 
-
     GoRoute(
       path: RoutePath.contactAdminViewScreen,
       name: RoutePath.contactAdminViewScreen,
@@ -408,7 +443,6 @@ final GoRouter appRouter = GoRouter(
         );
       },
     ),
-
 
     GoRoute(
       path: RoutePath.contactAdminFormScreen,
@@ -426,7 +460,6 @@ final GoRouter appRouter = GoRouter(
       },
     ),
 
-
     GoRoute(
       path: RoutePath.termsConditionScreen,
       name: RoutePath.termsConditionScreen,
@@ -439,7 +472,6 @@ final GoRouter appRouter = GoRouter(
         );
       },
     ),
-
 
     GoRoute(
       path: RoutePath.privacyPolicyScreen,
@@ -457,14 +489,12 @@ final GoRouter appRouter = GoRouter(
       },
     ),
 
-
     /// 🧱 Main App Shell for Bottom Navigation etc.
     ShellRoute(
       builder: (context, state, child) {
         return DashboardScreen(child: child);
       },
       routes: [
-
         ///  Dashboard
 
         GoRoute(
@@ -478,87 +508,86 @@ final GoRouter appRouter = GoRouter(
                   providers: [
                     BlocProvider<MatrixCubit>(lazy: false, create: (context) => MatrixCubit()),
                     BlocProvider<AssignedJobCubit>(lazy: false, create: (context) => AssignedJobCubit()),
-                  ], child: const HomePage(),
+                    BlocProvider<LocationCubit>(lazy: false, create: (context) => LocationCubit()),
+                  ],
+                  child: const HomePage(),
                 ),
                 type: 'slideBottom',
               );
-            }
-        ),
-
+            }),
 
         /// Tickets
         GoRoute(
           path: RoutePath.ticketPage,
           name: RoutePath.ticketPage,
-          pageBuilder: (context, state) =>
-              RouterTransitionFactory.getTransitionPage(
-                context: context,
-                state: state,
-                child: const TicketPage(),
-                type: 'slideBottom',
-              ),
+          pageBuilder: (context, state) => RouterTransitionFactory.getTransitionPage(
+            context: context,
+            state: state,
+            child: BlocProvider(
+              create: (context) => TicketListCubit(),
+              child: const TicketPage(),
+            ),
+            type: 'slideBottom',
+          ),
         ),
 
         /// Invoices
         GoRoute(
           path: RoutePath.invoicePage,
           name: RoutePath.invoicePage,
-          pageBuilder: (context, state) =>
-              RouterTransitionFactory.getTransitionPage(
-                context: context,
-                state: state,
-                child: const InvoicePage(),
-                type: 'slideBottom',
-              ),
+          pageBuilder: (context, state) => RouterTransitionFactory.getTransitionPage(
+            context: context,
+            state: state,
+            child: BlocProvider(
+              create: (context) => InvoiceListingCubit(),
+              child: const InvoicePage(),
+            ),
+            type: 'slideBottom',
+          ),
         ),
 
         /// Chat
+
         GoRoute(
           path: RoutePath.chatPage,
           name: RoutePath.chatPage,
-          pageBuilder: (context, state) =>
-              RouterTransitionFactory.getTransitionPage(
-                context: context,
-                state: state,
+          pageBuilder: (context, state) {
+            return RouterTransitionFactory.getTransitionPage(
+              context: context,
+              state: state,
+              child: BlocProvider(
+                create: (context) => ChatListingCubit(),
                 child: ChatPage(),
-                type: 'slideBottom',
               ),
+              type: 'slideBottom',
+            );
+          },
         ),
-
 
         //-----in_progress_screen-----
         GoRoute(
           path: RoutePath.inProgressScreen,
           name: RoutePath.inProgressScreen,
-          pageBuilder: (context, state) =>
-              RouterTransitionFactory.getTransitionPage(
-                context: context,
-                state: state,
-                child: const InProgressScreen(),
-                type: 'slideBottom',
-              ),
+          pageBuilder: (context, state) => RouterTransitionFactory.getTransitionPage(
+            context: context,
+            state: state,
+            child: const InProgressScreen(),
+            type: 'slideBottom',
+          ),
         ),
 
         /// setting
         GoRoute(
           path: RoutePath.settingPage,
           name: RoutePath.settingPage,
-          pageBuilder: (context, state) =>
-              RouterTransitionFactory.getTransitionPage(
-                context: context,
-                state: state,
-                child: const SettingsPage(),
-                type: 'slideBottom',
-              ),
+          pageBuilder: (context, state) => RouterTransitionFactory.getTransitionPage(
+            context: context,
+            state: state,
+            child: const SettingsPage(),
+            type: 'slideBottom',
+          ),
         ),
-
       ],
     ),
-
-
   ],
 );
-
-
-
-

@@ -65,14 +65,12 @@ class InvoiceSummeryCard extends StatelessWidget {
           Row(
             children: [
               _buildGridItem(
-                // icon: AppImages.vesselIcon,
-                label: labelText1??  'Vessel',
+                label: labelText1??  '',
                 value: vessel,
               ),
               hGap(4.0.w),
               _buildGridItem(
-                // icon: AppImages.yachtIcon,
-                label: labelText2 ?? 'Issue Category',
+                label: labelText2 ?? '',
                 value: issueCategory,
               ),
             ],

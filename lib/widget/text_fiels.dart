@@ -76,7 +76,8 @@ class CommonTextField extends StatelessWidget {
             }else{
               return null;
             }
-          }else{
+          }
+          else{
             if(maxLength != controller.text.length){
               return errorMessage;
             }

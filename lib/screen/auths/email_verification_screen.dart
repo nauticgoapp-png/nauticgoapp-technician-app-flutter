@@ -65,6 +65,7 @@ class _VerificationEmailScreenState extends State<VerificationEmailScreen> {
   _buildMain(){
     return Form(
         key: _formKey,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

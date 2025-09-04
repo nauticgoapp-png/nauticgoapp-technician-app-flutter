@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
+import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/dashboard_cubit.dart';
+import 'package:technician/services/location_service/location_cubit.dart';
 import '../utils/export_files.dart';
 
 AppBar buildAppBar({required BuildContext context,
@@ -181,7 +183,7 @@ Widget buildCurvedCardContent({availablityValue}) {
     decoration: const BoxDecoration(
       color: ColorHelper.whiteColor,
       border: Border(
-        bottom: BorderSide(width: DimensHelper.dimens_2,color: ColorHelper.textFieldFillColor),
+        bottom: BorderSide(width: DimensHelper.dimens_2, color: ColorHelper.textFieldFillColor),
       ),
       borderRadius: BorderRadius.only(
         topLeft: Radius.circular(DimensHelper.dimens_20),
@@ -192,22 +194,16 @@ Widget buildCurvedCardContent({availablityValue}) {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-         Text(
+        Text(
           'Available',
           style: AppTextStyles().nunitoSansTextStyle(
-        fontSize: FontHelper.size_16,
-        fontWeight: FontWeight.w700,
-        color: ColorHelper.activeStatusColor)),
+              fontSize: FontHelper.size_16,
+              fontWeight: FontWeight.w700,
+              color: ColorHelper.activeStatusColor),
+        ),
 
         BlocBuilder<DashboardCubit, DashboardState>(
           builder: (context, state) {
-
-            // final cubit = context.read<DashboardCubit>();
-            //
-            // if (state is DashboardIndexChanged && state.isSwitchOn == false && availablityValue == true) {
-            //   cubit.toggleSwitch(true);
-            // }
-
             final isSwitchOn = context.watch<DashboardCubit>().isSwitchOn;
 
             return Transform.scale(
@@ -215,21 +211,116 @@ Widget buildCurvedCardContent({availablityValue}) {
               child: CupertinoSwitch(
                 activeColor: ColorHelper.activeStatusColor,
                 value: isSwitchOn,
-                onChanged: (value) {
+                onChanged: (value) async {
                   context.read<DashboardCubit>().toggleSwitch(value);
+                  await context.read<LocationCubit>().getCurrentLocation(
+                    context: context,
+                    fromEditProfile: true,
+                  );
 
-                  // context.read<DashboardCubit>().toggleSwitch(availablityValue ?? value);
+                  final lat = (StorageHelper().getLat() ?? '0.0').toString();
+                  final long = (StorageHelper().getLong() ?? '0.0').toString();
+                  final location = StorageHelper().getAddress() ?? '';
 
+                  context.read<DashboardCubit>().availablityStatus(context: context, paramsObject: {
+                      "type": "dashboard",
+                      "available": value,
+                      "latitude": lat,
+                      "longitude": long,
+                      "current_location": location,
+                    });
                 },
               ),
             );
           },
         ),
-
       ],
     ),
   );
 }
+
+
+// Widget buildCurvedCardContent({availablityValue}) {
+//   return Container(
+//     width: double.infinity,
+//     decoration: const BoxDecoration(
+//       color: ColorHelper.whiteColor,
+//       border: Border(
+//         bottom: BorderSide(width: DimensHelper.dimens_2,color: ColorHelper.textFieldFillColor),
+//       ),
+//       borderRadius: BorderRadius.only(
+//         topLeft: Radius.circular(DimensHelper.dimens_20),
+//         topRight: Radius.circular(DimensHelper.dimens_20),
+//       ),
+//     ),
+//     padding: const EdgeInsets.symmetric(horizontal: DimensHelper.dimens_30, vertical: DimensHelper.dimens_10),
+//     child: Row(
+//       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//       children: [
+//          Text(
+//           'Available',
+//           style: AppTextStyles().nunitoSansTextStyle(
+//         fontSize: FontHelper.size_16,
+//         fontWeight: FontWeight.w700,
+//         color: ColorHelper.activeStatusColor)),
+//
+//         BlocBuilder<DashboardCubit, DashboardState>(
+//           builder: (context, state) {
+//
+//             // final cubit = context.read<DashboardCubit>();
+//             //
+//             // if (state is DashboardIndexChanged && state.isSwitchOn == false && availablityValue == true) {
+//             //   cubit.toggleSwitch(true);
+//             // }
+//
+//             final isSwitchOn = context.watch<DashboardCubit>().isSwitchOn;
+//
+//             return Transform.scale(
+//               scale: 0.8,
+//               child: CupertinoSwitch(
+//                 activeColor: ColorHelper.activeStatusColor,
+//                 value: isSwitchOn,
+//                 onChanged: (value) {
+//                   print("daa------>${isSwitchOn}-----${value}");
+//                   context.read<LocationCubit>().getCurrentLocation(context: context);
+//
+//                   WidgetsBinding.instance.addPostFrameCallback((time){
+//                     context.read<DashboardCubit>().toggleSwitch(value);
+//
+//                     final lat = StorageHelper().getLat().toString() ?? '0.0';
+//                     final long = StorageHelper().getLong().toString() ?? '0.0';
+//                     final location = StorageHelper().getAddress() ?? '';
+//
+//                     print('lat: ------$lat, long: $long, location: $location');
+//
+//                     // context.read<DashboardCubit>().availablityStatus(
+//                     //   context: context,
+//                     //   paramsObject: {
+//                     //     "type": "dashboard",
+//                     //     "available": value,
+//                     //     "latitude": lat,
+//                     //     "longitude": long,
+//                     //     "current_location": location,
+//                     //   },
+//                     // );
+//
+//
+//                   });
+//
+//
+//                   // context.read<DashboardCubit>().toggleSwitch(availablityValue ?? value);
+//
+//                 },
+//               ),
+//             );
+//           },
+//         ),
+//
+//       ],
+//     ),
+//   );
+// }
+
 
 
 //--- setting page avilable status -------

@@ -14,30 +14,14 @@ class SlidingOnBoardingScreen extends StatelessWidget {
         builder: (context, state) {
           final cubit = context.read<OnBoardingCubit>();
           return Scaffold(
+            appBar: AppBar(),
             body: SafeArea(
-              // backgroundColor: ColorHelper.whiteColor,
-              // appBar: buildAppBar(context: context),
-              child: Column(
-                children: [
-                  Align(
-                      alignment: Alignment.centerLeft,
-                      child: BackButtonWidget(
-                        onPress: (){},
-                      ).paddingAll(DimensHelper.dimens_30)),
-
-                  // vGap(4.0.h),
-
-                  Expanded(
-                    child: PageView(
-                      physics: const BouncingScrollPhysics(),
-                      controller: cubit.pageController,
-                      onPageChanged: (int index) => cubit.changePage(index),
-                      children: List.generate(3, (index) => _buildPage(context, index)),
-                    ),
-                  ),
-                ],
+              child: PageView(
+                physics: const BouncingScrollPhysics(),
+                controller: cubit.pageController,
+                onPageChanged: (int index) => cubit.changePage(index),
+                children: List.generate(3, (index) => _buildPage(context, index)),
               )
-                  // .paddingAll(DimensHelper.dimens_30),
             ),
           );
         },
@@ -102,7 +86,7 @@ class SlidingOnBoardingScreen extends StatelessWidget {
             if (index < 2) {
               cubit.goToNextPage();
             } else {
-              context.pushNamed(RoutePath.loginScreen);
+              context.goNamed(RoutePath.loginScreen);
             }
           },
             skipOnPressed: () => cubit.goSkipPage()

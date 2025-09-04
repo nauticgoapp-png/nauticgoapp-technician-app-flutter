@@ -138,6 +138,10 @@ class AppString {
   static const String enterConfirmPassword = "Enter Confirm New Password";
 
 
+//------location disable---------------
+  static const String locationPermissionDenied = "Location permissions are denied.";
+  static const String locationServicesDisabled = "Location services are disabled.";
+  static const String locationPermanentlyDenied = "Location permissions are permanently denied.";
 
 
   static const String confirmPassword = "Confirm Password";
@@ -163,9 +167,12 @@ class AppString {
 
   static const String cancelSubscription = "Cancel Subscription";
   static const String cancelConfirm = "Are you sure you want to cancel your plan?";
+  static const String declinedConfirm = "Are you sure you want to declined your ticket?";
   static const String cancelConfirmSub = "You will lose access to premium features and technician assistance.";
   static const String yesCancelPlan = "Yes, Cancel Plan";
   static const String noKeepPlan = "No, Keep Plan";
+  static const String noKeep = "No";
+  static const String yesKeep = "Yes";
 
   static const String viewPlanDetail = "View Plan Details";
   static const String goToDashboard = "Go to Dashboard";
@@ -430,10 +437,13 @@ static const String emptyTicketText = 'You’ll see assigned tickets here once t
   static const String vessel = "Vessel";
   static const String issueDetails = "Issue Details";
   static const String  accept = 'ACCEPT';
+  static const String  acceptJob = 'ACCEPT JOB';
+  static const String  declineJob = 'DECLINED JOB';
   static const String  navigate = 'NAVIGATE';
   static const String  pending = 'PENDING';
   static const String  trackPayment = 'TRACK PAYMENT';
   static const String  markCompleted = 'Mark as Completed';
+  static const String  updateText = 'Update';
 
   static const String  invoiceSummary = 'Invoice Summary';
   static const String  invoiceSummarySub = 'Final check before client submission';

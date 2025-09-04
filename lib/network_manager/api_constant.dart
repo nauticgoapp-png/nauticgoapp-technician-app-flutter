@@ -41,8 +41,23 @@ class ApiConstant {
  static String availablityProfileEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/account-setting/technician-profile-availability';
  // static String serviceStatusEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/account-setting/technician-profile-availability';
  static String serviceStatusEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets/service';
+ static String updateStatusEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets';
+ static String ticketAcceptAndDeclinedEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets';
+ static String ticketListEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets';
+ static String updateInvoiceEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets';
+ static String invoiceListingEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/invoices';
+ static String invoiceSingleViewEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs';
+ static String invoiceSummeryEndpoint = '$apiBaseUrl$apiBaseVersionUrl//technician/invoices/summary';
+ static String paymentStatusEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/invoices/payment-status';
+ static String availablityStatusEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/account-setting/technician-availability';
+ static String notificationLogEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/notification/fetchNotificationList';
 
 
+  //---- char room ----
+
+  static String chatRoomListEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/chats/message/list';
+  static String sendMessageEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/chats/message/create';
+  static String chatListingEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/chats/room/list';
 
 
 }

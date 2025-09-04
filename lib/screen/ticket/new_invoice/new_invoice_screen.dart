@@ -1,13 +1,19 @@
-import 'package:technician/logic/cubits/new_invoice_cubit/new_invoice_cubit.dart';
+import 'package:flutter/services.dart';
+import 'package:path/path.dart';
+import 'package:technician/screen/ticket/update_invoice/update_invoice_cubit.dart';
 import 'package:technician/utils/export_files.dart';
+import 'package:technician/utils/toast_message.dart';
 import 'package:technician/widget/text_fiels.dart';
 
 class NewInvoiceScreen extends StatelessWidget {
-  const NewInvoiceScreen({super.key});
+  final String ticketSid;
+  final String clientId;
+
+  NewInvoiceScreen({super.key, required this.ticketSid, required this.clientId});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size(0.0, 5.0.h),
         child: buildAppBar(
@@ -25,16 +31,13 @@ class NewInvoiceScreen extends StatelessWidget {
   }
 
   Widget _buildMainBody() {
-    return  BlocBuilder<NewInvoiceCubit, NewInvoiceState>(
+    return BlocBuilder<UpdateInvoiceCubit, UpdateInvoiceState>(
       builder: (context, state) {
-        final cubit = context.read<NewInvoiceCubit>();
-        // final selected = cubit.value;
-        // int selected = 0;
-        // if (state is ServiceStatusLoaded) {
-        // }
+        final cubit = context.read<UpdateInvoiceCubit>();
         return SingleChildScrollView(
           child: Form(
-            key: cubit.form,
+            key: form,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -62,10 +65,13 @@ class NewInvoiceScreen extends StatelessWidget {
                 vGap(1.0.h),
 
                 CommonTextField(
-                    controller: cubit.laborHrsController,
-                    currentFocus: cubit.laborFocus,
-                    nextFocus: cubit.laborRateFocus,
-                    hintText: "Enter ${AppString.laborHours}"),
+                  controller: cubit.laborHrsController,
+                  currentFocus: cubit.laborFocus,
+                  nextFocus: cubit.laborRateFocus,
+                  textInputFormatter: [FilteringTextInputFormatter.digitsOnly],
+                  hintText: "Enter ${AppString.laborHours}",
+                  errorMessage: "please enter ${AppString.laborHours}",
+                ),
 
                 vGap(2.0.h),
                 //------labor rate  -----
@@ -81,10 +87,13 @@ class NewInvoiceScreen extends StatelessWidget {
 
                 vGap(1.0.h),
                 CommonTextField(
-                    controller: cubit.laborRateController,
-                    currentFocus: cubit.laborRateFocus,
-                    nextFocus: cubit.partNameFocus,
-                    hintText: AppString.enterLaborRate),
+                  controller: cubit.laborRateController,
+                  currentFocus: cubit.laborRateFocus,
+                  textInputFormatter: [FilteringTextInputFormatter.digitsOnly],
+                  nextFocus: cubit.partNameFocus,
+                  hintText: AppString.enterLaborRate,
+                  errorMessage: "please enter ${AppString.enterLaborRate}",
+                ),
                 vGap(2.0.h),
                 //------part name  -----
 
@@ -101,7 +110,8 @@ class NewInvoiceScreen extends StatelessWidget {
                     controller: cubit.partNameController,
                     currentFocus: cubit.partNameFocus,
                     nextFocus: cubit.partCostFocus,
-                    hintText: AppString.enterPartCost),
+                    errorMessage: "please enter ${AppString.enterPartName}",
+                    hintText: AppString.enterPartName),
                 vGap(2.0.h),
 
                 //------part cost -----
@@ -120,6 +130,8 @@ class NewInvoiceScreen extends StatelessWidget {
                     controller: cubit.partCostController,
                     currentFocus: cubit.partCostFocus,
                     nextFocus: cubit.travelFeeFocus,
+                    textInputFormatter: [FilteringTextInputFormatter.digitsOnly],
+                    errorMessage: "please enter ${AppString.enterPartCost}",
                     hintText: AppString.enterPartCost),
 
                 vGap(2.0.h),
@@ -139,6 +151,8 @@ class NewInvoiceScreen extends StatelessWidget {
                     controller: cubit.travelFeeController,
                     currentFocus: cubit.travelFeeFocus,
                     nextFocus: cubit.vatPerFocus,
+                    textInputFormatter: [FilteringTextInputFormatter.digitsOnly],
+                    errorMessage: "please enter ${AppString.travelFee}",
                     hintText: AppString.travelFee),
 
 
@@ -158,13 +172,14 @@ class NewInvoiceScreen extends StatelessWidget {
                 CommonTextField(
                     controller: cubit.vatPerController,
                     currentFocus: cubit.vatPerFocus,
+                    textInputFormatter: [FilteringTextInputFormatter.digitsOnly],
                     nextFocus: cubit.invoiceNoteFocus,
                     hintText: AppString.entreVat),
 
 
 
                 vGap(2.0.h),
-                //------var % -----
+                // //------var % -----
 
                 Text(
                   AppString.invoiceNote,
@@ -177,22 +192,18 @@ class NewInvoiceScreen extends StatelessWidget {
                 vGap(1.0.h),
 
                 CommonTextField(
-                  maxLine: 3,
+                    maxLine: 3,
                     controller: cubit.invoiceNoteController,
                     currentFocus: cubit.invoiceNoteFocus,
                     nextFocus: cubit.laborFocus,
+                    errorMessage: "please enter ${AppString.enterInvoiceNote}",
                     hintText: AppString.enterInvoiceNote),
-
 
 
                 vGap(4.0.h),
 
-                CommonButton(
-                  toolTipMessage: AppString.preview,
-                  bgColor: ColorHelper.primaryColor,
-                  onPress: () => context.pushNamed(RoutePath.invoiceSummeryScreen),
-                  buttonText: AppString.preview,
-                ),
+                _buildSubmit(context: context),
+
                 vGap(10.0.h),
 
               ],
@@ -202,5 +213,42 @@ class NewInvoiceScreen extends StatelessWidget {
       },
     ).paddingAll(DimensHelper.dimens_30);
   }
+
+  final form = GlobalKey<FormState>();
+
+  _buildSubmit({required BuildContext context}) {
+    return BlocConsumer<UpdateInvoiceCubit, UpdateInvoiceState>(
+      listener: (context, state) {
+        // if (state is UpdateInvoiceSuccess) {
+        //   // context.pushNamed(RoutePath.invoiceSummeryScreen, queryParameters: {"review_data": state.invoiceResponse??''});
+        //   toastMessage(state.invoiceResponse.message ?? "Invoice updated successfully");
+        // }
+      },
+      builder: (context, state) {
+        return CommonButton(
+          toolTipMessage: AppString.preview,
+          bgColor: ColorHelper.primaryColor,
+          onPress: () {
+            if (form.currentState!.validate()) {
+              context.read<UpdateInvoiceCubit>().invoiceModule(context: context, ticketId: ticketSid, clientId: clientId);
+            }
+          },
+          child: state is UpdateInvoiceWait
+              ? fixSizeLoader(color: ColorHelper.goldColor)
+              : Text(
+            AppString.preview,
+            style: AppTextStyles().nunitoSansTextStyle(
+              fontSize: FontHelper.size_16,
+              fontWeight: FontWeight.w700,
+              color: ColorHelper.whiteColor,
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+
+
 }
 

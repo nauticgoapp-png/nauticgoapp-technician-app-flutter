@@ -66,10 +66,10 @@ class HttpHelper {
     try {
       final apiResponse = await http.post(Uri.parse(url), body: body, headers: header(isRequireAuthorization));
 
-      printValue(url ,tag: "API POST URL: ",);
-      printValue(body ,tag: "API REQ BODY: ",);
-      printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
-      printValue(apiResponse.body ,tag: "API RESPONSE");
+      // printValue(url ,tag: "API POST URL: ",);
+      // printValue(body ,tag: "API REQ BODY: ",);
+      // printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
+      // printValue(apiResponse.body ,tag: "API RESPONSE");
 
       responseData = _returnResponse(response: apiResponse);
     } on SocketException {
@@ -97,10 +97,10 @@ class HttpHelper {
       }
 
 
-      // printValue(url ,tag: "API POST URL: ",);
-      // printValue(body ,tag: "API REQ BODY: ",);
-      // printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
-      // printValue(apiResponse.body ,tag: "API RESPONSE",);
+      printValue(url ,tag: "API POST URL: ",);
+      printValue(body ,tag: "API REQ BODY: ",);
+      printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
+      printValue(apiResponse.body ,tag: "API RESPONSE",);
 
       responseData = _returnResponse(response: apiResponse);
     } on SocketException {
@@ -129,10 +129,10 @@ class HttpHelper {
       }
 
 
-      printValue(url ,tag: "API POST URL: ",);
-      printValue(body ,tag: "API REQ BODY: ",);
-      printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
-      printValue(apiResponse.body ,tag: "API RESPONSE",);
+      // printValue(url ,tag: "API POST URL: ",);
+      // printValue(body ,tag: "API REQ BODY: ",);
+      // printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
+      // printValue(apiResponse.body ,tag: "API RESPONSE",);
 
       responseData = _returnResponse(response: apiResponse);
     } on SocketException {
@@ -278,8 +278,13 @@ Map<String, dynamic> _returnResponse({required http.Response response}) {
         success: false,
         message: "authorized 401",
       );
-
       throw UnauthorisedException(json.encode(errorResponse));
+
+    case 422:
+      var decodeError = json.decode(response.body.toString()) as Map<String, dynamic>;
+      toastMessage(decodeError['message']??'',color: ColorHelper.unusedColor,position:  DelightSnackbarPosition.top);
+      throw BadRequestException(response.body.toString());
+
 
     // case 401:
     //   StorageHelper().clear(routeName: RoutePath.loginScreen);
@@ -288,7 +293,6 @@ Map<String, dynamic> _returnResponse({required http.Response response}) {
     //       message: "authorized 401",
     //       );
 
-     throw UnauthorisedException(json.encode(errorResponse));
 
     case 403:
       throw InvalidInputException(response.body.toString());
@@ -317,36 +321,3 @@ Map<String, dynamic> _returnResponse({required http.Response response}) {
       throw FetchDataException(json.encode(errorResponse));
   }
 }
-
-
-
-// void showInSnackBar(String value) {
-//   scaffoldKey.currentState!.showSnackBar(SnackBar(content:Text(value)));
-// }
-//
-// extension on ScaffoldState {
-//   void showSnackBar(SnackBar snackBar) {}
-// }
-//
-//
-
-
-
-
-
-/*
-FirebaseCrashlytics.instance.setCustomKey('str_key', 'hello');
-
-
-FirebaseCrashlytics.instance.setCustomKey("int_key", 1);
-
-
-FirebaseCrashlytics.instance.setCustomKey("int_key", 1);
-
-
-FirebaseCrashlytics.instance.setCustomKey("float_key", 1.0);
-
-
-FirebaseCrashlytics.instance.setCustomKey("double_key", 1.0);
-
-throw Exception('this is 7nd Exception');*/

@@ -36,44 +36,76 @@ class TicketDetailModel {
 class Data {
   String? ticketId;
   String? ticketStatus;
+  String? ticketAssignedTime;
+  TicketCodeDetails? ticketCodeDetails;
   ClientInfo? clientInfo;
   VesselInfo? vesselInfo;
   ReportDetails? reportDetails;
 
-  Data(
-      {this.ticketId,
-        this.ticketStatus,
-        this.clientInfo,
-        this.vesselInfo,
-        this.reportDetails});
+  Data({
+    this.ticketId,
+    this.ticketStatus,
+    this.ticketAssignedTime,
+    this.ticketCodeDetails,
+    this.clientInfo,
+    this.vesselInfo,
+    this.reportDetails,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     ticketId = json['ticketId'];
     ticketStatus = json['ticketStatus'];
+    ticketAssignedTime = json['ticketAssignedTime'];
+    ticketCodeDetails = json['ticketCodeDetails'] != null
+        ? TicketCodeDetails.fromJson(json['ticketCodeDetails'])
+        : null;
     clientInfo = json['clientInfo'] != null
-        ? new ClientInfo.fromJson(json['clientInfo'])
+        ? ClientInfo.fromJson(json['clientInfo'])
         : null;
     vesselInfo = json['vesselInfo'] != null
-        ? new VesselInfo.fromJson(json['vesselInfo'])
+        ? VesselInfo.fromJson(json['vesselInfo'])
         : null;
     reportDetails = json['reportDetails'] != null
-        ? new ReportDetails.fromJson(json['reportDetails'])
+        ? ReportDetails.fromJson(json['reportDetails'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['ticketId'] = this.ticketId;
-    data['ticketStatus'] = this.ticketStatus;
-    if (this.clientInfo != null) {
-      data['clientInfo'] = this.clientInfo!.toJson();
+    final Map<String, dynamic> data = {};
+    data['ticketId'] = ticketId;
+    data['ticketStatus'] = ticketStatus;
+    data['ticketAssignedTime'] = ticketAssignedTime;
+    if (ticketCodeDetails != null) {
+      data['ticketCodeDetails'] = ticketCodeDetails!.toJson();
     }
-    if (this.vesselInfo != null) {
-      data['vesselInfo'] = this.vesselInfo!.toJson();
+    if (clientInfo != null) {
+      data['clientInfo'] = clientInfo!.toJson();
     }
-    if (this.reportDetails != null) {
-      data['reportDetails'] = this.reportDetails!.toJson();
+    if (vesselInfo != null) {
+      data['vesselInfo'] = vesselInfo!.toJson();
     }
+    if (reportDetails != null) {
+      data['reportDetails'] = reportDetails!.toJson();
+    }
+    return data;
+  }
+}
+
+class TicketCodeDetails {
+  String? name;
+  String? code;
+
+  TicketCodeDetails({this.name, this.code});
+
+  TicketCodeDetails.fromJson(Map<String, dynamic> json) {
+    name = json['name'];
+    code = json['code'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = {};
+    data['name'] = name;
+    data['code'] = code;
     return data;
   }
 }
@@ -81,27 +113,101 @@ class Data {
 class ClientInfo {
   String? fullName;
   String? email;
-  String? phone;
+  String? countryCode;
+  String? phoneNumber;
   String? clientId;
 
-  ClientInfo({this.fullName, this.email, this.phone, this.clientId});
+  ClientInfo(
+      {this.fullName, this.email, this.countryCode, this.phoneNumber, this.clientId});
 
   ClientInfo.fromJson(Map<String, dynamic> json) {
     fullName = json['fullName'];
     email = json['email'];
-    phone = json['phone'];
+    countryCode = json['countryCode'];
+    phoneNumber = json['phoneNumber'];
     clientId = json['clientId'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['fullName'] = this.fullName;
-    data['email'] = this.email;
-    data['phone'] = this.phone;
-    data['clientId'] = this.clientId;
+    final Map<String, dynamic> data = {};
+    data['fullName'] = fullName;
+    data['email'] = email;
+    data['countryCode'] = countryCode;
+    data['phoneNumber'] = phoneNumber;
+    data['clientId'] = clientId;
     return data;
   }
 }
+
+// class Data {
+//   String? ticketId;
+//   String? ticketStatus;
+//   ClientInfo? clientInfo;
+//   VesselInfo? vesselInfo;
+//   ReportDetails? reportDetails;
+//
+//   Data(
+//       {this.ticketId,
+//         this.ticketStatus,
+//         this.clientInfo,
+//         this.vesselInfo,
+//         this.reportDetails});
+//
+//   Data.fromJson(Map<String, dynamic> json) {
+//     ticketId = json['ticketId'];
+//     ticketStatus = json['ticketStatus'];
+//     clientInfo = json['clientInfo'] != null
+//         ? new ClientInfo.fromJson(json['clientInfo'])
+//         : null;
+//     vesselInfo = json['vesselInfo'] != null
+//         ? new VesselInfo.fromJson(json['vesselInfo'])
+//         : null;
+//     reportDetails = json['reportDetails'] != null
+//         ? new ReportDetails.fromJson(json['reportDetails'])
+//         : null;
+//   }
+//
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = new Map<String, dynamic>();
+//     data['ticketId'] = this.ticketId;
+//     data['ticketStatus'] = this.ticketStatus;
+//     if (this.clientInfo != null) {
+//       data['clientInfo'] = this.clientInfo!.toJson();
+//     }
+//     if (this.vesselInfo != null) {
+//       data['vesselInfo'] = this.vesselInfo!.toJson();
+//     }
+//     if (this.reportDetails != null) {
+//       data['reportDetails'] = this.reportDetails!.toJson();
+//     }
+//     return data;
+//   }
+// }
+//
+// class ClientInfo {
+//   String? fullName;
+//   String? email;
+//   String? phone;
+//   String? clientId;
+//
+//   ClientInfo({this.fullName, this.email, this.phone, this.clientId});
+//
+//   ClientInfo.fromJson(Map<String, dynamic> json) {
+//     fullName = json['fullName'];
+//     email = json['email'];
+//     phone = json['phone'];
+//     clientId = json['clientId'];
+//   }
+//
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = new Map<String, dynamic>();
+//     data['fullName'] = this.fullName;
+//     data['email'] = this.email;
+//     data['phone'] = this.phone;
+//     data['clientId'] = this.clientId;
+//     return data;
+//   }
+// }
 
 class VesselInfo {
   String? name;
@@ -209,6 +315,8 @@ class ReportDetails {
   String? urgencyLevel;
   String? description;
   String? issueCategory;
+  bool? isAccepted;
+  bool? isDeclined;
   List<Attachments>? attachments;
 
   ReportDetails(
@@ -216,6 +324,8 @@ class ReportDetails {
         this.urgencyLevel,
         this.description,
         this.issueCategory,
+        this.isAccepted,
+        this.isDeclined,
         this.attachments});
 
   ReportDetails.fromJson(Map<String, dynamic> json) {
@@ -223,6 +333,8 @@ class ReportDetails {
     urgencyLevel = json['urgencyLevel'];
     description = json['description'];
     issueCategory = json['issueCategory'];
+    isAccepted = json['isAccepted'];
+    isDeclined = json['isDeclined'];
     if (json['attachments'] != null) {
       attachments = <Attachments>[];
       json['attachments'].forEach((v) {
@@ -237,6 +349,8 @@ class ReportDetails {
     data['urgencyLevel'] = this.urgencyLevel;
     data['description'] = this.description;
     data['issueCategory'] = this.issueCategory;
+    data['isAccepted'] = this.isAccepted;
+    data['isDeclined'] = this.isDeclined;
     if (this.attachments != null) {
       data['attachments'] = this.attachments!.map((v) => v.toJson()).toList();
     }
@@ -245,6 +359,7 @@ class ReportDetails {
 }
 
 class Attachments {
+  String? url;
   String? originalName;
   String? filename;
   String? uploadedPath;
@@ -255,6 +370,7 @@ class Attachments {
 
   Attachments(
       {this.originalName,
+        this.url,
         this.filename,
         this.uploadedPath,
         this.fileType,
@@ -264,6 +380,7 @@ class Attachments {
 
   Attachments.fromJson(Map<String, dynamic> json) {
     originalName = json['originalName'];
+    url = json['url'];
     filename = json['filename'];
     uploadedPath = json['uploadedPath'];
     fileType = json['fileType'];
@@ -275,6 +392,7 @@ class Attachments {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['originalName'] = this.originalName;
+    data['url'] = this.url;
     data['filename'] = this.filename;
     data['uploadedPath'] = this.uploadedPath;
     data['fileType'] = this.fileType;

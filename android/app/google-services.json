@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "285093307415",
+    "project_id": "nauticgo01",
+    "storage_bucket": "nauticgo01.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:285093307415:android:b6df1f04e9008aa159a852",
+        "android_client_info": {
+          "package_name": "com.app.nauticgo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2NE7jXM0y_u9wLYaCLyc1tElZCWjFgLw"
+        },
+        {
+          "current_key": "AIzaSyAsT-HuvXszTaai9-kYu1SEyIXx18fsjaU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:285093307415:android:6543eb677b95899a59a852",
+        "android_client_info": {
+          "package_name": "com.nauticgo.technician"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2NE7jXM0y_u9wLYaCLyc1tElZCWjFgLw"
+        },
+        {
+          "current_key": "AIzaSyAsT-HuvXszTaai9-kYu1SEyIXx18fsjaU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

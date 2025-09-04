@@ -25,3 +25,14 @@ class DashboardIndexChanged extends DashboardState {
   int get hashCode => selectedIndex.hashCode ^ isSwitchOn.hashCode;
 }
 
+
+
+final class AvailablityStatusInitial extends DashboardState {}
+final class AvailablityStatusLoading extends DashboardState {}
+final class AvailablityStatusDone extends DashboardState {
+  final dynamic responseData;
+  AvailablityStatusDone(this.responseData);
+}
+final class AvailablityStatusIssue extends DashboardState {}
+
+

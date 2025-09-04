@@ -23,7 +23,7 @@
 //                 color: ColorHelper.goldColor)),
 //
 //             vGap(3.0.h),
-//             customAssetImage(imgName: AppImages.subCancelIcon, height: DimensHelper.dimens_100),
+//             customAssetImage(imgName: AppImages.statusGoldIcon, height: DimensHelper.dimens_100),
 //             vGap(3.0.h),
 //             Text(AppString.cancelConfirm,
 //                 textAlign: TextAlign.center,

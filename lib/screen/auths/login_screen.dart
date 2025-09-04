@@ -24,29 +24,26 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: SafeArea(
-        child: _buildMain(),
-      ),
+      appBar: AppBar(automaticallyImplyLeading: false),
+      // resizeToAvoidBottomInset: false,
+      body: _buildMain(),
       // bottomNavigationBar: updateButton(),
     );
   }
 
   //------build_main_screen--------
   _buildMain() {
-    // return BlocBuilder<LoginCubit, LoginState>(
-    //   builder: (context, state) {
-    //     LoginCubit cubit = context.read<LoginCubit>();
         return Form(
             key: formKey,
+            // autovalidateMode: AutovalidateMode.onUserInteraction,
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  const Align(
-                      alignment: Alignment.topLeft,
-                      child: BackButtonWidget()),
-
-                  vGap(2.0.h),
+                  // const Align(
+                  //     alignment: Alignment.topLeft,
+                  //     child: BackButtonWidget()),
+                  //
+                  // vGap(2.0.h),
                   customAssetImage(
                       imgName: AppImages.appLogo,
                       height: 8.0.h
@@ -113,11 +110,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
               ),
             )
-        )
-    //     ;
-    //   },
-    // )
-        .paddingAll(DimensHelper.dimens_30);
+        ).paddingSymmetric(horizontal:  DimensHelper.dimens_30);
   }
 
 

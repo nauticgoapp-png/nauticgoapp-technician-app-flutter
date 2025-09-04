@@ -41,6 +41,10 @@ class StorageHelper {
   bool getIsLogin(){return _pref.getBool('isLogin')??false;}
 
 
+  void setNotificationPermission({value}){_pref.setBool("setNotificationPermission", value ?? true);}
+  bool getNotificationPermission(){return _pref.getBool('setNotificationPermission')??false;}
+
+
   void setUserBearerToken(value){_pref.setString("token", value ?? '');}
   String getUserBearerToken(){return _pref.getString('token')?? '';}
 
@@ -80,6 +84,33 @@ class StorageHelper {
 
   void setResetPasswordToken(value){_pref.setString("reset_password_token", value ?? '');}
   String getResetPasswordToken(){return _pref.getString('reset_password_token')?? '';}
+
+
+
+
+  void setAddress(value){_pref.setString("app_location", value ?? '');}
+  String getAddress(){return _pref.getString('app_location')?? '';}
+
+
+
+
+  void setLat(value){_pref.setString("lat", value ?? '0.0');}
+  String getLat(){return _pref.getString('lat')?? '0.0';}
+
+  void setLong(value){_pref.setString("lng", value ?? '0.0');}
+  String getLong(){return _pref.getString('lng')?? '0.0';}
+
+// --------- client location-----
+
+  void setClientLat(value){_pref.setString("lat", value ?? '0.0');}
+  String getClientLat(){return _pref.getString('lat')?? '0.0';}
+
+  void setClientLong(value){_pref.setString("lng", value ?? '0.0');}
+  String getClientLong(){return _pref.getString('lng')?? '0.0';}
+
+
+  void setClientId(value){_pref.setString("client_id", value ?? '');}
+  String getClientId(){return _pref.getString('client_id')?? '';}
 
 
 

@@ -13,16 +13,16 @@ class AssignedJobCubit extends Cubit<AssignedJobState> {
 
 
   Future<void> fetchHomeAssignJob() async {
-    if(!await isNetworkAvailable()){
-      toastMessage(AppString.connectYourInternet);
-    }else{
+    // if(!await isNetworkAvailable()){
+    //   toastMessage(AppString.connectYourInternet);
+    // }else{
       emit(AssignedJobLoading());
       await ClientRequest.assignedJobModule().then((value){
         emit(AssignedJobSuccess(value));
       }).onError((error, stackTrace){
         emit(AssignedJobError());
       });
-    }
+    // }
 
 
   }

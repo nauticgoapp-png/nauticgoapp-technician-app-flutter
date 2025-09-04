@@ -1,9 +1,10 @@
-// import 'package:maps_launcher/maps_launcher.dart';
-import 'package:delightful_toast/toast/utils/enums.dart';
+import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/logic/cubits/ticket_cubit/ticket_details/ticket_detail_cubit.dart';
-import 'package:technician/model/ticket_model/assign_ticket_detail_model.dart';
+import 'package:technician/screen/ticket/new_invoice/navigate_to_location.dart';
+import 'package:technician/services/location_service/location_cubit.dart';
+import 'package:technician/services/location_service/location_cubit_state.dart';
 import 'package:technician/utils/export_files.dart';
-import 'package:technician/utils/toast_message.dart';
+import 'package:technician/widget/date_convertor.dart';
 import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
 
 
@@ -37,36 +38,7 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
                   color: ColorHelper.goldColor),
             )),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        floatingActionButton: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            CommonButton(
-              toolTipMessage: AppString.accept,
-              bgColor: ColorHelper.whiteColor,
-              borderColor: ColorHelper.goldColor,
-              borderWidth: 1.0,
-              onPress: () => context.pushNamed(RoutePath.acceptDeclinedJobScreen, queryParameters: {'ticketId': widget.ticketId}),
-              // context.pushNamed(RoutePath.serviceStatusScreen),
-              // _showConfirmPaySheet(context),
-              child: Text(AppString.accept,
-                style: AppTextStyles().nunitoSansTextStyle(
-                    fontSize: FontHelper.size_18,
-                    fontWeight: FontWeight.bold,
-                    color: ColorHelper.goldColor),
-              ),
-              // buttonText: AppString.goToDashboard,
-
-            ),
-            vGap(2.0.h),
-            CommonButton(
-              toolTipMessage: AppString.navigate,
-              bgColor: ColorHelper.primaryColor,
-              onPress: () => context.pushNamed(RoutePath.serviceStatusScreen, queryParameters: {'ticketId': widget.ticketId} ),
-              buttonText: AppString.navigate,
-            ),
-            vGap(2.0.h),
-          ],
-        ).paddingSymmetric(horizontal: DimensHelper.dimens_30),
+        floatingActionButton: _buildSubmitButton(),
         body: _buildMainBody()
     );
   }
@@ -130,6 +102,7 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
           return shimmerPlaceholder(width: double.maxFinite, height: 20.0.h);
         }
         else if (state is TicketDetailSuccess) {
+          StorageHelper().setClientId(state.dataResponse?.data?.clientInfo?.clientId??'');
           return Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
@@ -152,7 +125,7 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
                 comTile(
                     icon: AppImages.phoneIcon,
                     h: 26.0,
-                    text: 'Contact Number', subText: state.dataResponse?.data?.clientInfo?.phone ?? '')
+                    text: 'Contact Number', subText: state.dataResponse?.data?.clientInfo?.phoneNumber ?? '')
               ],
             ),
           );
@@ -182,7 +155,7 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
                 children: [
                   vGap(1.0.h),
                   titleWidget(text: "Reported"),
-                  subTitleWidget(subText: state.dataResponse?.data?.reportDetails?.createdAt ?? ''),
+                  subTitleWidget(subText: formatDateWithTime(state.dataResponse?.data?.reportDetails?.createdAt ?? '')),
                   vGap(1.0.h),
                   titleWidget(text: 'Urgency'),
                   subTitleWidget(subText: state.dataResponse?.data?.reportDetails?.urgencyLevel ?? ''),
@@ -192,7 +165,7 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
                   vGap(1.0.h),
                   titleWidget(text: 'Attachments'),
                   vGap(1.0.h),
-                  _buildAttachments(attachments: state.dataResponse?.data?.reportDetails?.attachments ?? []),
+                  _buildAttachments(),
                 ],
               ),
             );
@@ -203,90 +176,201 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
   }
 
   //-------attachments---------
-  _buildAttachments({List<Attachments>? attachments}) {
-    return SizedBox(
-      height: DimensHelper.dimens_120,
-      child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          itemCount: attachments?.length ?? 0,
-          // padding: EdgeInsets.symmetric(horizontal: 16),
-          separatorBuilder: (_, __) => SizedBox(width: 4.0.w),
-          itemBuilder: (context, index) =>
-              ClipRRect(
-                borderRadius: BorderRadius.circular(DimensHelper.dimens_10),
-                child: customAssetImage(
-                  imgName: AppImages.tempImg,
-                ),
-              )
 
+  _buildAttachments() {
+    return SizedBox(
+      height: DimensHelper.dimens_100,
+      child: BlocBuilder<TicketDetailCubit, TicketDetailState>(
+        builder: (context, state) {
+          if (state is TicketDetailWaiting) {}
+          else if (state is TicketDetailError) {}
+          else if (state is TicketDetailSuccess) {
+            return ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: state.dataResponse?.data?.reportDetails?.attachments?.length ?? 0,
+                separatorBuilder: (_, __) => SizedBox(width: 4.0.w),
+                itemBuilder: (context, index) =>
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(DimensHelper.dimens_10),
+                      child: customNetworkImage(
+                          width: 20.0.w,
+                          fit: BoxFit.cover,
+                          imgUrl: state.dataResponse?.data?.reportDetails?.attachments?[index].url ?? '',
+                          loadingWidget: imageLoadingEffect(decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10.0)),
+                          )
+                      ),
+                    ));
+          }
+          return const SizedBox.shrink();
+        },
       ),
     );
   }
+
 
 //---------technician Info-------
   _buildTechInfo() {
     return BlocBuilder<TicketDetailCubit, TicketDetailState>(
       builder: (context, state) {
-      if (state is TicketDetailWaiting) {
-        return shimmerPlaceholder(width: double.maxFinite, height: 20.0.h);
-      }
-      else if (state is TicketDetailSuccess) {
-        return Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
-            border: Border.all(color: ColorHelper.grey200),
-          ),
-          padding: const EdgeInsets.all(DimensHelper.dimens_20),
-          margin: const EdgeInsets.symmetric(vertical: DimensHelper.dimens_8),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        infoContent(subTitle: state.dataResponse?.data?.vesselInfo?.name ?? ''),
-                        vGap(1.0.h),
-                        infoContent(title: 'Yatch Make', subTitle: state.dataResponse?.data?.vesselInfo?.yatchMake ?? ''),
-                      ],
+        if (state is TicketDetailWaiting) {
+          return shimmerPlaceholder(width: double.maxFinite, height: 20.0.h);
+        }
+        else if (state is TicketDetailSuccess) {
+          return Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
+              border: Border.all(color: ColorHelper.grey200),
+            ),
+            padding: const EdgeInsets.all(DimensHelper.dimens_20),
+            margin: const EdgeInsets.symmetric(vertical: DimensHelper.dimens_8),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          infoContent(subTitle: state.dataResponse?.data?.vesselInfo?.name ?? ''),
+                          vGap(1.0.h),
+                          infoContent(title: 'Yatch Make', subTitle: state.dataResponse?.data?.vesselInfo?.yatchMake ?? ''),
+                        ],
+                      ),
                     ),
-                  ),
-                  hGap(2.0.w),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        infoContent(title: 'Type', subTitle: state.dataResponse?.data?.vesselInfo?.boatType ?? ''),
-                        vGap(1.0.h),
-                        infoContent(title: 'Map Link', subTitle: 'Open Map'),
-                      ],
+                    hGap(2.0.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          infoContent(title: 'Type', subTitle: state.dataResponse?.data?.vesselInfo?.boatType ?? ''),
+                          vGap(1.0.h),
+                          infoContent(title: 'Map Link', subTitle: 'Open Map'),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
 
-              vGap(2.0.h),
+                vGap(2.0.h),
 
-              opnMapButton(
-                onPressed: () {
-                  setState(() => toastMessage("In_progress...", color: ColorHelper.unusedColor, position: DelightSnackbarPosition.top));
-                  // MapsLauncher.launchCoordinates(
-                  //     state?.unformatLatLngData?.latitude??0.0,
-                  //     state?.unformatLatLngData?.longitude??0.0,
-                  //     "label");
-                },
-              )
 
-            ],
-          ),
+                opnMapButton(
+                  context: context,
 
-        );
-      }
-      return const SizedBox.shrink();
+          lat : state.dataResponse?.data?.vesselInfo?.unformatLatLngData?.latitude.toString(),
+          long: state.dataResponse?.data?.vesselInfo?.unformatLatLngData?.longitude.toString(),
+                  // onPressed: ()  {
+                  //   var lat =   state.dataResponse?.data?.vesselInfo?.unformatLatLngData?.latitude.toString();
+                  //   var long =   state.dataResponse?.data?.vesselInfo?.unformatLatLngData?.longitude.toString();
+                  //   lat : lat;
+                  //   long: long;
+                  //   print('data----${state.dataResponse?.data?.vesselInfo?.unformatLatLngData?.latitude.toString()}');
+                  //   // Navigator.of(context).push(
+                  //   //   MaterialPageRoute(
+                  //   //     builder: (_) => const NavigateToLocationScreen(
+                  //   //       // userLat: '28.621025',
+                  //   //       // userLng: '77.0817868',
+                  //   //       // initialTechLat: '28.62101279306096',
+                  //   //       // initialTechLng: '77.08171654464799',
+                  //   //       // technicianPositionStream: technicianLocationStream,
+                  //   //       // userPositionStream: userLocationStream, // optional
+                  //   //     ),
+                  //   //   ),
+                  //   // );
+                  //
+                  //
+                  //
+                  // },
+                )
+
+              ],
+            ),
+
+          );
+        }
+        return const SizedBox.shrink();
       },
     );
+  }
+
+
+  //---- build button----
+
+  _buildSubmitButton() {
+    return BlocBuilder<TicketDetailCubit, TicketDetailState>(
+      builder: (context, state) {
+        if (state is TicketDetailWaiting) {
+          return shimmerPlaceholder(width: double.maxFinite, height: 10.0.h);
+        } else if (state is TicketDetailSuccess) {
+          return  Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              state.dataResponse?.data?.reportDetails?.isAccepted == true ?
+              CommonButton(
+                toolTipMessage: AppString.serviceStatus,
+                bgColor: ColorHelper.whiteColor,
+                borderColor: ColorHelper.goldColor,
+                borderWidth: 1.0,
+                onPress: () => context.pushNamed(RoutePath.serviceStatusScreen, queryParameters: {'ticketId': widget.ticketId}),
+                child: Text(AppString.serviceStatus,
+                  style: AppTextStyles().nunitoSansTextStyle(
+                      fontSize: FontHelper.size_18,
+                      fontWeight: FontWeight.bold,
+                      color: ColorHelper.goldColor),
+                ),
+              ):
+              state.dataResponse?.data?.reportDetails?.isDeclined == true ?
+              CommonButton(
+                toolTipMessage: 'Ticket is declined yet.',
+                bgColor: ColorHelper.whiteColor,
+                borderColor: ColorHelper.goldColor,
+                borderWidth: 1.0,
+                onPress: (){},
+                child: Text('Ticket is declined yet.',
+                  style: AppTextStyles().nunitoSansTextStyle(
+                      fontSize: FontHelper.size_18,
+                      fontWeight: FontWeight.bold,
+                      color: ColorHelper.goldColor),
+                ),
+              ):
+              CommonButton(
+                toolTipMessage: AppString.accept,
+                bgColor: ColorHelper.whiteColor,
+                borderColor: ColorHelper.goldColor,
+                borderWidth: 1.0,
+                onPress: () => context.pushNamed(RoutePath.acceptDeclinedJobScreen,
+                    queryParameters: {'ticketId': widget.ticketId, 'ticketStatus': ''}).then((result){
+                  context.read<TicketDetailCubit>().ticketDetailCaller(ticketId: widget.ticketId ?? '');
+                }),
+
+                child: Text(AppString.accept,
+                  style: AppTextStyles().nunitoSansTextStyle(
+                      fontSize: FontHelper.size_18,
+                      fontWeight: FontWeight.bold,
+                      color: ColorHelper.goldColor),
+                ),
+              ),
+
+
+
+
+              // vGap(2.0.h),
+              // _navigateToMap(context: context),
+              // CommonButton(
+              //   toolTipMessage: AppString.navigate,
+              //   bgColor: ColorHelper.primaryColor,
+              //   onPress: () => context.pushNamed(RoutePath.navigateToLocationScreen),
+              //   // onPress: () => context.pushNamed(RoutePath.serviceStatusScreen, queryParameters: {'ticketId': widget.ticketId}),
+              //   buttonText: AppString.navigate,
+              // ),
+              vGap(2.0.h),
+            ],
+          );
+        }
+        return const SizedBox.shrink();
+      },
+    ).paddingSymmetric(horizontal: DimensHelper.dimens_30);
   }
 
 }
@@ -354,7 +438,7 @@ Widget etsText({title, titleStyle, subTitle, subStyle}) {
             fontWeight: FontWeight.w500,
             color: ColorHelper.goldColor),
       ),
-      Text(subTitle ?? '100.00',
+      Text(subTitle ?? '00.00',
         style: subStyle ?? AppTextStyles().nunitoSansTextStyle(
             fontSize: FontHelper.size_14,
             fontWeight: FontWeight.w700,
@@ -364,3 +448,20 @@ Widget etsText({title, titleStyle, subTitle, subStyle}) {
   ).paddingOnly(bottom: DimensHelper.dimens_14);
 }
 
+
+_navigateToMap({required BuildContext context}) {
+  return BlocProvider(
+    create: (context) => LocationCubit(),
+    child: BlocBuilder<LocationCubit, LocationState>(
+      builder: (context, state) {
+        if (state is LocationLoaded) {}
+        return state is LocationLoading ? fixSizeLoader(color: ColorHelper.primaryColor, size: DimensHelper.dimens_40) : CommonButton(
+          toolTipMessage: AppString.navigate,
+          bgColor: ColorHelper.primaryColor,
+          onPress: () => context.read<LocationCubit>().getCurrentLocation(context: context),
+          buttonText: AppString.navigate,
+        );
+      },
+    ),
+  );
+}

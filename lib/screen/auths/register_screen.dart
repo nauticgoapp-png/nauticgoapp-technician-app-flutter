@@ -59,6 +59,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   _buildMain(){
     return Form(
         key: _formKey,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         child: ListView(
           children: [
 

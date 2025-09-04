@@ -8,6 +8,7 @@ import 'package:technician/main.dart';
 import 'package:technician/model/auth_model/login_model.dart';
 import 'package:technician/network_manager/client_service.dart';
 import 'package:technician/route/route_paths.dart';
+import 'package:technician/services/push_notification/notification_service.dart';
 import 'package:technician/utils/check_internet_wrapper.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -38,8 +39,9 @@ class LoginCubit extends Cubit<LoginState> {
 
 
   loginApi({required BuildContext context, email, pass})  async {
-
-    if(!await isNetworkAvailable()){
+   var fcmToken = await PushNotification().getDeviceToken();
+   emit(LoginLoading());
+   if(!await isNetworkAvailable()){
       navigatorKey.currentContext?.showCustomSnackBar("please check internet connection.");
     }else{
       var params = json.encode({
@@ -47,10 +49,9 @@ class LoginCubit extends Cubit<LoginState> {
         "password": pass ?? '',
         "deviceType": Platform.isIOS ? 'ios' : 'android',
         "deviceId": StorageHelper().getDeviceId(),
-        "devicePushToken":"1234"
+        "devicePushToken": fcmToken ?? "text"
       });
 
-        emit(LoginLoading());
 
         ClientRequest.loginApi(reqBody: params).then((response){
           // if(response.success == true){

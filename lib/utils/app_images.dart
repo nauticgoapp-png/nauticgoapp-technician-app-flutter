@@ -41,6 +41,7 @@ class AppImages {
   static const String assignIcon = "$iconFilePath/assign_time_icon.png";
   static const String statusGoldIcon = "$iconFilePath/status_gold_icon.png";
   static const String timeIcon = "$iconFilePath/time_icon.png";
+  static const String invoiceIcon = "$iconFilePath/invoice_icon.png";
 
 
   //----detail page icon

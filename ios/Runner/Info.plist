@@ -24,12 +24,27 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<true/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>We need to access your camera to scan QR codes</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>We need access to your files to allow you to upload documents.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>We use your location to provide accurate weather details based on your current area. Location access is required for this feature to work properly.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>We use your location to provide accurate weather details based on your current area. Location access is required for this feature to work properly.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>We’d like to access your photo library so you can choose a profile picture to personalize your account.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

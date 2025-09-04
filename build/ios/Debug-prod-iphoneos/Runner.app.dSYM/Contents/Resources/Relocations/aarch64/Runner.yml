@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/ajaykumar/Desktop/Worsplace/nauticgo_apps/nauticgo-Technician-App/build/ios/Debug-prod-iphoneos/Runner.app/Runner'
+relocations:     []
+...

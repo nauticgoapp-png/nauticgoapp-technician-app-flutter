@@ -1,6 +1,7 @@
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/assigned_job_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_state.dart';
+import 'package:technician/services/location_service/location_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/widget/home_widget/home_assigned_job_loading.dart';
 import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
@@ -21,6 +22,7 @@ class _HomePageState extends State<HomePage> {
     WidgetsBinding.instance.addPostFrameCallback((stamp) {
       context.read<MatrixCubit>().fetchHomeMatrix();
       context.read<AssignedJobCubit>().fetchHomeAssignJob();
+      context.read<LocationCubit>().getCurrentLocation(context: context);
     });
     super.initState();
   }
@@ -91,10 +93,8 @@ class _HomePageState extends State<HomePage> {
                               client:valueIdx?.clientName??'',
                               location: '${valueIdx?.formattedLatLng?.latDms??''} ${valueIdx?.formattedLatLng?.longDms??''}'  ,
                               onEdit: () => print("Edit tapped"),
-                              fallBack: (){
-                                print("data is here ----->$id");
-                                context.pushNamed(RoutePath.ticketViewDetail,  queryParameters: {'ticketId': id});
-                              },
+                              fallBack: () => context.pushNamed(RoutePath.ticketViewDetail,  queryParameters: {'ticketId': id}),
+                              cardClick: () => context.pushNamed(RoutePath.ticketViewDetail,  queryParameters: {'ticketId': id}),
                               onDelete: () => print("Delete tapped")
                           ),
                         );
