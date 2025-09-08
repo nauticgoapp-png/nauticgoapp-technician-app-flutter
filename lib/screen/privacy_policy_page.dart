@@ -41,7 +41,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
         BlocBuilder<StaticPageCubit, StaticPageState>(
           builder: (context, state) {
             if(state is StaticPageLoading){
-              return  fixSizeLoader(color: ColorHelper.primaryColor).paddingOnly(top: 20.0.h);
+              return  fixSizeLoader(color: ColorHelper.primaryColor, size: 40.0).paddingOnly(top: 20.0.h);
             }else if(state is StaticPageLoaded){
               return viewHtml(context.read<StaticPageCubit>().contentData??'');
             }

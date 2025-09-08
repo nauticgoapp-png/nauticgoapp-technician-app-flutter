@@ -40,9 +40,9 @@ class HttpHelper {
     try {
       final apiResponse = await http.get(Uri.parse(url), headers: header(isRequireAuthorization));
 
-      printValue(url ,tag: "API GET URL: ",);
-      printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
-      printValue(apiResponse.body ,tag: "API RESPONSE",);
+      // printValue(url ,tag: "API GET URL: ",);
+      // printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
+      // printValue(apiResponse.body ,tag: "API RESPONSE",);
 
       responseData = _returnResponse(response: apiResponse);
     } on SocketException {

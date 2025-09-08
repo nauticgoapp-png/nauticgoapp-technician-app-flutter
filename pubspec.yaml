@@ -2,7 +2,7 @@ name: technician
 description: "A new Flutter project."
 publish_to: 'none'
 
-version: 1.0.0+5
+version: 1.0.0+6
 
 environment:
   sdk: ^3.5.1
@@ -50,6 +50,7 @@ dependencies:
   firebase_messaging: ^15.2.4
   firebase_analytics: ^11.4.5
   firebase_crashlytics: ^4.3.4
+  socket_io_client: ^3.1.2
 
 #  maps_launcher: ^3.0.0+1
 

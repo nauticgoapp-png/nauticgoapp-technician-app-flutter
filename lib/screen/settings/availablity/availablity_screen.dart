@@ -1,3 +1,4 @@
+import 'package:technician/logic/cubits/dashboard_cubit/available_cubit/availablity_status_cubit.dart';
 import 'package:technician/logic/cubits/setting_cubit/availablity_cubit/availablity_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 
@@ -28,7 +29,7 @@ class _AvailablityScreenState extends State<AvailablityScreen> {
                   fontWeight: FontWeight.w700,
                   color: ColorHelper.goldColor),
             )),
-        bottomNavigationBar:_buildSubmit(),
+        bottomNavigationBar: _buildSubmit(),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -44,21 +45,24 @@ class _AvailablityScreenState extends State<AvailablityScreen> {
   _buildMainBody() {
     return BlocBuilder<AvailablityCubit, AvailablityState>(
       builder: (context, state) {
-      if (state is AvailablityInitial) {}
-      else if (state is AvailablitySuccess){
+        if (state is AvailablityInitial) {}
+        else if(state is AvailablityWaiting){
+          return fixSizeLoader(color: ColorHelper.primaryColor,size: 40.0);
+        }
+        else if (state is AvailablitySuccess) {
           return ListView.separated(
-            itemCount: state.responseData?.data?.serviceCategories?.length??0,
+            itemCount: state.responseData?.data?.serviceCategories?.length ?? 0,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             separatorBuilder: (context, index) => const SizedBox(height: DimensHelper.dimens_0),
             itemBuilder: (context, index) {
               var title = state.responseData?.data?.serviceCategories?[index].name ?? '';
-              bool  isChecked = state.responseData?.data?.serviceCategories?[index].isSelected ?? false;
+              bool isChecked = state.responseData?.data?.serviceCategories?[index].isSelected ?? false;
               return CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
                 activeColor: ColorHelper.goldColor,
                 checkColor: ColorHelper.whiteColor,
-                side: const BorderSide(color:ColorHelper.greyTitleText,width: 1.4),
+                side: const BorderSide(color: ColorHelper.greyTitleText, width: 1.4),
                 checkboxShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DimensHelper.dimens_4)),
                 dense: true,
                 title: Text(title,
@@ -106,7 +110,7 @@ class _AvailablityScreenState extends State<AvailablityScreen> {
               color: ColorHelper.primaryColor),
         ).paddingOnly(top: DimensHelper.dimens_30, bottom: DimensHelper.dimens_10, left: DimensHelper.dimens_30),
 
-        buildCurvedCardContent(availablityValue : true)
+        buildCurvedCardContent(availablityValue: true)
 
       ],
     );
@@ -115,14 +119,57 @@ class _AvailablityScreenState extends State<AvailablityScreen> {
 
   //----- submit button-----
 
- _buildSubmit(){
-    return  CommonButton(
-      onPress: (){},
+
+  _buildSubmit() {
+    return CommonButton(
+      onPress: () {
+        final state = context
+            .read<AvailablityCubit>()
+            .state;
+        if (state is AvailablitySuccess) {
+          final selectedIds = state.responseData?.data?.serviceCategories
+              ?.where((item) => item.isSelected == true).map((item) => item.sId).toList() ?? [];
+
+          final params = {
+            "type": "p-setting",
+            "available": state.responseData?.data?.availability ?? false,
+            "serviceCategories": selectedIds
+          };
+
+          print("params------->${params}");
+
+          // call API
+          context.read<AvailablityStatusCubit>().availablityStatus(params: params);
+        }
+      },
       bgColor: ColorHelper.primaryColor,
       buttonText: AppString.saveAvailablity,
       toolTipMessage: AppString.saveAvailablity,
       buttonMargin: const EdgeInsets.all(DimensHelper.dimens_30),
     );
- }
+  }
+
+
+// _buildSubmit(){
+//    return  CommonButton(
+//      onPress: (){
+//
+//
+//        //----handle submit
+//
+//        context.read<AvailablityStatusCubit>().availablityStatus(params: {
+//          "type":"p-setting"
+//          ,"available": false
+//          ,"serviceCategories":["6889f869292a3fcfa3d4898f","6889f89e292a3fcfa3d48994"]
+//        });
+//
+//      },
+//      bgColor: ColorHelper.primaryColor,
+//      buttonText: AppString.saveAvailablity,
+//      toolTipMessage: AppString.saveAvailablity,
+//      buttonMargin: const EdgeInsets.all(DimensHelper.dimens_30),
+//    );
+// }
+
 
 }

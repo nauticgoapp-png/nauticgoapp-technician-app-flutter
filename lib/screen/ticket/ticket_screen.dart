@@ -160,7 +160,7 @@ class _TicketPageState extends State<TicketPage> {
                           );
                         } else {
                           return cubit.hasMoreData
-                              ? fixSizeLoader(color: ColorHelper.goldColor).paddingOnly(bottom: DimensHelper.dimens_10)
+                              ? fixSizeLoader(color: ColorHelper.primaryColor, size: 30.0).paddingOnly(bottom: DimensHelper.dimens_10)
                               : const SizedBox.shrink();
                         }
                       },
@@ -174,11 +174,10 @@ class _TicketPageState extends State<TicketPage> {
 
 
 
-          vGap(2.0.h),
 
 
         ],
-      ).paddingAll(DimensHelper.dimens_30),
+      ).paddingOnly(left: DimensHelper.dimens_30, right: DimensHelper.dimens_30, top: DimensHelper.dimens_30),
     );
   }
 

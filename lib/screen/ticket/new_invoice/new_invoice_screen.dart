@@ -226,7 +226,7 @@ class NewInvoiceScreen extends StatelessWidget {
       },
       builder: (context, state) {
         return CommonButton(
-          toolTipMessage: AppString.preview,
+          toolTipMessage: AppString.submitText,
           bgColor: ColorHelper.primaryColor,
           onPress: () {
             if (form.currentState!.validate()) {
@@ -236,7 +236,7 @@ class NewInvoiceScreen extends StatelessWidget {
           child: state is UpdateInvoiceWait
               ? fixSizeLoader(color: ColorHelper.goldColor)
               : Text(
-            AppString.preview,
+            AppString.submitText,
             style: AppTextStyles().nunitoSansTextStyle(
               fontSize: FontHelper.size_16,
               fontWeight: FontWeight.w700,

@@ -64,21 +64,27 @@ class UpdateInvoiceCubit extends Cubit<UpdateInvoiceState> {
       "travelFee": travelFee,
       "invoiceNotes": invoiceNoteController.text,
     });
+
+    print('paramsparams----->${params}');
+
+
      emit(UpdateInvoiceWait());
     try {
       final val = await ClientRequest.invoiceModule(body: params, ticketId: ticketId);
       emit(UpdateInvoiceSuccess(val));
+      context.pop(true);
+
       // WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.pushNamed(
-        RoutePath.invoiceSummeryScreen,
-        queryParameters: {
-          "labor": "${val.data?.labourRate ?? ''}",
-          "part": val.data?.partNames ?? '',
-          "travel": "${val.data?.travelFee ?? ''}",
-          "vat": "${val.data?.vat ?? ''}",
-          "total": "${val.data?.totalCost ?? ''}",
-        },
-      );
+      // context.pushNamed(
+      //   RoutePath.invoiceSummeryScreen,
+      //   queryParameters: {
+      //     "labor": "${val.data?.labourRate ?? ''}",
+      //     "part": val.data?.partNames ?? '',
+      //     "travel": "${val.data?.travelFee ?? ''}",
+      //     "vat": "${val.data?.vat ?? ''}",
+      //     "total": "${val.data?.totalCost ?? ''}",
+      //   },
+      // );
 
       toastMessage(val.message ?? "Invoice updated successfully");
       // });

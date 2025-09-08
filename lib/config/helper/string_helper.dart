@@ -476,6 +476,7 @@ static const String emptyTicketText = 'You’ll see assigned tickets here once t
   static const String invoiceNote = 'Invoice Note';
   static const String enterInvoiceNote = 'Enter Invoice Note';
   static const String preview = 'PREVIEW';
+  static const String submitText = 'SUBMIT';
   static const String awaitingClientApproval = 'Awaiting Client Approval';
 
   static const String invoiceDetail  = 'Invoice Details';

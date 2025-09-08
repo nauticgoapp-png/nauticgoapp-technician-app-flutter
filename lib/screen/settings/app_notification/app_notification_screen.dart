@@ -13,8 +13,7 @@ class AppNotificationScreen extends StatefulWidget {
 class _AppNotificationScreenState extends State<AppNotificationScreen> {
   @override
   void initState() {
-    // TODO: implement initState
-    context.read<NotificationLogCubit>().notificationLog();
+     context.read<NotificationLogCubit>().notificationLog();
     super.initState();
   }
   @override
@@ -51,7 +50,7 @@ class _AppNotificationScreenState extends State<AppNotificationScreen> {
           child: BlocBuilder<NotificationLogCubit, NotificationLogState>(
             builder: (context, state) {
               if(state is NotificationLogWait){
-                return const AssignJobCardShimmer();
+                return fixSizeLoader(color: ColorHelper.primaryColor,size: 40.0);
               }
               else if(state is NotificationLogIssue){
                 return Center(child: _notificationNotFound());
@@ -122,3 +121,5 @@ class _AppNotificationScreenState extends State<AppNotificationScreen> {
     );
   }
 }
+
+

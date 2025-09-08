@@ -9,6 +9,7 @@ class NotificationLogCubit extends Cubit<NotificationLogState> {
   NotificationLogCubit() : super(NotificationLogInitial());
 
   notificationLog(){
+    emit(NotificationLogWait());
     ClientRequest.notificationLogModule().then((res){
       emit(NotificationLogDone(res));
     }).onError((valError, tree){

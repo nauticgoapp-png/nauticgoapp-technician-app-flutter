@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 import 'package:technician/config/helper/string_helper.dart';
@@ -10,11 +12,11 @@ part 'availablity_status_state.dart';
 class AvailablityStatusCubit extends Cubit<AvailablityStatusState> {
   AvailablityStatusCubit() : super(AvailablityStatusInitial());
 
-  availablityStatus() async {
+  availablityStatus({params}) async {
     if(!await isNetworkAvailable()){
       toastMessage(AppString.connectYourInternet);
     }else{
-    ClientRequest.availableStatusModule().then((value){
+    ClientRequest.availableStatusModule(body: json.encode(params)).then((value){
       emit(AvailablityStatusDone(value));
     }).onError((error, stack){
       emit(AvailablityStatusIssue());

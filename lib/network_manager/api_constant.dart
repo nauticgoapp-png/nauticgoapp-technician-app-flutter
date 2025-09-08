@@ -51,6 +51,8 @@ class ApiConstant {
  static String paymentStatusEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/invoices/payment-status';
  static String availablityStatusEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/account-setting/technician-availability';
  static String notificationLogEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/notification/fetchNotificationList';
+  static String prefEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/notification/getPrefrenceDefault';
+  static String prefSubEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/notification/update-notification-preference';
 
 
   //---- char room ----

@@ -1,8 +1,10 @@
+import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/logic/chat_cubit/chat_cubit.dart';
 import 'package:technician/logic/chat_cubit/listing_cubit/chat_listing_cubit.dart';
 import 'package:technician/logic/cubits/auth_cubit/login/login_cubit.dart';
 import 'package:technician/logic/cubits/chat_cubit/chat_cubit.dart';
 import 'package:technician/logic/cubits/contact_support_cubit/contact_support_cubit.dart';
+import 'package:technician/logic/cubits/dashboard_cubit/available_cubit/availablity_status_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/assigned_job_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/invoice_cubit/details/invoice_detail_cubit.dart';
@@ -11,6 +13,7 @@ import 'package:technician/logic/cubits/service_history_cubit/service_history_cu
 import 'package:technician/logic/cubits/service_status_cubit/service_status_cubit.dart';
 import 'package:technician/logic/cubits/setting_cubit/availablity_cubit/availablity_cubit.dart';
 import 'package:technician/logic/cubits/setting_cubit/notification_setting_cubit/notification_setting_cubit.dart';
+import 'package:technician/logic/cubits/setting_cubit/notification_setting_cubit/pref_notification_cubit.dart';
 import 'package:technician/logic/cubits/setting_cubit/static_cubit/static_page_cubit.dart';
 import 'package:technician/logic/cubits/ticket_cubit/ticket_accept_declined_cubit/ticket_accept_declined_cubit.dart';
 import 'package:technician/logic/cubits/ticket_cubit/ticket_details/ticket_detail_cubit.dart';
@@ -25,6 +28,7 @@ import 'package:technician/screen/settings/settings_screen.dart';
 import 'package:technician/screen/ticket/accept_declined_job_screen.dart';
 import 'package:technician/screen/ticket/update_invoice/update_invoice_cubit.dart';
 import 'package:technician/services/location_service/location_cubit.dart';
+import 'package:technician/services/socket_services/chat_socket_service.dart';
 import '../logic/cubits/service_status_cubit/update_service_status/update_service_ticket_cubit.dart';
 import '../logic/cubits/setting_cubit/change_password_cubit/change_password_cubit.dart';
 import '../logic/cubits/setting_cubit/notification_log/notification_log_cubit.dart';
@@ -262,10 +266,10 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-           child:  BlocProvider(
-             create: (context) => InvoiceDetailCubit()..detailSummaryModule(invoiceId: invoiceId ?? ''),
-             child: InvoiceViewDetail(sId: invoiceId),
-           ),
+          child: BlocProvider(
+            create: (context) => InvoiceDetailCubit()..detailSummaryModule(invoiceId: invoiceId ?? ''),
+            child: InvoiceViewDetail(sId: invoiceId),
+          ),
           type: 'slideBottom',
         );
       },
@@ -279,10 +283,10 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child:   BlocProvider(
+          child: BlocProvider(
             create: (context) => InvoiceDetailCubit()..paymentStatusModule(invoiceId: invoiceId ?? ''),
-  child:const PaymentStatus(),
-),
+            child: const PaymentStatus(),
+          ),
           type: 'slideBottom',
         );
       },
@@ -303,7 +307,7 @@ final GoRouter appRouter = GoRouter(
           context: context,
           state: state,
           child: BlocProvider(
-            create: (context) => ChatCubit(),
+            create: (context) => ChatCubit(socketService: SocketService(), token: StorageHelper().getUserBearerToken()),
             child: ClientChatScreen(
                 ticketIssue: ticketIssue, roomId: roomId, ticketId: ticketId, userId: userId, adminId: adminId, technicianId: technicianId),
           ),
@@ -321,7 +325,7 @@ final GoRouter appRouter = GoRouter(
           state: state,
           child: BlocProvider(
             create: (context) => ChangePasswordCubit(),
-            child: ChangePassword(),
+            child: const ChangePassword(),
           ),
           type: 'slide',
         );
@@ -335,8 +339,11 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: BlocProvider(
-            create: (context) => AvailablityCubit(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<AvailablityCubit>(lazy: false, create: (_) => AvailablityCubit()),
+              BlocProvider<AvailablityStatusCubit>(lazy: false, create: (_) => AvailablityStatusCubit()),
+            ],
             child: const AvailablityScreen(),
           ),
           type: 'slide',
@@ -367,8 +374,13 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: BlocProvider(
-            create: (context) => NotificationSettingCubit(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<PrefNotificationCubit>(create: (_) => PrefNotificationCubit()),
+              BlocProvider<NotificationSettingCubit>(create: (_) => NotificationSettingCubit()),
+              // BlocProvider(create: (context) => NotificationSettingCubit()),
+              // BlocProvider(create: (context) => PrefNotificationCubit()),
+            ],
             child: const NotificationPrefScreen(),
           ),
           type: 'slide',
@@ -557,7 +569,7 @@ final GoRouter appRouter = GoRouter(
               state: state,
               child: BlocProvider(
                 create: (context) => ChatListingCubit(),
-                child: ChatPage(),
+                child: const ChatPage(),
               ),
               type: 'slideBottom',
             );

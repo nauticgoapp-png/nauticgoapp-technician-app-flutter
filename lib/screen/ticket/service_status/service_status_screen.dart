@@ -8,7 +8,6 @@ import 'package:technician/logic/cubits/service_status_cubit/update_service_stat
 import 'package:technician/model/ticket_model/status_model.dart';
 import 'package:technician/screen/ticket/update_invoice/update_invoice_cubit.dart';
 import 'package:technician/utils/export_files.dart';
-import 'package:technician/utils/print_value.dart';
 import 'package:technician/utils/toast_message.dart';
 import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
 import 'package:technician/widget/text_fiels.dart';
@@ -62,27 +61,14 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
         List<StatusHistory> statusHistory = [];
         String? eta;
         String? diagnosisNote;
-        List<dynamic>? beforeUploads;
-        List<dynamic>? afterUploads;
-
-        // if (state is ServiceStatusLoaded) {
-        //   selected = state.selectedIndex;
-        // }
         if (state is ServiceStatusLoaded) {
           selectedIndex = state.selectedIndex;
           selected = state.selectedIndex;
           statusHistory = state.response?.data?.statusHistory ?? [];
 
-          eta = state.response?.data?.eta??'';
-          // diagnosisNote = state.diagnosisNotes;
-          cubit.etaController.text = eta ?? '';
+          eta = state.response?.data?.eta ?? '';
+          // cubit.etaController.text = eta ?? '';
           // cubit.diagnosisNotesController.text = diagnosisNote ??'';
-
-          // List<File> localFiles = beforeAttachment;
-
-// URLs from API
-//           uploadedBeforeUrl = state.response.data?.beforeAfterUploads?.before?.map((e) => e.url).whereType<String>().toList() ?? [];
-//           uploadedAfterUrl = state.response.data?.beforeAfterUploads?.before?.map((e) => e.url).whereType<String>().toList() ?? [];
         }
 
         if (state is statusWaiting) {
@@ -162,10 +148,11 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
                   },
                 ),
 
-                cubit.etaController.text.isEmpty ?
-                  cubit.selectedValue?.toLowerCase() == 'assigned'
-                      || cubit.selectedValue?.toLowerCase() == 'en_route'
-                      || cubit.selectedValue?.toLowerCase() == 'accepted'
+                // cubit.etaController.text.isEmpty ?
+                cubit.selectedValue?.toLowerCase() == 'assigned' ||
+                        cubit.selectedValue?.toLowerCase() == 'en_route' ||
+                        cubit.selectedValue?.toLowerCase() == 'accepted' ||
+                        cubit.selectedValue?.toLowerCase() == 'arrived'
                     ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         // ------ ETA -----
                         Text(
@@ -184,77 +171,49 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
                           hintText: "Enter ${AppString.eta}",
                         ),
                       ])
-                    : const SizedBox(): const SizedBox.shrink(),
+                    : const SizedBox(),
+                // : const SizedBox.shrink(),
 
-                statusHistory.any((e) => e.status?.toLowerCase() == 'arrived' && e.completed == true) == true ?
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // ------ Notes -----
-                    Text(
-                      AppString.diagnosisNotes,
-                      style: AppTextStyles().nunitoSansTextStyle(
-                        fontSize: FontHelper.size_14,
-                        fontWeight: FontWeight.w400,
-                        color: ColorHelper.primaryColor,
-                      ),
-                    ),
-                    vGap(1.0.h),
-                    CommonTextField(
-                      controller: cubit.diagnosisNotesController,
-                      currentFocus: cubit.diagnosisNotesFocusNode,
-                      nextFocus: cubit.beforeFocusNode,
-                      maxLine: 3,
-                      hintText: AppString.notes,
-                    ),
-
                     vGap(2.0.h),
+                    cubit.selectedValue?.toLowerCase() != 'diagnosis_in_progress'
+                        ? const SizedBox.shrink()
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // ------ Notes -----
+                              Text(
+                                AppString.diagnosisNotes,
+                                style: AppTextStyles().nunitoSansTextStyle(
+                                  fontSize: FontHelper.size_14,
+                                  fontWeight: FontWeight.w400,
+                                  color: ColorHelper.primaryColor,
+                                ),
+                              ),
+                              vGap(1.0.h),
+                              CommonTextField(
+                                controller: cubit.diagnosisNotesController,
+                                currentFocus: cubit.diagnosisNotesFocusNode,
+                                nextFocus: cubit.beforeFocusNode,
+                                maxLine: 3,
+                                hintText: AppString.notes,
+                              ),
+                              vGap(2.0.h),
+                            ],
+                          ),
 
+                    // cubit.selectedValue?.toLowerCase() != 'completed' ? const SizedBox.shrink():
+                    // FileUploadScreen(ticketId: widget.ticketId??'')
                     fileAdd(
                         eta: cubit.etaController.text ?? '',
                         currentStatus: cubit.selectedValue?.toLowerCase() ?? '',
                         diagnosisNotes: cubit.diagnosisNotesController.text ?? ''),
                   ],
-                ):const SizedBox.shrink(),
-
-                vGap(4.0.h),
-
-                CommonButton(
-                    bgColor: ColorHelper.primaryColor,
-                    onPress: () {
-                      setState(() {});
-                      if (cubit.selectedValue!.toString().isEmpty) {
-                        setState(() {
-                          toastMessage('please update you\'r status, can\'t be empty');
-                        });
-                      } else {
-                        if(cubit.etaController.text.toString().isNotEmpty){
-                          context.read<UploadStatusCubit>().updateServiceStatus(
-                              context: context,
-                              sId: widget.ticketId,
-                              currentStatus: cubit.selectedValue?.toLowerCase() ?? "",
-                              eta: cubit.etaController.text ?? '',
-                              diagnosisNotes: cubit.diagnosisNotesController.text ?? '');
-                        }else{
-                          toastMessage('please update you\'r eta.');
-                        }
-
-                      }
-                    },
-                    child: state is UpdateInvoiceWait
-                        ? fixSizeLoader(color: ColorHelper.whiteColor)
-                        : Text(
-                        statusHistory.any((e) => e.status?.toLowerCase() == 'arrived' && e.completed == true) != true ?
-                        AppString.updateText.toUpperCase() : AppString.markCompleted.toUpperCase(),
-                        style: AppTextStyles().nunitoSansTextStyle(
-                          fontSize: FontHelper.size_18,
-                          fontWeight: FontWeight.bold,
-                          color: ColorHelper.whiteColor,
-                        ))
                 ),
 
                 vGap(10.0.h),
-
               ],
             ),
           ),
@@ -264,116 +223,134 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
   }
 
   Widget fileAdd({eta, currentStatus, diagnosisNotes}) {
-    return BlocProvider(
-      create: (context) => UploadStatusCubit(),
+     return BlocProvider(
+      create: (_) => UploadStatusCubit(),
       child: BlocBuilder<UploadStatusCubit, UploadStatusState>(
         builder: (context, state) {
           final cubit = context.read<UploadStatusCubit>();
+
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // ------ Before Uploads -----
-              Text(
-                AppString.beforeUploadPhoto,
-                style: AppTextStyles().nunitoSansTextStyle(
-                  fontSize: FontHelper.size_14,
-                  fontWeight: FontWeight.w400,
-                  color: ColorHelper.primaryColor,
-                ),
-              ),
+              currentStatus != 'completed'
+                  ? const SizedBox.shrink()
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // ------ Before Upload ------
+                        Text(
+                          AppString.beforeUploadPhoto,
+                          style: AppTextStyles().nunitoSansTextStyle(
+                            fontSize: FontHelper.size_14,
+                            fontWeight: FontWeight.w400,
+                            color: ColorHelper.primaryColor,
+                          ),
+                        ),
 
-              vGap(1.0.h),
+                        vGap(2.0.h),
+                        GestureDetector(
+                          onTap: () {
+                            showImagePickerDialog(
+                              title: "upload photo/file before",
+                              context: context,
+                              fileOnTap: () {
+                                cubit.pickFiles('beforeFiles', context: context, pickerSource: 'local_file');
+                                Navigator.pop(context);
+                              },
+                              galleryOnTap: () {
+                                cubit.pickFiles('beforeFiles', context: context, pickerSource: ImageSource.gallery);
+                                Navigator.pop(context);
+                              },
+                            );
+                          },
+                          child: AbsorbPointer(
+                            child: CommonTextField(
+                              controller: cubit.beforeController,
+                              hintText: "Choose Attachments",
+                              readOnly: true,
+                              suffixIcon: const Icon(
+                                Icons.attach_file,
+                                color: ColorHelper.greyColor,
+                              ),
+                            ),
+                          ),
+                        ),
 
-              GestureDetector(
-                onTap: () {
-                  showImagePickerDialog(
-                      title: "upload photo/file before.",
-                      context: context,
-                      fileOnTap: () {
-                        cubit.pickFiles('beforeFiles', context: context, pickerSource: 'local_file');
-                        Navigator.pop(context);
-                      },
-                      galleryOnTap: () {
-                        cubit.pickFiles('beforeFiles', context: context, pickerSource: ImageSource.gallery);
-                        Navigator.pop(context);
-                      });
+                        vGap(2.0.h),
+                        fileListView(cubit.beforeAttachment, cubit, 'beforeFiles'),
+
+                        const SizedBox(height: 20),
+
+                        // ------ After Upload ------
+                        Text(
+                          AppString.afterUploadPhoto,
+                          style: AppTextStyles().nunitoSansTextStyle(
+                            fontSize: FontHelper.size_14,
+                            fontWeight: FontWeight.w400,
+                            color: ColorHelper.primaryColor,
+                          ),
+                        ),
+
+                        vGap(2.0.h),
+                        GestureDetector(
+                          onTap: () {
+                            showImagePickerDialog(
+                              title: "upload photo/file after",
+                              context: context,
+                              fileOnTap: () {
+                                cubit.pickFiles('afterFiles', context: context, pickerSource: 'local_file');
+                                Navigator.pop(context);
+                              },
+                              galleryOnTap: () {
+                                cubit.pickFiles('afterFiles', context: context, pickerSource: ImageSource.gallery);
+                                Navigator.pop(context);
+                              },
+                            );
+                          },
+                          child: AbsorbPointer(
+                            child: CommonTextField(
+                              controller: cubit.afterController,
+                              hintText: "Choose Attachments",
+                              readOnly: true,
+                              suffixIcon: const Icon(
+                                Icons.attach_file,
+                                color: ColorHelper.greyColor,
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        vGap(2.0.h),
+                        fileListView(cubit.fileAttachment, cubit, 'afterFiles'),
+                      ],
+                    ),
+              const SizedBox(height: 30),
+              CommonButton(
+                bgColor: ColorHelper.primaryColor,
+                onPress: () {
+                  setState(() {});
+                  if (currentStatus.toString().isEmpty) {
+                    setState(() {
+                      toastMessage('please update you\'r status, can\'t be empty');
+                    });
+                  } else {
+                    context.read<UploadStatusCubit>().updateServiceStatus(
+                        context: context,
+                        sId: widget.ticketId,
+                        currentStatus: currentStatus.toString().toLowerCase() ?? "",
+                        eta: eta ?? '',
+                        diagnosisNotes: diagnosisNotes ?? '');
+                  }
                 },
-                child: AbsorbPointer(
-                  child: CommonTextField(
-                    readOnly: true,
-                    controller: cubit.beforeController,
-                    currentFocus: cubit.beforeFocusNode,
-                    nextFocus: cubit.afterFocusNode,
-                    hintText: AppString.chooseAttachments,
-                    // errorMessage: 'please ${AppString.chooseAttachments.toLowerCase()}',
-                    suffixIcon: IconButton(
-                        onPressed: () {},
-                        icon: const Icon(
-                          Icons.attach_file,
-                          color: ColorHelper.greyColor,
+                child: state is UpdateInvoiceWait
+                    ? fixSizeLoader(size: 30.0)
+                    : Text(currentStatus == 'completed' ? AppString.markCompleted : AppString.updateText,
+                        style: AppTextStyles().nunitoSansTextStyle(
+                          fontSize: FontHelper.size_18,
+                          fontWeight: FontWeight.bold,
+                          color: ColorHelper.whiteColor,
                         )),
-                  ),
-                ),
               ),
-
-              vGap(2.0.h),
-
-              //-------listing boatManualFile ui -------
-
-              fileListView(cubit.beforeAttachment, cubit, 'beforeFiles'),
-
-              vGap(3.0.h),
-
-              // ------ After Uploads -----
-              Text(
-                AppString.afterUploadPhoto,
-                style: AppTextStyles().nunitoSansTextStyle(
-                  fontSize: FontHelper.size_14,
-                  fontWeight: FontWeight.w400,
-                  color: ColorHelper.primaryColor,
-                ),
-              ),
-              vGap(1.0.h),
-
-              GestureDetector(
-                onTap: () {
-                  showImagePickerDialog(
-                      title: "upload photo/file after.",
-                      context: context,
-                      fileOnTap: () {
-                        cubit.pickFiles('afterFiles', context: context, pickerSource: 'local_file');
-                        Navigator.pop(context);
-                      },
-                      galleryOnTap: () {
-                        cubit.pickFiles('afterFiles', context: context, pickerSource: ImageSource.gallery);
-                        Navigator.pop(context);
-                      });
-                },
-                child: AbsorbPointer(
-                  child: CommonTextField(
-                    readOnly: true,
-                    controller: cubit.afterController,
-                    currentFocus: cubit.afterFocusNode,
-                    nextFocus: cubit.etaFocusNode,
-                    hintText: AppString.chooseAttachments,
-                    // errorMessage: 'please ${AppString.chooseAttachments.toLowerCase()}',
-                    suffixIcon: IconButton(
-                        onPressed: () {},
-                        icon: const Icon(
-                          Icons.attach_file,
-                          color: ColorHelper.greyColor,
-                        )),
-                  ),
-                ),
-              ),
-
-              vGap(2.0.h),
-
-              //-------listing boatManualFile ui -------
-
-              fileListView(cubit.fileAttachment, cubit, 'afterFiles'),
-
-
             ],
           );
         },
@@ -448,4 +425,63 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
                       });
                 }));
   }
+}
+
+Widget fileListView(List<File> files, UploadStatusCubit cubit, String listNameValue) {
+  return files.isEmpty
+      ? const SizedBox()
+      : SizedBox(
+          height: 100,
+          child: ListView.separated(
+            itemCount: files.length,
+            shrinkWrap: true,
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            itemBuilder: (context, index) {
+              final file = files[index];
+              final String path = file.path;
+              final bool isImage = path.endsWith('.png') || path.endsWith('.jpg') || path.endsWith('.jpeg');
+              final bool isPdf = path.endsWith('.pdf');
+
+              return Container(
+                width: 100,
+                padding: const EdgeInsets.all(6),
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey.shade400),
+                  borderRadius: BorderRadius.circular(8),
+                  color: Colors.white,
+                ),
+                child: Stack(
+                  children: [
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        isImage
+                            ? Image.file(file, height: 50, width: 80, fit: BoxFit.cover)
+                            : isPdf
+                                ? const Icon(Icons.picture_as_pdf, size: 40, color: Colors.red)
+                                : const Icon(Icons.insert_drive_file, size: 40, color: Colors.blue),
+                        Text(
+                          basename(path),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          style: const TextStyle(fontSize: 10),
+                        ),
+                      ],
+                    ),
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: GestureDetector(
+                        onTap: () => cubit.removeFileByIndex(listNameValue, index),
+                        child: const Icon(Icons.close, color: Colors.red),
+                      ),
+                    )
+                  ],
+                ),
+              );
+            },
+          ),
+        );
 }

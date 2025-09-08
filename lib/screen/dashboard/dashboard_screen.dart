@@ -11,7 +11,6 @@ class DashboardScreen extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<DashboardCubit>();
         final selectedIndex = cubit.selectedIndex;
-        /// ---- build item on tab navigation-------
 
         void onItemTapped(int index) {
           cubit.updateSelectedIndex(index);
@@ -20,11 +19,9 @@ class DashboardScreen extends StatelessWidget {
               context.go(RoutePath.homePage);
               break;
             case 1:
-              // context.go(RoutePath.inProgressScreen);
               context.go(RoutePath.ticketPage);
               break;
             case 2:
-              // context.go(RoutePath.inProgressScreen);
               context.go(RoutePath.invoicePage);
               break;
             case 3:
@@ -43,8 +40,8 @@ class DashboardScreen extends StatelessWidget {
           index: selectedIndex,
           // ---------------------- Bottom Navigation Bar ----------------------
           bottomNavigationBar: AppBottomNavigationBar(
-            currentIndex: selectedIndex, // Use selectedIndex from cubit
-            onTap: onItemTapped, // Pass the local function
+            currentIndex: selectedIndex,
+            onTap: onItemTapped,
           ),
         );
       },

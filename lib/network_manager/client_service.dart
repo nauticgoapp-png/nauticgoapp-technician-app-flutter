@@ -10,6 +10,7 @@ import 'package:technician/model/invoice_model/payment_status_model.dart';
 import 'package:technician/model/invoice_model/summary.dart';
 import 'package:technician/model/invoice_model/update_invoice_model.dart';
 import 'package:technician/model/setting_model/availblity_model.dart';
+import 'package:technician/model/setting_model/notitfication_prefrace_model.dart';
 import 'package:technician/model/setting_model/static_page_model.dart';
 import 'package:technician/model/ticket_model/assign_ticket_detail_model.dart';
 import 'package:technician/model/ticket_model/status_model.dart';
@@ -156,7 +157,7 @@ class ClientRequest {
 
 
 
-  static Future<dynamic> availableStatusModule({body, String? ticketId}) async {
+  static Future<dynamic> availableStatusModule({body}) async {
       var result = await _httpHelper.put(url: ApiConstant.availablityStatusEndpoint,
         body: body,
         isRequireAuthorization: true);
@@ -179,6 +180,12 @@ class ClientRequest {
 
   static Future<ChatListingModel> chatListingModule({page,limit}) async {return ChatListingModel.fromJson(
       await _httpHelper.get(url: "${ApiConstant.chatListingEndPoint}?page=${page??'1'}&limit=${limit??'6'}", isRequireAuthorization: true));}
+
+
+  static Future<PrefrenceModel> notificationPrefrenceModule() async {return PrefrenceModel.fromJson(
+      await _httpHelper.get(url: ApiConstant.prefEndpoint, isRequireAuthorization: true));}
+  static Future<PrefrenceSubmitModel>  prefrenceSubmitModule({body}) async {return PrefrenceSubmitModel.fromJson(
+      await _httpHelper.put(url: ApiConstant.prefSubEndpoint,body: body, isRequireAuthorization: true));}
 
 
 

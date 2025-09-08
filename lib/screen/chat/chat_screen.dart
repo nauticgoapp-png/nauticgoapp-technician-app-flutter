@@ -57,7 +57,7 @@ class _ChatPageState extends State<ChatPage> {
                   return _buildChatCards(context, room);
                 } else {
                   return cubit.hasMoreData
-                      ? fixSizeLoader(color: ColorHelper.primaryColor, size: DimensHelper.dimens_40).paddingOnly(bottom: DimensHelper.dimens_10)
+                      ? fixSizeLoader(color: ColorHelper.primaryColor, size: DimensHelper.dimens_30).paddingOnly(bottom: DimensHelper.dimens_10)
                       : const SizedBox.shrink();
                 }
               },
@@ -147,75 +147,6 @@ class _ChatPageState extends State<ChatPage> {
       ],
     );
   }
-  // _buildChatCards(BuildContext context, Rooms room) {
-  //   return Container(
-  //     decoration: BoxDecoration(
-  //       borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
-  //       border: Border.all(color: ColorHelper.grey200),
-  //     ),
-  //     padding: const EdgeInsets.all(DimensHelper.dimens_14),
-  //     margin: const EdgeInsets.symmetric(vertical: DimensHelper.dimens_8),
-  //     child: Column(
-  //       children: [
-  //         ListTile(
-  //           onTap: () => context.pushNamed(RoutePath.clientChatScreen, queryParameters: {
-  //             'ticketIssue': '${room.ticketId?.ticketDetails?.name ?? ''} ${room.ticketId?.ticketDetails?.code ?? ''}',
-  //             'roomId': room.sId ?? '',
-  //             'ticketId': room.ticketId?.sId ?? '',
-  //             'userId': room.userId?.sId ?? '',
-  //             'technicianId': room.technicianId?.sId ?? '',
-  //             'adminId': room.adminId??''
-  //           }),
-  //           contentPadding: EdgeInsets.zero,
-  //           dense: true,
-  //           leading: customAssetImage(imgName: AppImages.personIcon),
-  //           title: Text(room.technicianId?.fullname?? '',
-  //               maxLines: 1,
-  //               style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_18, fontWeight: FontWeight.w600, color: ColorHelper.greenColor)),
-  //           subtitle: Text(room.lastMessage ?? '',
-  //               style:
-  //               AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_14, fontWeight: FontWeight.w400, color: ColorHelper.greyTitleText)),
-  //           trailing: Text(formatTime(room.createdAt.toString() ?? ''),
-  //               style:
-  //               AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_12, fontWeight: FontWeight.w400, color: ColorHelper.greyTitleText)),
-  //         ),
-  //         Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Flexible(
-  //               child: Text('Status - ${room.status ?? ''}',
-  //                   style:
-  //                   AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_16, fontWeight: FontWeight.w400, color: ColorHelper.goldColor)),
-  //             ),
-  //             hGap(6.0.h),
-  //             Flexible(
-  //               child: CommonButton(
-  //                 toolTipMessage: AppString.viewChat,
-  //                 bgColor: ColorHelper.primaryColor,
-  //                 borderColor: ColorHelper.whiteColor,
-  //                 borderWidth: 1.0,
-  //                 onPress: () => context.pushNamed(RoutePath.clientChatScreen, queryParameters: {
-  //                   'ticketIssue': '${room.ticketId?.ticketDetails?.name ?? ''} ${room.ticketId?.ticketDetails?.code ?? ''}',
-  //                   'roomId': room.sId ?? '',
-  //                   'ticketId': room.ticketId?.sId ?? '',
-  //                   'userId': room.userId?.sId ?? '',
-  //                   'technicianId': room.technicianId?.sId ?? '',
-  //                   'adminId': room.adminId??''
-  //                 }),
-  //                 child: Text(
-  //                   AppString.viewChat,
-  //                   style:
-  //                   AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_18, fontWeight: FontWeight.bold, color: ColorHelper.whiteColor),
-  //                 ),
-  //                 // buttonText: AppString.goToDashboard,
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
 
 }
 
