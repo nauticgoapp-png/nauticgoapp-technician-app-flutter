@@ -50,7 +50,7 @@ class ChatCubit extends Cubit<ChatState> {
   void initSocket(String roomId) {
     socketService.connect(
       token: token,
-      socketUrl: 'https://24f41870f81b.ngrok-free.app',
+      socketUrl: 'https://nauticgo-api.alcax.com',
     );
 
     socketService.socket.onConnect((_) {

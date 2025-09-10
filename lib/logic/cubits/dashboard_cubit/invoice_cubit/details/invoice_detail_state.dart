@@ -22,3 +22,14 @@ final class InvoiceStatusDone extends InvoiceDetailState {
 final class InvoiceDetailIssue extends InvoiceDetailState {}
 final class InvoiceSummaryIssue extends InvoiceDetailState {}
 final class InvoiceStatusIssue extends InvoiceDetailState {}
+
+final class  DisputePending extends InvoiceDetailState {}
+final class  DisputeDone extends InvoiceDetailState {
+  final dynamic res;
+  DisputeDone(this.res);
+}
+final class  DisputeIssue extends InvoiceDetailState {}
+final class  SendRMLoading extends InvoiceDetailState {}
+final class  SendRMDone extends InvoiceDetailState {}
+final class  SendRMError extends InvoiceDetailState {}
+final class  DisputeError extends InvoiceDetailState {}

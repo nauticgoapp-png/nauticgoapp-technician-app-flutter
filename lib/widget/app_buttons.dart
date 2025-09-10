@@ -10,7 +10,7 @@ import 'package:technician/route/route_paths.dart';
 
 class CommonButton extends StatelessWidget {
   final Widget? child;
-  final VoidCallback onPress;
+  final VoidCallback? onPress;
   final Color? bgColor;
   final Color? borderColor;
   final Color? buttonTextColor;

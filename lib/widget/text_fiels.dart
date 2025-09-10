@@ -10,17 +10,21 @@ class CommonTextField extends StatelessWidget {
   final dynamic suffixIcon;
   final TextInputType? textInputType;
   final commanStyle;
+  final String? Function(String?)? validator;
+  final TextInputAction? textInputAction;
+  final void Function(String)? onFieldSubmitted;
   final bool? readOnly;
   final Color? fillColor;
   final List<TextInputFormatter>? textInputFormatter;
   const CommonTextField({super.key, required this.controller, this.currentFocus, this.nextFocus,required this.hintText, this.maxLine, this.icon,
-    this.errorMessage, this.textInputType, this.maxLength, this.textInputFormatter, this.commanStyle, this.readOnly, this.suffixIcon, this.fillColor});
+    this.errorMessage, this.textInputType, this.maxLength, this.textInputFormatter, this.commanStyle, this.readOnly, this.suffixIcon, this.fillColor, this.textInputAction, this.onFieldSubmitted, this.validator});
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
       focusNode: currentFocus,
+      textInputAction: textInputAction,
       maxLines: maxLine??1,
       maxLength: maxLength,
       textCapitalization: TextCapitalization.words,
@@ -65,10 +69,10 @@ class CommonTextField extends StatelessWidget {
           borderSide: const BorderSide(color: ColorHelper.redColor),
         ),
       ),
-      onFieldSubmitted: (String v){
+      onFieldSubmitted: onFieldSubmitted ?? (String v){
         FocusScope.of(context).requestFocus(nextFocus);
       },
-      validator: (val) {
+      validator: validator ??  (val) {
         if(errorMessage?.isNotEmpty??false){
           if(maxLength == null){
             if (val!.isEmpty) {

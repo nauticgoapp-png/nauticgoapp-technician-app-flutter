@@ -1,28 +1,87 @@
 import 'package:technician/logic/cubits/service_history_cubit/service_history_cubit.dart';
-import 'package:technician/screen/settings/payment_dispute/payment_disput.dart';
+ import 'package:technician/screen/settings/payment_dispute/payment_disput.dart';
 import 'package:technician/utils/export_files.dart';
+import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
 
-class ServiceHistoryScreen extends StatelessWidget {
+class ServiceHistoryScreen extends StatefulWidget {
   const ServiceHistoryScreen({super.key});
 
   @override
+  State<ServiceHistoryScreen> createState() => _ServiceHistoryScreenState();
+}
+
+class _ServiceHistoryScreenState extends State<ServiceHistoryScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  final List<String> tabs = [
+    "Completed",
+    "Cancelled",
+    "Reopened",
+    "Assigned",
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<ServiceHistoryCubit>().fetchList();
+    _tabController = TabController(length: tabs.length, vsync: this);
+
+    _tabController.addListener(() {
+      if (_tabController.indexIsChanging) return;
+      context.read<ServiceHistoryCubit>().selectButton(_tabController.index);
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => ServiceHistoryCubit(),
-      child: Scaffold(
-        appBar: PreferredSize(
-          preferredSize: Size(0.0, 5.0.h),
-          child: buildAppBar(
-            context: context,
-            title: AppString.serviceHistory,
-            style: AppTextStyles().nunitoSansTextStyle(
-              fontSize: FontHelper.size_18,
-              fontWeight: FontWeight.w700,
-              color: ColorHelper.goldColor,
-            ),
+    return Scaffold(
+
+      appBar: PreferredSize(
+        preferredSize: Size(0.0, 5.0.h),
+        child: buildAppBar(
+          context: context,
+          title: AppString.serviceHistory,
+          style: AppTextStyles().nunitoSansTextStyle(
+            fontSize: FontHelper.size_18,
+            fontWeight: FontWeight.w700,
+            color: ColorHelper.goldColor,
           ),
         ),
-        body: _buildMainBody(),
+      ),
+      body: Column(
+        children: [
+          vGap(4.0.h),
+          TabBar(
+            controller: _tabController,
+            isScrollable: true,
+            labelColor: ColorHelper.whiteColor,
+            unselectedLabelColor: ColorHelper.emptyGrayColor,
+            dividerColor: Colors.transparent,
+            tabAlignment: TabAlignment.start,
+            padding: EdgeInsets.zero,
+            indicatorSize: TabBarIndicatorSize.tab,
+            // padding: EdgeInsets.all(10.0),
+            labelStyle: AppTextStyles().nunitoSansTextStyle(
+              fontSize: FontHelper.size_16,
+              fontWeight: FontWeight.w600,
+              color: ColorHelper.whiteColor,
+            ),
+            indicator: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: ColorHelper.goldColor,
+            ),
+            tabs: tabs.map((t) => Tab(text: t)).toList(),
+          ).paddingSymmetric(horizontal: DimensHelper.dimens_20),
+
+          Expanded(child: _buildMainBody()),
+        ],
       ),
     );
   }
@@ -30,80 +89,51 @@ class ServiceHistoryScreen extends StatelessWidget {
   Widget _buildMainBody() {
     return BlocBuilder<ServiceHistoryCubit, ServiceHistoryState>(
       builder: (context, state) {
-        ServiceHistoryCubit cubit = context.read<ServiceHistoryCubit>();
+        if (state is ServiceHistoryLoading) {
+          return buildDataLoadingWidget(padding: const EdgeInsets.all(DimensHelper.dimens_30,),hight: 18.0.h);
+         }
+        if (state is ServiceHistoryIssue) {
+          return const Center(child: Text("Something went wrong"));
+        }
+        if (state is ServiceHistoryDone) {
+          return TabBarView(
+            controller: _tabController,
+            children: tabs.map((tabName) {
+              final filteredTickets = state.tickets
+                  .where((t) => t.status?.toLowerCase() == tabName.toLowerCase())
+                  .toList();
 
-        if (state is ServiceHistoryUpdated) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppString.serviceHistorySub,
-                style: AppTextStyles().nunitoSansTextStyle(
-                  fontSize: FontHelper.size_16,
-                  fontWeight: FontWeight.w400,
-                  color: ColorHelper.primaryColor,
-                ),
-              ),
-              vGap(2.0.h),
-              Row(children: [
-                Flexible(
-                  child: CommonButton(
-                    onPress: () {
-                      context.read<ServiceHistoryCubit>().selectButton(0);
-                    },
-                    buttonText: 'Completed',
-                    bgColor: state.isButtonVal0 ? ColorHelper.whiteColor : ColorHelper.goldColor,
-                    buttonTextColor: state.isButtonVal0 ? ColorHelper.emptyGrayColor : ColorHelper.whiteColor,
-                  ),
-                ),
-                hGap(4.0.w),
-                Flexible(
-                  child: CommonButton(
-                    onPress: () {
-                      context.read<ServiceHistoryCubit>().selectButton(1);
-                    },
-                    buttonText: 'Cancelled',
-                    bgColor: state.isButtonVal1 ? ColorHelper.whiteColor : ColorHelper.goldColor,
-                    buttonTextColor: state.isButtonVal1 ? ColorHelper.emptyGrayColor : ColorHelper.whiteColor,
-                  ),
-                ),
-                hGap(4.0.w),
-                Flexible(
-                  child: CommonButton(
-                    onPress: () {
-                      context.read<ServiceHistoryCubit>().selectButton(2);
-                    },
-                    buttonText: 'Reopened',
-                    bgColor: state.isButtonVal2 ? ColorHelper.whiteColor : ColorHelper.goldColor,
-                    buttonTextColor: state.isButtonVal2 ? ColorHelper.emptyGrayColor : ColorHelper.whiteColor,
-                  ),
-                ),
-              ]),
-              vGap(2.0.h),
-              ...List.generate(2, (_) => paymentDisputeCard(
-                labelText1: "Vessel Name",
-                labelText2: "Amount",
-                labelText3: "Sent Date",
-                labelText4: "Status",
-                labelValue1: "Aegean Pearl",
-                labelValue2: "\$305.00",
-                labelValue3: "5 July 2025",
-                labelValue4: "Disputed",
-                id: "Invoice #: INV-8421",
-              ).marginOnly(top: 1.0.h, bottom: 1.0.h)),
-            ],
-          ).paddingAll(DimensHelper.dimens_30);
+              if (filteredTickets.isEmpty) {
+                return const Center(child: Text("No records found"));
+              }
+              return ListView.builder(
+                padding: const EdgeInsets.all(DimensHelper.dimens_30),
+                physics: const BouncingScrollPhysics(),
+                itemCount: filteredTickets.length,
+                itemBuilder: (context, index) {
+                  final ticket = filteredTickets[index];
+                   var status = ticket.status ?? "";
+                  return GestureDetector(
+                   onTap: () => context.pushNamed(RoutePath.ticketViewDetail,  queryParameters: {'ticketId': ticket.id??''}),
+                    child: paymentDisputeCard(
+                      labelText1: "Vessel Name",
+                      labelText2: "Issue category",
+                      labelText3: "Client",
+                      labelText4: "Status",
+                      labelValue1: ticket.vesselName ?? "",
+                      labelValue2: ticket.issueCategory ?? "",
+                      labelValue3: ticket.clientName ?? "",
+                      labelValue4: status,
+                      id: "Invoice #: ${ticket.ticketCode}",
+                    ).marginOnly(top: 1.0.h, bottom: 1.0.h),
+                  );
+                },
+              );
+            }).toList(),
+          );
         }
         return const SizedBox();
       },
     );
   }
 }
-
-
-
-
-
-
-
-

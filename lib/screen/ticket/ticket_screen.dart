@@ -54,12 +54,6 @@ class _TicketPageState extends State<TicketPage> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // emptyTicketWidget(),
-          //
-          // vGap(4.0.h),
-          //
-
-
           Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

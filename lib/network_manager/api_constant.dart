@@ -53,6 +53,11 @@ class ApiConstant {
  static String notificationLogEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/notification/fetchNotificationList';
   static String prefEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/notification/getPrefrenceDefault';
   static String prefSubEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/notification/update-notification-preference';
+  static String contactListingEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/contact-support/list';
+  static String contactSubmitEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/contact-support';
+  static String confirmDisputeEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/invoices/dispute';
+  static String sendRMEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/invoices/reminder';
+  static String serviceHistoryEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/service-history/list';
 
 
   //---- char room ----

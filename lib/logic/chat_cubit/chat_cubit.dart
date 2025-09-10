@@ -1,5 +1,4 @@
-import 'dart:convert';
-import 'package:bloc/bloc.dart';
+ import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
 import 'package:socket_io_client/socket_io_client.dart';
@@ -142,7 +141,6 @@ class ChatCubit extends Cubit<ChatState> {
         data: chatRoom.data?.copyWith(messages: filteredMessages),
       )));
 
-      // Init socket after loading
 
       initSocket(roomSid);
     } catch (e) {
@@ -154,9 +152,8 @@ class ChatCubit extends Cubit<ChatState> {
   void initSocket(String roomId) {
     socketService.connect(
       token: token,
-      socketUrl: 'https://24f41870f81b.ngrok-free.app',
+      socketUrl: 'https://nauticgo-api.alcax.com',
     );
-
     socketService.socket.onConnect((_) {
       print("🔌 Socket connected: ${socketService.socket.id}");
 
@@ -193,8 +190,8 @@ class ChatCubit extends Cubit<ChatState> {
       });
 
       // --- New message listener ---
-      socketService.socket.on("chat:receiveMessage", (data) {
-        // socketService.socket.on("chat:newMessage", (data) {
+      // socketService.socket.on("chat:receiveMessage", (data) {
+        socketService.socket.on("chat:newMessage", (data) {
         print("📩 SOCKET NEW MESSAGE:============> $data");
 
         if (data["messageType"] == "info" || (data["message"]?.toString().toLowerCase() == "user joined the chat")) {

@@ -1,9 +1,22 @@
+import 'package:technician/logic/cubits/contact_suppor_cubit/contact_admin_cubit.dart';
 import 'package:technician/utils/export_files.dart';
+import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
 
 import 'contact_card.dart';
 
-class ContactAdminScreen extends StatelessWidget {
+class ContactAdminScreen extends StatefulWidget {
   const ContactAdminScreen({super.key});
+
+  @override
+  State<ContactAdminScreen> createState() => _ContactAdminScreenState();
+}
+
+class _ContactAdminScreenState extends State<ContactAdminScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<ContactAdminCubit>().fetchSupportList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,17 +33,22 @@ class ContactAdminScreen extends StatelessWidget {
           ),
         ),
       ),
-      
-      floatingActionButton: FloatingActionButton(onPressed: () => context.pushNamed(RoutePath.contactAdminFormScreen),
-      backgroundColor: ColorHelper.goldColor,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(DimensHelper.dimens_100))),
+
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => context.pushNamed(RoutePath.contactAdminFormScreen),
+        backgroundColor: ColorHelper.goldColor,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(DimensHelper.dimens_100)),
+        ),
         tooltip: 'Add Request',
-        child: Icon(Icons.add,color: ColorHelper.whiteColor,size: 4.0.h),
+        child: Icon(Icons.add, color: ColorHelper.whiteColor, size: 4.0.h),
       ),
-      
+
       body: _buildMainBody(),
     );
   }
+
+
 
   Widget _buildMainBody() {
     return SingleChildScrollView(
@@ -46,25 +64,49 @@ class ContactAdminScreen extends StatelessWidget {
           ),
 
           vGap(2.0.h),
-          ListView.separated(
-              separatorBuilder: (context, index) => vGap(1.0.h),
-              itemCount: 4,
-              shrinkWrap: true,
-              itemBuilder: (context, index){
-                return  InkWell(
-                  borderRadius: BorderRadius.circular(DimensHelper.dimens_10),
-                  onTap: () => context.pushNamed(RoutePath.contactAdminViewScreen),
-                  child: const ContactCard(
-                    id: '#SR-1853',
-                    request: "#SR-1853",
-                    date: '20 Jun 2025',
-                    status: "Under Review",
-                    message: "Hello, I review",
-                  ).marginOnly(top: 1.0.h, bottom: 1.0.h),
-                );
+          BlocBuilder<ContactAdminCubit, ContactAdminState>(
+            builder: (context, state) {
+              if (state is ContactAdminWaiting) {
+                return buildDataLoadingWidget();
+              } else if (state is ContactAdminSuccess) {
+                final supportList = state.response.data?.contactSupports ?? [];
 
-          },
-          ),
+                if (supportList.isEmpty) {
+                  return const Center(child: Text("No support requests found"));
+                }
+
+                return ListView.separated(
+                  separatorBuilder: (context, index) => vGap(1.0.h),
+                  itemCount: supportList.length,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    final item = supportList[index];
+
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(DimensHelper.dimens_10),
+                      onTap: () => context.pushNamed(
+                        RoutePath.contactAdminViewScreen,
+                        extra: item, // pass the full object if needed
+                      ),
+                      child: ContactCard(
+                        id: "#${item.requestNumber ?? ''}",
+                        request: item.subject ?? '',
+                        date: item.formattedCreatedAt ?? '',
+                        status: item.status ?? '',
+                        message: item.message ?? '',
+                      ).marginOnly(
+                        top: 1.0.h,
+                        bottom: 1.0.h,
+                      ),
+                    );
+                  },
+                );
+              }
+              return const SizedBox.shrink();
+            },
+          )
+
 
         ],
       ).paddingAll(DimensHelper.dimens_30),

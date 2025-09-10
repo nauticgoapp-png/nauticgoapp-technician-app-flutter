@@ -249,12 +249,16 @@ static const String emptyTicket = 'You haven’t submitted any support ticket ye
   static const String chatSupport = 'Chat Support';
   static const String confirmPayment = 'Confirm Payment';
   static const String confirmRejection = 'Confirm Rejection';
+  static const String confirmDispute = 'Confirm Dispute';
   static const String confirmPaymentSub = 'Review the payment details and select your preferred method.';
   static const String totalDues = 'Total Due:';
   static const String bookingFeeDisplay = 'Booking Fee Display:';
   static const String rejectEtsSub = 'Let us know why you\'re rejecting this estimate.';
   static const String confirmRejectEts = 'Confirm Rejection';
   static const String reason = 'Reason (Optional)';
+  static const String disputeReason = 'Dispute Reason *';
+  static const String disputeNote = 'Dispute Note *';
+  static const String technicianNote = 'Technician Note *';
   static const String enterInput = 'Enter Text input';
   static const String reteYouService = 'Rate Your Service';
   static const String reteYouServiceSub = 'Let us know how we did.';
@@ -486,6 +490,7 @@ static const String emptyTicketText = 'You’ll see assigned tickets here once t
 
   static const String sendReminderEmail  = 'SEND REMINDER EMAIL';
   static const String reportDisputeToAdmin  = 'REPORT DISPUTE TO ADMIN';
+  static const String reportDisputeToAdminSub  = 'Please share you\'r the reason of dispute.';
 
   //------setting page--
 

@@ -20,17 +20,17 @@ class NotificationLogModel {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(Data.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['statusCode'] = this.statusCode;
-    data['codeMessage'] = this.codeMessage;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['codeMessage'] = codeMessage;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -106,11 +106,11 @@ class Data {
     message = json['message'];
     content = json['content'];
     readBy =
-    json['readBy'] != null ? new ReadBy.fromJson(json['readBy']) : null;
+    json['readBy'] != null ? ReadBy.fromJson(json['readBy']) : null;
     priority = json['priority'];
     linkUrl = json['linkUrl'];
     metadata = json['metadata'] != null
-        ? new Metadata.fromJson(json['metadata'])
+        ? Metadata.fromJson(json['metadata'])
         : null;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
@@ -118,34 +118,34 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['recipientType'] = this.recipientType;
-    data['recipientId'] = this.recipientId;
-    data['ticketId'] = this.ticketId;
-    data['relatedChatRoomId'] = this.relatedChatRoomId;
-    data['sosId'] = this.sosId;
-    data['emergencyId'] = this.emergencyId;
-    data['ticketStatus'] = this.ticketStatus;
-    data['sosStatus'] = this.sosStatus;
-    data['emergencyStatus'] = this.emergencyStatus;
-    data['updatedByType'] = this.updatedByType;
-    data['updatedById'] = this.updatedById;
-    data['type'] = this.type;
-    data['title'] = this.title;
-    data['message'] = this.message;
-    data['content'] = this.content;
-    if (this.readBy != null) {
-      data['readBy'] = this.readBy!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['recipientType'] = recipientType;
+    data['recipientId'] = recipientId;
+    data['ticketId'] = ticketId;
+    data['relatedChatRoomId'] = relatedChatRoomId;
+    data['sosId'] = sosId;
+    data['emergencyId'] = emergencyId;
+    data['ticketStatus'] = ticketStatus;
+    data['sosStatus'] = sosStatus;
+    data['emergencyStatus'] = emergencyStatus;
+    data['updatedByType'] = updatedByType;
+    data['updatedById'] = updatedById;
+    data['type'] = type;
+    data['title'] = title;
+    data['message'] = message;
+    data['content'] = content;
+    if (readBy != null) {
+      data['readBy'] = readBy!.toJson();
     }
-    data['priority'] = this.priority;
-    data['linkUrl'] = this.linkUrl;
-    if (this.metadata != null) {
-      data['metadata'] = this.metadata!.toJson();
+    data['priority'] = priority;
+    data['linkUrl'] = linkUrl;
+    if (metadata != null) {
+      data['metadata'] = metadata!.toJson();
     }
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['__v'] = this.iV;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['__v'] = iV;
     return data;
   }
 }
@@ -158,23 +158,23 @@ class ReadBy {
   ReadBy({this.admin, this.technician, this.user});
 
   ReadBy.fromJson(Map<String, dynamic> json) {
-    admin = json['admin'] != null ? new Admin.fromJson(json['admin']) : null;
+    admin = json['admin'] != null ? Admin.fromJson(json['admin']) : null;
     technician = json['technician'] != null
-        ? new Admin.fromJson(json['technician'])
+        ? Admin.fromJson(json['technician'])
         : null;
-    user = json['user'] != null ? new Admin.fromJson(json['user']) : null;
+    user = json['user'] != null ? Admin.fromJson(json['user']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.admin != null) {
-      data['admin'] = this.admin!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (admin != null) {
+      data['admin'] = admin!.toJson();
     }
-    if (this.technician != null) {
-      data['technician'] = this.technician!.toJson();
+    if (technician != null) {
+      data['technician'] = technician!.toJson();
     }
-    if (this.user != null) {
-      data['user'] = this.user!.toJson();
+    if (user != null) {
+      data['user'] = user!.toJson();
     }
     return data;
   }
@@ -192,9 +192,9 @@ class Admin {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['isRead'] = this.isRead;
-    data['readAt'] = this.readAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['isRead'] = isRead;
+    data['readAt'] = readAt;
     return data;
   }
 }
@@ -213,10 +213,10 @@ class Metadata {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['assignedBy'] = this.assignedBy;
-    data['ticketName'] = this.ticketName;
-    data['ticketCode'] = this.ticketCode;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['assignedBy'] = assignedBy;
+    data['ticketName'] = ticketName;
+    data['ticketCode'] = ticketCode;
     return data;
   }
 }

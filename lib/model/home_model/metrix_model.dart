@@ -17,15 +17,15 @@ class MatrixModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['statusCode'] = this.statusCode;
-    data['codeMessage'] = this.codeMessage;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['codeMessage'] = codeMessage;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -45,9 +45,9 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['assignedTicketCount'] = this.assignedTicketCount;
-    data['invoiceCount'] = this.invoiceCount;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['assignedTicketCount'] = assignedTicketCount;
+    data['invoiceCount'] = invoiceCount;
     return data;
   }
 }

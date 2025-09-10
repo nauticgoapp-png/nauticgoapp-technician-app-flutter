@@ -7,6 +7,7 @@ import '../utils/export_files.dart';
 AppBar buildAppBar({required BuildContext context,
   bool isLeading = false,
   bool isTitle = false,
+  bottom,
   titleWidget,
   String? title,
   TextStyle? style,
@@ -21,6 +22,7 @@ AppBar buildAppBar({required BuildContext context,
     centerTitle: true,
     title: isTitle ? titleWidget : Text(title ?? '', style: style ?? AppTextStyles.appBarStyle),
     actions: actions,
+    bottom: bottom,
   );
 }
 

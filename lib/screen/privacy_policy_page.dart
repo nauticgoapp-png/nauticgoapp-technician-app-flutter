@@ -23,36 +23,34 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(automaticallyImplyLeading: false, title: const BackButtonWidget(), centerTitle: false),
-        body: _buildMain()
+        appBar: PreferredSize(
+            preferredSize: Size(0.0, 5.0.h),
+            child: buildAppBar(context: context,
+              title: AppString.privacyPolicy,
+              style: AppTextStyles().nunitoSansTextStyle(
+                  fontSize: FontHelper.size_18,
+                  fontWeight: FontWeight.w700,
+                  color: ColorHelper.goldColor),
+            )),
+         body: _buildMain()
     );
   }
 
   //-----main builder-----
   _buildMain() {
-    return ListView(
-      children: [
+    return SingleChildScrollView(
+      child: BlocBuilder<StaticPageCubit, StaticPageState>(
+        builder: (context, state) {
+          if(state is StaticPageLoading){
+            return  fixSizeLoader(color: ColorHelper.primaryColor).paddingOnly(top: 20.0.h);
+          }else if(state is StaticPageLoaded){
+            return viewHtml(context.read<StaticPageCubit>().contentData??'');
+          }
+          return const SizedBox();
 
-        Text(AppString.privacyPolicy, style: AppTextStyles().nunitoSansTextStyle(
-            fontSize: FontHelper.size_18,
-            fontWeight: FontWeight.w700,
-            color: ColorHelper.goldColor),),
-
-        BlocBuilder<StaticPageCubit, StaticPageState>(
-          builder: (context, state) {
-            if(state is StaticPageLoading){
-              return  fixSizeLoader(color: ColorHelper.primaryColor, size: 40.0).paddingOnly(top: 20.0.h);
-            }else if(state is StaticPageLoaded){
-              return viewHtml(context.read<StaticPageCubit>().contentData??'');
-            }
-            return const SizedBox();
-
-          },
-        ),
-
-
-      ],
-    ).paddingAll(DimensHelper.dimens_30);
+        },
+      ).paddingAll(DimensHelper.dimens_30),
+    );
   }
 
 

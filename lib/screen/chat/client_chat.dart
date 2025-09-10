@@ -39,6 +39,7 @@ class _ClientChatScreenState extends State<ClientChatScreen> {
   @override
   void initState() {
     super.initState();
+    // context.read<ChatCubit>().roomModule(roomSid: '68bae8878464f6fdd59f2868');
     context.read<ChatCubit>().roomModule(roomSid: widget.roomId??'');
   }
 
@@ -47,6 +48,7 @@ class _ClientChatScreenState extends State<ClientChatScreen> {
 
     context.read<ChatCubit>().sendMessage(
       widget.roomId ?? '',
+      // '68bae8878464f6fdd59f2868',
       _msgController.text.trim(),
     );
     _msgController.clear();
@@ -92,6 +94,7 @@ class _ClientChatScreenState extends State<ClientChatScreen> {
                 Expanded(
                   child: BlocConsumer<ChatCubit, ChatState>(
                     listener: (context, state) {
+                      print("listenerlistener----${state}");
                       if (state is ChatUpdated || state is ChatRoomOk) {
                         _scrollToBottom();
                       }
@@ -179,7 +182,7 @@ class _ClientChatScreenState extends State<ClientChatScreen> {
                 // --- Input Box ---
                 SafeArea(
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    // padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     color: Colors.white,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -191,6 +194,43 @@ class _ClientChatScreenState extends State<ClientChatScreen> {
                       ),
                       child: Row(
                         children: [
+                          PopupMenuButton<int>(
+                            color: ColorHelper.whiteColor,
+                            icon: Image.asset(AppImages.invoiceIcon, height: 5.0.h),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            itemBuilder: (context) => [
+                              // const PopupMenuItem(
+                              //   value: 1,
+                              //   child: Row(
+                              //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              //     children: [
+                              //       Text("Update Invoice"),
+                              //       Icon(Icons.chevron_right),
+                              //     ],
+                              //   ),
+                              // ),
+                              const PopupMenuItem(
+                                value: 2,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text("New Invoice"),
+                                    Icon(Icons.chevron_right),
+                                  ],
+                                ),
+                              ),
+                            ],
+                            onSelected: (value) {
+                              if (value == 1) {
+                                // context.pushNamed(RoutePath.updateInvoiceScreen);
+                              } else if (value == 2) {
+                                context.pushNamed(RoutePath.newInvoiceScreen, queryParameters: {"ticketSid": widget.ticketId ?? '', 'clientId': widget.userId ?? ''});
+                              }
+                            },
+                          ),
+                          const SizedBox(width: 10),
                           Expanded(
                               child: CommonTextField(
                                 controller: _msgController,
@@ -199,7 +239,7 @@ class _ClientChatScreenState extends State<ClientChatScreen> {
                                 suffixIcon: IconButton(
                                   icon: const Icon(
                                     Icons.send,
-                                    color: ColorHelper.primaryColor,
+                                    color: ColorHelper.goldColor,
                                     // size: DimensHelper.dimens_18,
                                   ),
                                   onPressed: _sendMessage,

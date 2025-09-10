@@ -1,6 +1,8 @@
+import 'package:technician/extension/status_extension.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/invoice_cubit/invoice_listing_cubit.dart';
 import 'package:technician/model/invoice_model/invoice_listing_model.dart';
 import 'package:technician/utils/export_files.dart';
+import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
 
 class InvoicePage extends StatefulWidget {
   const InvoicePage({super.key});
@@ -33,7 +35,10 @@ class _InvoicePageState extends State<InvoicePage> {
           final cubit = context.read<InvoiceListingCubit>();
 
           if (state is InvoiceListingLoading && cubit.pageValue == 1) {
-            return fixSizeLoader(color: ColorHelper.primaryColor, size: 40.0);
+            return Padding(padding: const EdgeInsets.all(DimensHelper.dimens_30),
+            child: buildDataLoadingWidget(),
+            );
+            // return fixSizeLoader(color: ColorHelper.primaryColor, size: 40.0);
           }
 
           if (state is InvoiceListingDone) {
@@ -146,7 +151,10 @@ class _InvoicePageState extends State<InvoicePage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       titleWidget(text: "Status"),
-                      subTitleWidget(subText: invoice.status ?? 'Pending'),
+                      subTitleWidget(
+                        subText: invoiceStatusFromString(invoice.status).label,
+                        textColor: invoiceStatusFromString(invoice.status).color,
+                      ),
                     ],
                   ),
                   hGap(2.0.w),
@@ -172,10 +180,10 @@ class _InvoicePageState extends State<InvoicePage> {
     );
   }
 
-  Widget subTitleWidget({String? subText}) {
+  Widget subTitleWidget({String? subText, textColor}) {
     return Text(
       subText ?? '',
-      style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_16, fontWeight: FontWeight.w700, color: ColorHelper.primaryColor),
+      style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_16, fontWeight: FontWeight.w700, color: textColor ?? ColorHelper.primaryColor),
     );
   }
 

@@ -1,15 +1,18 @@
+import 'package:technician/model/setting_model/contact_support_model.dart';
 import 'package:technician/utils/export_files.dart';
 
 class ContactAdminViewScreen extends StatelessWidget {
-  const ContactAdminViewScreen({super.key});
+  final ContactSupport item;
+  const ContactAdminViewScreen({super.key, required this.item});
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+     return Scaffold(
         appBar: PreferredSize(
           preferredSize: Size(0.0, 5.0.h),
           child: buildAppBar(
             context: context,
-            title: 'Request #SR-1850',
+            title:  "Request #${item.requestNumber ?? ''}",
+            // 'Request #SR-1850',
             style: AppTextStyles().nunitoSansTextStyle(
               fontSize: FontHelper.size_18,
               fontWeight: FontWeight.w700,
@@ -34,14 +37,14 @@ class ContactAdminViewScreen extends StatelessWidget {
   //-----main builder-----
 
 
-  _buildMain(){
+  _buildMain() {
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: DimensHelper.dimens_30),
       children:  [
         vGap(2.0.h),
         Align(
           alignment: Alignment.centerLeft,
-          child: Text('Sent on 19 Jun 2025',
+          child: Text('Sent on ${item.formattedCreatedAt ?? ''}',
               textAlign: TextAlign.center,
               style: AppTextStyles().nunitoSansTextStyle(
                   fontSize: FontHelper.size_16,
@@ -62,12 +65,13 @@ class ContactAdminViewScreen extends StatelessWidget {
                     fontWeight: FontWeight.w400,
                     color: ColorHelper.primaryColor)
             ),
-            manageButton(title: "Under Review",
+            manageButton(title: item.status??'',
+            // "Under Review",
                 color: ColorHelper.inProgressColor),
           ],
         ),
         vGap(1.0.h),
-        Text('Incorrect Invoice for INV-3403',
+        Text(item.subject ?? '',
             style: AppTextStyles().nunitoSansTextStyle(
                 fontSize: FontHelper.size_16,
                 fontWeight: FontWeight.w700,
@@ -82,7 +86,7 @@ class ContactAdminViewScreen extends StatelessWidget {
                 color: ColorHelper.primaryColor)
         ),
         vGap(1.0.h),
-        Text('Hello, I reviewed the invoice for Aegean Pearl and noticed a discrepancy in the labor charges. Kindly verify and advise.',
+        Text(item.message ?? '',
             textAlign: TextAlign.start,
             style: AppTextStyles().nunitoSansTextStyle(
                 fontSize: FontHelper.size_16,
@@ -109,7 +113,8 @@ class ContactAdminViewScreen extends StatelessWidget {
                       color: ColorHelper.primaryColor)
               ),
               vGap(1.0.h),
-              Text('Hello Dimitris, thanks for reporting this. We’ve flagged this invoice for review. You’ll receive an update within 24 hours',
+              Text(item.adminResponse??'',
+                  // 'Hello Dimitris, thanks for reporting this. We’ve flagged this invoice for review. You’ll receive an update within 24 hours',
                   style: AppTextStyles().nunitoSansTextStyle(
                       fontSize: FontHelper.size_16,
                       fontWeight: FontWeight.w700,

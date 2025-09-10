@@ -17,15 +17,15 @@ class TicketDetailModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['statusCode'] = this.statusCode;
-    data['codeMessage'] = this.codeMessage;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['codeMessage'] = codeMessage;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -228,23 +228,23 @@ class VesselInfo {
     yatchMake = json['yatchMake'];
     boatType = json['boatType'];
     unformatLatLngData = json['unformatLatLngData'] != null
-        ? new UnformatLatLngData.fromJson(json['unformatLatLngData'])
+        ? UnformatLatLngData.fromJson(json['unformatLatLngData'])
         : null;
     formattedLatLng = json['formattedLatLng'] != null
-        ? new FormattedLatLng.fromJson(json['formattedLatLng'])
+        ? FormattedLatLng.fromJson(json['formattedLatLng'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    data['yatchMake'] = this.yatchMake;
-    data['boatType'] = this.boatType;
-    if (this.unformatLatLngData != null) {
-      data['unformatLatLngData'] = this.unformatLatLngData!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['name'] = name;
+    data['yatchMake'] = yatchMake;
+    data['boatType'] = boatType;
+    if (unformatLatLngData != null) {
+      data['unformatLatLngData'] = unformatLatLngData!.toJson();
     }
-    if (this.formattedLatLng != null) {
-      data['formattedLatLng'] = this.formattedLatLng!.toJson();
+    if (formattedLatLng != null) {
+      data['formattedLatLng'] = formattedLatLng!.toJson();
     }
     return data;
   }
@@ -279,14 +279,14 @@ class UnformatLatLngData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['latitude'] = this.latitude;
-    data['longitude'] = this.longitude;
-    data['addressLine1'] = this.addressLine1;
-    data['city'] = this.city;
-    data['state'] = this.state;
-    data['zipcode'] = this.zipcode;
-    data['country'] = this.country;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['latitude'] = latitude;
+    data['longitude'] = longitude;
+    data['addressLine1'] = addressLine1;
+    data['city'] = city;
+    data['state'] = state;
+    data['zipcode'] = zipcode;
+    data['country'] = country;
     return data;
   }
 }
@@ -303,9 +303,9 @@ class FormattedLatLng {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['latDms'] = this.latDms;
-    data['longDms'] = this.longDms;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['latDms'] = latDms;
+    data['longDms'] = longDms;
     return data;
   }
 }
@@ -338,21 +338,21 @@ class ReportDetails {
     if (json['attachments'] != null) {
       attachments = <Attachments>[];
       json['attachments'].forEach((v) {
-        attachments!.add(new Attachments.fromJson(v));
+        attachments!.add(Attachments.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['createdAt'] = this.createdAt;
-    data['urgencyLevel'] = this.urgencyLevel;
-    data['description'] = this.description;
-    data['issueCategory'] = this.issueCategory;
-    data['isAccepted'] = this.isAccepted;
-    data['isDeclined'] = this.isDeclined;
-    if (this.attachments != null) {
-      data['attachments'] = this.attachments!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['createdAt'] = createdAt;
+    data['urgencyLevel'] = urgencyLevel;
+    data['description'] = description;
+    data['issueCategory'] = issueCategory;
+    data['isAccepted'] = isAccepted;
+    data['isDeclined'] = isDeclined;
+    if (attachments != null) {
+      data['attachments'] = attachments!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -390,15 +390,15 @@ class Attachments {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['originalName'] = this.originalName;
-    data['url'] = this.url;
-    data['filename'] = this.filename;
-    data['uploadedPath'] = this.uploadedPath;
-    data['fileType'] = this.fileType;
-    data['fileSize'] = this.fileSize;
-    data['uploadedAt'] = this.uploadedAt;
-    data['_id'] = this.sId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['originalName'] = originalName;
+    data['url'] = url;
+    data['filename'] = filename;
+    data['uploadedPath'] = uploadedPath;
+    data['fileType'] = fileType;
+    data['fileSize'] = fileSize;
+    data['uploadedAt'] = uploadedAt;
+    data['_id'] = sId;
     return data;
   }
 }

@@ -175,61 +175,7 @@ class UploadStatusCubit extends Cubit<UploadStatusState> {
       }
     }
   }
-  // pickFiles(
-  //     String fileValue, {
-  //       required BuildContext context,
-  //       dynamic pickerSource,
-  //     }) async {
-  //   if (pickerSource == 'local_file') {
-  //     FilePickerResult? result = await FilePicker.platform.pickFiles(allowMultiple: true);
-  //     if (result != null) {
-  //       List<File> selectedFiles = result.paths.map((path) => File(path!)).toList();
-  //       if (fileValue == "afterFiles") {
-  //         fileAttachment.addAll(selectedFiles);
-  //       } else if (fileValue == "beforeFiles") {
-  //         beforeAttachment.addAll(selectedFiles);
-  //       }
-  //       emit(CreateTicketLoaded());
-  //     }
-  //   }
-  //   else if (pickerSource == ImageSource.gallery) {
-  //     bool hasPermission = await requestGalleryPermissions(context);
-  //     if (!hasPermission) {
-  //       await showPermissionDialogWidget(context: context, sourceName: "gel");
-  //       return;
-  //     }
-  //
-  //     final ImagePicker picker = ImagePicker();
-  //     final XFile? pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
-  //     if (pickedFile != null) {
-  //       if(fileValue == 'beforeFiles'){
-  //
-  //         beforeAttachment.add(File(pickedFile.path));
-  //       }else{
-  //         fileAttachment.add(File(pickedFile.path));
-  //       }
-  //       emit(CreateTicketLoaded());
-  //     }
-  //
-  //     // final XFile? pickedImage = await picker.pickImage(source: ImageSource.gallery);
-  //
-  //     // if (pickedImage != null) {
-  //     //   final File imageFile = File(pickedImage.path);
-  //     //
-  //     //   if (fileValue == "afterFiles") {
-  //     //     fileAttachment.add(imageFile);
-  //     //   } else if (fileValue == "beforeFiles") {
-  //     //     beforeAttachment.add(imageFile);
-  //     //   }
-  //     //   emit(CreateTicketLoaded());
-  //     // }
-  //   }
-  // }
 
-
-
-
-  //------close and dispose-----
 
   @override
   Future<void> close() {

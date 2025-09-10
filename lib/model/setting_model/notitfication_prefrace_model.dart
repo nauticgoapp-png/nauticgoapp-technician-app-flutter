@@ -17,15 +17,15 @@ class PrefrenceModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['statusCode'] = this.statusCode;
-    data['codeMessage'] = this.codeMessage;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['codeMessage'] = codeMessage;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -43,7 +43,7 @@ class Data {
 
   Data.fromJson(Map<String, dynamic> json) {
     preferences = json['preferences'] != null
-        ? new Preferences.fromJson(json['preferences'])
+        ? Preferences.fromJson(json['preferences'])
         : null;
     technicianId = json['technicianId'];
     isDefault = json['isDefault'];
@@ -51,13 +51,13 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.preferences != null) {
-      data['preferences'] = this.preferences!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (preferences != null) {
+      data['preferences'] = preferences!.toJson();
     }
-    data['technicianId'] = this.technicianId;
-    data['isDefault'] = this.isDefault;
-    data['message'] = this.message;
+    data['technicianId'] = technicianId;
+    data['isDefault'] = isDefault;
+    data['message'] = message;
     return data;
   }
 }
@@ -82,11 +82,11 @@ class Preferences {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['jobAssignments'] = this.jobAssignments;
-    data['ticketUpdates'] = this.ticketUpdates;
-    data['adminMessages'] = this.adminMessages;
-    data['invoicingNotifications'] = this.invoicingNotifications;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['jobAssignments'] = jobAssignments;
+    data['ticketUpdates'] = ticketUpdates;
+    data['adminMessages'] = adminMessages;
+    data['invoicingNotifications'] = invoicingNotifications;
     return data;
   }
 }
@@ -110,15 +110,15 @@ class PrefrenceSubmitModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new PrefrenceSubmitData.fromJson(json['data']) : null;
+    data = json['data'] != null ? PrefrenceSubmitData.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['statusCode'] = this.statusCode;
-    data['codeMessage'] = this.codeMessage;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['codeMessage'] = codeMessage;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -135,19 +135,19 @@ class PrefrenceSubmitData {
 
   PrefrenceSubmitData.fromJson(Map<String, dynamic> json) {
     preferences = json['preferences'] != null
-        ? new Preferences.fromJson(json['preferences'])
+        ? Preferences.fromJson(json['preferences'])
         : null;
     technicianId = json['technicianId'];
     updatedAt = json['updatedAt'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.preferences != null) {
-      data['preferences'] = this.preferences!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (preferences != null) {
+      data['preferences'] = preferences!.toJson();
     }
-    data['technicianId'] = this.technicianId;
-    data['updatedAt'] = this.updatedAt;
+    data['technicianId'] = technicianId;
+    data['updatedAt'] = updatedAt;
     return data;
   }
 }

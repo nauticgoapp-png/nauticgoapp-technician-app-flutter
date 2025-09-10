@@ -1,5 +1,6 @@
 import 'package:technician/logic/cubits/dashboard_cubit/invoice_cubit/details/invoice_detail_cubit.dart';
 import 'package:technician/utils/export_files.dart';
+import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
 import '../../model/invoice_model/summary.dart';
 import '../ticket/new_invoice/invoice_summery_card_widget.dart';
 
@@ -28,7 +29,10 @@ class InvoiceViewDetail extends StatelessWidget {
       body: BlocBuilder<InvoiceDetailCubit, InvoiceDetailState>(
         builder: (context, state) {
           if (state is InvoiceSummaryWait) {
-            return const Center(child: CircularProgressIndicator());
+            // return
+            // Padding(padding: const EdgeInsets.all(DimensHelper.dimens_30),
+            // child:  buildDataLoadingWidget(itemCount: 2, hight: 20.h));
+            return fixSizeLoader(color: ColorHelper.primaryColor, size: 40.0);
           } else if (state is InvoiceSummaryDone) {
             return _buildMainBody(data: state.response.data);
           } else {
@@ -42,39 +46,46 @@ class InvoiceViewDetail extends StatelessWidget {
   Widget _buildFab(BuildContext context) {
     return BlocBuilder<InvoiceDetailCubit, InvoiceDetailState>(
       builder: (context, state) {
-          if (state is InvoiceSummaryDone) {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                CommonButton(
-                   bgColor: state.response.data?.invoice?.status.toString().toLowerCase() != 'pending'
-                      ? ColorHelper.primaryColor
-                      : ColorHelper.conventedStatusColor,
-                  borderWidth: 1.0,
-                  onPress: (){},
-                // => context.pushNamed(RoutePath.paymentStatus, queryParameters: {'invoiceId': state.response.data?.invoice?.sId??''}),
-                  child: Text(
-                    state.response.data?.invoice?.status.toString().toUpperCase()??'',
-                    // AppString.pending,
-                    style: AppTextStyles().nunitoSansTextStyle(
-                      fontSize: FontHelper.size_18,
-                      fontWeight: FontWeight.bold,
-                      color: ColorHelper.whiteColor,
+        if (state is InvoiceSummaryDone) {
+          return state.response.data?.invoice?.status.toString().toLowerCase() == "disputed"
+              ? const SizedBox.shrink()
+              : Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    CommonButton(
+                      bgColor: state.response.data?.invoice?.status.toString().toLowerCase() != 'pending'
+                          ? ColorHelper.primaryColor
+                          : ColorHelper.conventedStatusColor,
+                      borderWidth: 1.0,
+                      onPress: () {},
+                      // => context.pushNamed(RoutePath.paymentStatus, queryParameters: {'invoiceId': state.response.data?.invoice?.sId??''}),
+                      child: Text(
+                        state.response.data?.invoice?.status.toString().toUpperCase() ?? '',
+                        // AppString.pending,
+                        style: AppTextStyles().nunitoSansTextStyle(
+                          fontSize: FontHelper.size_18,
+                          fontWeight: FontWeight.bold,
+                          color: ColorHelper.whiteColor,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                vGap(2.0.h),
-                CommonButton(
-                  toolTipMessage: AppString.trackPayment,
-                  bgColor: ColorHelper.primaryColor,
-                  onPress: () => context.pushNamed(RoutePath.paymentStatus, queryParameters: {'invoiceId': state.response.data?.invoice?.sId??''}),
-                  buttonText: AppString.trackPayment,
-                ),
-                vGap(2.0.h),
-              ],
-            );
+                    vGap(2.0.h),
+                    CommonButton(
+                      toolTipMessage: AppString.trackPayment,
+                      bgColor: ColorHelper.primaryColor,
+                      onPress: () => context
+                          .pushNamed(RoutePath.paymentStatus, queryParameters: {'invoiceId': state.response.data?.invoice?.sId ?? ''}).then((yes) {
+                        if (yes == true) {
+                          context.read<InvoiceDetailCubit>().detailSummaryModule(invoiceId: state.response.data?.invoice?.sId ?? '');
+                        }
+                      }),
+                      buttonText: AppString.trackPayment,
+                    ),
+                    vGap(2.0.h),
+                  ],
+                );
         }
-          return const SizedBox.shrink();
+        return const SizedBox.shrink();
       },
     ).paddingSymmetric(horizontal: DimensHelper.dimens_30);
   }
@@ -136,7 +147,6 @@ class InvoiceViewDetail extends StatelessWidget {
     );
   }
 
-
   Widget _buildInfoSummary(ClientInfo? clientInfo) {
     if (clientInfo == null) return const SizedBox();
 
@@ -150,21 +160,9 @@ class InvoiceViewDetail extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          comTile(
-              icon: AppImages.personIcon,
-              h: 26.0,
-              text: "Name",
-              subText: clientInfo.fullname ?? "-"),
-          comTile(
-              icon: AppImages.emailFileIcon,
-              h: 22.0,
-              text: 'Email Address',
-              subText: clientInfo.email ?? "-"),
-          comTile(
-              icon: AppImages.phoneIcon,
-              h: 26.0,
-              text: 'Contact Number',
-              subText: clientInfo.phoneNumber ?? "-"),
+          comTile(icon: AppImages.personIcon, h: 26.0, text: "Name", subText: clientInfo.fullname ?? "-"),
+          comTile(icon: AppImages.emailFileIcon, h: 22.0, text: 'Email Address', subText: clientInfo.email ?? "-"),
+          comTile(icon: AppImages.phoneIcon, h: 26.0, text: 'Contact Number', subText: clientInfo.phoneNumber ?? "-"),
         ],
       ),
     );
@@ -182,21 +180,16 @@ class InvoiceViewDetail extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(
-            child: infoContent(
-                title: "Technician",
-                subTitle: technicianInfo?.technicianId ?? "-"),
+            child: infoContent(title: "Technician", subTitle: technicianInfo?.technicianId ?? "-"),
           ),
           hGap(4.0.w),
           Expanded(
-            child: infoContent(
-                title: "Vessel",
-                subTitle: vesselInfo?.vesselName ?? "-"),
+            child: infoContent(title: "Vessel", subTitle: vesselInfo?.vesselName ?? "-"),
           ),
         ],
       ),
     );
   }
-
 }
 
 // class InvoiceViewDetail extends StatefulWidget {
@@ -377,25 +370,18 @@ comTile({String? text, subText, icon, h}) {
   );
 }
 
-
 Widget titleWidget({String? text}) {
   return Text(
     text ?? AppString.vesselName,
-    style: AppTextStyles().nunitoSansTextStyle(
-        fontSize: FontHelper.size_14,
-        height: 0.2.h,
-        fontWeight: FontWeight.w400,
-        color: ColorHelper.greyTitleText),
+    style: AppTextStyles()
+        .nunitoSansTextStyle(fontSize: FontHelper.size_14, height: 0.2.h, fontWeight: FontWeight.w400, color: ColorHelper.greyTitleText),
   );
 }
 
 Widget subTitleWidget({String? subText}) {
   return Text(
     subText ?? 'Ion Spirit – Bavaria Cruiser 46',
-    style: AppTextStyles().nunitoSansTextStyle(
-        fontSize: FontHelper.size_16,
-        fontWeight: FontWeight.w700,
-        color: ColorHelper.primaryColor),
+    style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_16, fontWeight: FontWeight.w700, color: ColorHelper.primaryColor),
   );
 }
 
@@ -403,18 +389,14 @@ Widget infoContent({String? title, subTitle}) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(title ?? "Name",
-        style: AppTextStyles().nunitoSansTextStyle(
-            fontSize: FontHelper.size_14,
-            fontWeight: FontWeight.w400,
-            color: ColorHelper.greyTitleText),
+      Text(
+        title ?? "Name",
+        style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_14, fontWeight: FontWeight.w400, color: ColorHelper.greyTitleText),
       ),
       // vGap(1.0.h),
-      Text(subTitle ?? "George Petros",
-        style: AppTextStyles().nunitoSansTextStyle(
-            fontSize: FontHelper.size_16,
-            fontWeight: FontWeight.w700,
-            color: ColorHelper.primaryColor),
+      Text(
+        subTitle ?? "George Petros",
+        style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_16, fontWeight: FontWeight.w700, color: ColorHelper.primaryColor),
       ),
     ],
   );
@@ -424,20 +406,16 @@ Widget etsText({title, titleStyle, subTitle, subStyle}) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
-      Text(title ?? 'Service Fee',
-        style: titleStyle ?? AppTextStyles().nunitoSansTextStyle(
-            fontSize: FontHelper.size_14,
-            fontWeight: FontWeight.w500,
-            color: ColorHelper.goldColor),
+      Text(
+        title ?? 'Service Fee',
+        style: titleStyle ??
+            AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_14, fontWeight: FontWeight.w500, color: ColorHelper.goldColor),
       ),
-      Text(subTitle ?? '100.00',
-        style: subStyle ?? AppTextStyles().nunitoSansTextStyle(
-            fontSize: FontHelper.size_14,
-            fontWeight: FontWeight.w700,
-            color: ColorHelper.goldColor),
+      Text(
+        subTitle ?? '100.00',
+        style:
+            subStyle ?? AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_14, fontWeight: FontWeight.w700, color: ColorHelper.goldColor),
       ),
     ],
   ).paddingOnly(bottom: DimensHelper.dimens_14);
 }
-
-

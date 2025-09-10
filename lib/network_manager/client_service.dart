@@ -10,7 +10,9 @@ import 'package:technician/model/invoice_model/payment_status_model.dart';
 import 'package:technician/model/invoice_model/summary.dart';
 import 'package:technician/model/invoice_model/update_invoice_model.dart';
 import 'package:technician/model/setting_model/availblity_model.dart';
+import 'package:technician/model/setting_model/contact_support_model.dart';
 import 'package:technician/model/setting_model/notitfication_prefrace_model.dart';
+import 'package:technician/model/setting_model/service_history.dart';
 import 'package:technician/model/setting_model/static_page_model.dart';
 import 'package:technician/model/ticket_model/assign_ticket_detail_model.dart';
 import 'package:technician/model/ticket_model/status_model.dart';
@@ -125,9 +127,12 @@ class ClientRequest {
 
 
   static Future<StatusModel> serviceStatusModule(String? sid) async {return StatusModel.fromJson(await _httpHelper.get(url: "${ApiConstant.serviceStatusEndpoint}/$sid", isRequireAuthorization: true));}
-  static Future<dynamic> rejectModule({body, String? ticketId}) async {
-    return await _httpHelper.patch(url: '${ApiConstant.ticketAcceptAndDeclinedEndpoint}/$ticketId/update',body: body, isRequireAuthorization: true);
-  }
+  static Future<dynamic> rejectModule({body, String? ticketId}) async {return await _httpHelper.patch(url: '${ApiConstant.ticketAcceptAndDeclinedEndpoint}/$ticketId/update',body: body, isRequireAuthorization: true);}
+  static Future<dynamic> confirmDisputeModule({body, String? invoiceId}) async {return await _httpHelper.patch(
+      url: '${ApiConstant.confirmDisputeEndpoint}/$invoiceId', body: body, isRequireAuthorization: true);}
+static Future<dynamic> sendRmModule({String? invoiceId}) async {return await _httpHelper.get(
+      url: '${ApiConstant.sendRMEndpoint}/$invoiceId',  isRequireAuthorization: true);}
+static Future<ServiceHistoryModel> serviceHistoryModule() async {return ServiceHistoryModel.fromJson(await _httpHelper.get(url: ApiConstant.serviceHistoryEndpoint,  isRequireAuthorization: true));}
 
   static Future<UpdateInvoiceModel> invoiceModule({body, String? ticketId}) async {
     return UpdateInvoiceModel.fromJson(await _httpHelper.put(url: '${ApiConstant.updateInvoiceEndpoint}/$ticketId/update-invoice',
@@ -184,6 +189,8 @@ class ClientRequest {
 
   static Future<PrefrenceModel> notificationPrefrenceModule() async {return PrefrenceModel.fromJson(
       await _httpHelper.get(url: ApiConstant.prefEndpoint, isRequireAuthorization: true));}
+  static Future<ContactSupportResponse> supportModule() async {return ContactSupportResponse.fromJson(
+      await _httpHelper.get(url: ApiConstant.contactListingEndpoint, isRequireAuthorization: true));}
   static Future<PrefrenceSubmitModel>  prefrenceSubmitModule({body}) async {return PrefrenceSubmitModel.fromJson(
       await _httpHelper.put(url: ApiConstant.prefSubEndpoint,body: body, isRequireAuthorization: true));}
 

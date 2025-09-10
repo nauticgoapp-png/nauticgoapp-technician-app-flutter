@@ -17,15 +17,15 @@ class StatusModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['statusCode'] = this.statusCode;
-    data['codeMessage'] = this.codeMessage;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['codeMessage'] = codeMessage;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -54,25 +54,25 @@ class Data {
     if (json['statusHistory'] != null) {
       statusHistory = <StatusHistory>[];
       json['statusHistory'].forEach((v) {
-        statusHistory!.add(new StatusHistory.fromJson(v));
+        statusHistory!.add(StatusHistory.fromJson(v));
       });
     }
     beforeAfterUploads = json['beforeAfterUploads'] != null
-        ? new BeforeAfterUploads.fromJson(json['beforeAfterUploads'])
+        ? BeforeAfterUploads.fromJson(json['beforeAfterUploads'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['ticketId'] = this.ticketId;
-    data['eta'] = this.eta;
-    data['diagnosisNote'] = this.diagnosisNote;
-    if (this.statusHistory != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['ticketId'] = ticketId;
+    data['eta'] = eta;
+    data['diagnosisNote'] = diagnosisNote;
+    if (statusHistory != null) {
       data['statusHistory'] =
-          this.statusHistory!.map((v) => v.toJson()).toList();
+          statusHistory!.map((v) => v.toJson()).toList();
     }
-    if (this.beforeAfterUploads != null) {
-      data['beforeAfterUploads'] = this.beforeAfterUploads!.toJson();
+    if (beforeAfterUploads != null) {
+      data['beforeAfterUploads'] = beforeAfterUploads!.toJson();
     }
     return data;
   }
@@ -90,9 +90,9 @@ class StatusHistory {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['completed'] = this.completed;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['completed'] = completed;
     return data;
   }
 }
@@ -107,24 +107,24 @@ class BeforeAfterUploads {
     if (json['before'] != null) {
       before = <Before>[];
       json['before'].forEach((v) {
-        before!.add(new Before.fromJson(v));
+        before!.add(Before.fromJson(v));
       });
     }
     if (json['after'] != null) {
       after = <After>[];
       json['after'].forEach((v) {
-        after!.add(new After.fromJson(v));
+        after!.add(After.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.before != null) {
-      data['before'] = this.before!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (before != null) {
+      data['before'] = before!.map((v) => v.toJson()).toList();
     }
-    if (this.after != null) {
-      data['after'] = this.after!.map((v) => v.toJson()).toList();
+    if (after != null) {
+      data['after'] = after!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -146,11 +146,11 @@ class Before {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['originalName'] = this.originalName;
-    data['filename'] = this.filename;
-    data['uploadedPath'] = this.uploadedPath;
-    data['url'] = this.url;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['originalName'] = originalName;
+    data['filename'] = filename;
+    data['uploadedPath'] = uploadedPath;
+    data['url'] = url;
     return data;
   }
 }
@@ -171,11 +171,11 @@ class After {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['originalName'] = this.originalName;
-    data['filename'] = this.filename;
-    data['uploadedPath'] = this.uploadedPath;
-    data['url'] = this.url;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['originalName'] = originalName;
+    data['filename'] = filename;
+    data['uploadedPath'] = uploadedPath;
+    data['url'] = url;
     return data;
   }
 }

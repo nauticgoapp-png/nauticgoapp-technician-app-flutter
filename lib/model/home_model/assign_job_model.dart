@@ -17,15 +17,15 @@ class AssignedJobModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['statusCode'] = this.statusCode;
-    data['codeMessage'] = this.codeMessage;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['codeMessage'] = codeMessage;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -43,22 +43,22 @@ class Data {
     if (json['assignedTicketList'] != null) {
       assignedTicketList = <AssignedTicketList>[];
       json['assignedTicketList'].forEach((v) {
-        assignedTicketList!.add(new AssignedTicketList.fromJson(v));
+        assignedTicketList!.add(AssignedTicketList.fromJson(v));
       });
     }
     pagination = json['pagination'] != null
-        ? new Pagination.fromJson(json['pagination'])
+        ? Pagination.fromJson(json['pagination'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.assignedTicketList != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (assignedTicketList != null) {
       data['assignedTicketList'] =
-          this.assignedTicketList!.map((v) => v.toJson()).toList();
+          assignedTicketList!.map((v) => v.toJson()).toList();
     }
-    if (this.pagination != null) {
-      data['pagination'] = this.pagination!.toJson();
+    if (pagination != null) {
+      data['pagination'] = pagination!.toJson();
     }
     return data;
   }
@@ -91,35 +91,35 @@ class AssignedTicketList {
     formatTicketInfo = json['formatTicketInfo'];
     urgencyLevel = json['urgencyLevel'];
     ticketCodeDetails = json['ticketCodeDetails'] != null
-        ? new TicketCodeDetails.fromJson(json['ticketCodeDetails'])
+        ? TicketCodeDetails.fromJson(json['ticketCodeDetails'])
         : null;
     vesselName = json['vesselName'];
     issueCategoryName = json['issueCategoryName'];
     clientName = json['clientName'];
     formattedLatLng = json['formattedLatLng'] != null
-        ? new FormattedLatLng.fromJson(json['formattedLatLng'])
+        ? FormattedLatLng.fromJson(json['formattedLatLng'])
         : null;
     unformatLatLngData = json['unformatLatLngData'] != null
-        ? new UnformatLatLngData.fromJson(json['unformatLatLngData'])
+        ? UnformatLatLngData.fromJson(json['unformatLatLngData'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['ticketId'] = this.ticketId;
-    data['formatTicketInfo'] = this.formatTicketInfo;
-    data['urgencyLevel'] = this.urgencyLevel;
-    if (this.ticketCodeDetails != null) {
-      data['ticketCodeDetails'] = this.ticketCodeDetails!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['ticketId'] = ticketId;
+    data['formatTicketInfo'] = formatTicketInfo;
+    data['urgencyLevel'] = urgencyLevel;
+    if (ticketCodeDetails != null) {
+      data['ticketCodeDetails'] = ticketCodeDetails!.toJson();
     }
-    data['vesselName'] = this.vesselName;
-    data['issueCategoryName'] = this.issueCategoryName;
-    data['clientName'] = this.clientName;
-    if (this.formattedLatLng != null) {
-      data['formattedLatLng'] = this.formattedLatLng!.toJson();
+    data['vesselName'] = vesselName;
+    data['issueCategoryName'] = issueCategoryName;
+    data['clientName'] = clientName;
+    if (formattedLatLng != null) {
+      data['formattedLatLng'] = formattedLatLng!.toJson();
     }
-    if (this.unformatLatLngData != null) {
-      data['unformatLatLngData'] = this.unformatLatLngData!.toJson();
+    if (unformatLatLngData != null) {
+      data['unformatLatLngData'] = unformatLatLngData!.toJson();
     }
     return data;
   }
@@ -137,9 +137,9 @@ class TicketCodeDetails {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    data['code'] = this.code;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['name'] = name;
+    data['code'] = code;
     return data;
   }
 }
@@ -156,9 +156,9 @@ class FormattedLatLng {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['latDms'] = this.latDms;
-    data['longDms'] = this.longDms;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['latDms'] = latDms;
+    data['longDms'] = longDms;
     return data;
   }
 }
@@ -192,14 +192,14 @@ class UnformatLatLngData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['latitude'] = this.latitude;
-    data['longitude'] = this.longitude;
-    data['addressLine1'] = this.addressLine1;
-    data['city'] = this.city;
-    data['state'] = this.state;
-    data['zipcode'] = this.zipcode;
-    data['country'] = this.country;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['latitude'] = latitude;
+    data['longitude'] = longitude;
+    data['addressLine1'] = addressLine1;
+    data['city'] = city;
+    data['state'] = state;
+    data['zipcode'] = zipcode;
+    data['country'] = country;
     return data;
   }
 }
@@ -230,13 +230,13 @@ class Pagination {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['totalTickets'] = this.totalTickets;
-    data['currentPage'] = this.currentPage;
-    data['limit'] = this.limit;
-    data['totalPages'] = this.totalPages;
-    data['hasNextPage'] = this.hasNextPage;
-    data['hasPrevPage'] = this.hasPrevPage;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['totalTickets'] = totalTickets;
+    data['currentPage'] = currentPage;
+    data['limit'] = limit;
+    data['totalPages'] = totalPages;
+    data['hasNextPage'] = hasNextPage;
+    data['hasPrevPage'] = hasPrevPage;
     return data;
   }
 }

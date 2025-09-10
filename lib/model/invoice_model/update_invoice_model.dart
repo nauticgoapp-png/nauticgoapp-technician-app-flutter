@@ -17,15 +17,15 @@ class UpdateInvoiceModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['statusCode'] = this.statusCode;
-    data['codeMessage'] = this.codeMessage;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['codeMessage'] = codeMessage;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -101,27 +101,27 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['clientUserId'] = this.clientUserId;
-    data['technicianId'] = this.technicianId;
-    data['ticketId'] = this.ticketId;
-    data['__v'] = this.iV;
-    data['approvedAt'] = this.approvedAt;
-    data['createdAt'] = this.createdAt;
-    data['invoiceNotes'] = this.invoiceNotes;
-    data['isApproved'] = this.isApproved;
-    data['labourHours'] = this.labourHours;
-    data['labourRate'] = this.labourRate;
-    data['partCost'] = this.partCost;
-    data['partNames'] = this.partNames;
-    data['status'] = this.status;
-    data['travelFee'] = this.travelFee;
-    data['updatedAt'] = this.updatedAt;
-    data['vat'] = this.vat;
-    data['totalCost'] = this.totalCost;
-    data['subTotal'] = this.subTotal;
-    data['id'] = this.id;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['clientUserId'] = clientUserId;
+    data['technicianId'] = technicianId;
+    data['ticketId'] = ticketId;
+    data['__v'] = iV;
+    data['approvedAt'] = approvedAt;
+    data['createdAt'] = createdAt;
+    data['invoiceNotes'] = invoiceNotes;
+    data['isApproved'] = isApproved;
+    data['labourHours'] = labourHours;
+    data['labourRate'] = labourRate;
+    data['partCost'] = partCost;
+    data['partNames'] = partNames;
+    data['status'] = status;
+    data['travelFee'] = travelFee;
+    data['updatedAt'] = updatedAt;
+    data['vat'] = vat;
+    data['totalCost'] = totalCost;
+    data['subTotal'] = subTotal;
+    data['id'] = id;
     return data;
   }
 }

@@ -17,15 +17,15 @@ class InvoiceSummaryModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['statusCode'] = this.statusCode;
-    data['codeMessage'] = this.codeMessage;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['codeMessage'] = codeMessage;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -53,49 +53,49 @@ class Data {
 
   Data.fromJson(Map<String, dynamic> json) {
     invoice =
-    json['invoice'] != null ? new Invoice.fromJson(json['invoice']) : null;
+    json['invoice'] != null ? Invoice.fromJson(json['invoice']) : null;
     clientInfo = json['clientInfo'] != null
-        ? new ClientInfo.fromJson(json['clientInfo'])
+        ? ClientInfo.fromJson(json['clientInfo'])
         : null;
     vesselInfo = json['vesselInfo'] != null
-        ? new VesselInfo.fromJson(json['vesselInfo'])
+        ? VesselInfo.fromJson(json['vesselInfo'])
         : null;
     ticketInfo = json['ticketInfo'] != null
-        ? new TicketInfo.fromJson(json['ticketInfo'])
+        ? TicketInfo.fromJson(json['ticketInfo'])
         : null;
     invoiceDetails = json['invoiceDetails'] != null
-        ? new InvoiceDetails.fromJson(json['invoiceDetails'])
+        ? InvoiceDetails.fromJson(json['invoiceDetails'])
         : null;
     technicianInfo = json['technicianInfo'] != null
-        ? new TechnicianInfo.fromJson(json['technicianInfo'])
+        ? TechnicianInfo.fromJson(json['technicianInfo'])
         : null;
     paymentStatus = json['paymentStatus'] != null
-        ? new PaymentStatus.fromJson(json['paymentStatus'])
+        ? PaymentStatus.fromJson(json['paymentStatus'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.invoice != null) {
-      data['invoice'] = this.invoice!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (invoice != null) {
+      data['invoice'] = invoice!.toJson();
     }
-    if (this.clientInfo != null) {
-      data['clientInfo'] = this.clientInfo!.toJson();
+    if (clientInfo != null) {
+      data['clientInfo'] = clientInfo!.toJson();
     }
-    if (this.vesselInfo != null) {
-      data['vesselInfo'] = this.vesselInfo!.toJson();
+    if (vesselInfo != null) {
+      data['vesselInfo'] = vesselInfo!.toJson();
     }
-    if (this.ticketInfo != null) {
-      data['ticketInfo'] = this.ticketInfo!.toJson();
+    if (ticketInfo != null) {
+      data['ticketInfo'] = ticketInfo!.toJson();
     }
-    if (this.invoiceDetails != null) {
-      data['invoiceDetails'] = this.invoiceDetails!.toJson();
+    if (invoiceDetails != null) {
+      data['invoiceDetails'] = invoiceDetails!.toJson();
     }
-    if (this.technicianInfo != null) {
-      data['technicianInfo'] = this.technicianInfo!.toJson();
+    if (technicianInfo != null) {
+      data['technicianInfo'] = technicianInfo!.toJson();
     }
-    if (this.paymentStatus != null) {
-      data['paymentStatus'] = this.paymentStatus!.toJson();
+    if (paymentStatus != null) {
+      data['paymentStatus'] = paymentStatus!.toJson();
     }
     return data;
   }
@@ -127,13 +127,13 @@ class Invoice {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['invoiceNumber'] = this.invoiceNumber;
-    data['status'] = this.status;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['invoiceNotes'] = this.invoiceNotes;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['invoiceNumber'] = invoiceNumber;
+    data['status'] = status;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['invoiceNotes'] = invoiceNotes;
     return data;
   }
 }
@@ -154,17 +154,17 @@ class ClientInfo {
     email = json['email'];
     phoneNumber = json['phoneNumber'];
     address =
-    json['address'] != null ? new Address.fromJson(json['address']) : null;
+    json['address'] != null ? Address.fromJson(json['address']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['userId'] = this.userId;
-    data['fullname'] = this.fullname;
-    data['email'] = this.email;
-    data['phoneNumber'] = this.phoneNumber;
-    if (this.address != null) {
-      data['address'] = this.address!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['userId'] = userId;
+    data['fullname'] = fullname;
+    data['email'] = email;
+    data['phoneNumber'] = phoneNumber;
+    if (address != null) {
+      data['address'] = address!.toJson();
     }
     return data;
   }
@@ -186,11 +186,11 @@ class Address {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['city'] = this.city;
-    data['state'] = this.state;
-    data['country'] = this.country;
-    data['postalCode'] = this.postalCode;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['city'] = city;
+    data['state'] = state;
+    data['country'] = country;
+    data['postalCode'] = postalCode;
     return data;
   }
 }
@@ -207,9 +207,9 @@ class VesselInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['vesselId'] = this.vesselId;
-    data['vesselName'] = this.vesselName;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['vesselId'] = vesselId;
+    data['vesselName'] = vesselName;
     return data;
   }
 }
@@ -223,19 +223,19 @@ class TicketInfo {
 
   TicketInfo.fromJson(Map<String, dynamic> json) {
     ticketDetails = json['ticketDetails'] != null
-        ? new TicketDetails.fromJson(json['ticketDetails'])
+        ? TicketDetails.fromJson(json['ticketDetails'])
         : null;
     status = json['status'];
     createdAt = json['createdAt'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.ticketDetails != null) {
-      data['ticketDetails'] = this.ticketDetails!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (ticketDetails != null) {
+      data['ticketDetails'] = ticketDetails!.toJson();
     }
-    data['status'] = this.status;
-    data['createdAt'] = this.createdAt;
+    data['status'] = status;
+    data['createdAt'] = createdAt;
     return data;
   }
 }
@@ -252,9 +252,9 @@ class TicketDetails {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    data['code'] = this.code;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['name'] = name;
+    data['code'] = code;
     return data;
   }
 }
@@ -269,27 +269,27 @@ class InvoiceDetails {
 
   InvoiceDetails.fromJson(Map<String, dynamic> json) {
     labourDetails = json['labourDetails'] != null
-        ? new LabourDetails.fromJson(json['labourDetails'])
+        ? LabourDetails.fromJson(json['labourDetails'])
         : null;
-    parts = json['parts'] != null ? new Parts.fromJson(json['parts']) : null;
-    fees = json['fees'] != null ? new Fees.fromJson(json['fees']) : null;
+    parts = json['parts'] != null ? Parts.fromJson(json['parts']) : null;
+    fees = json['fees'] != null ? Fees.fromJson(json['fees']) : null;
     totals =
-    json['totals'] != null ? new Totals.fromJson(json['totals']) : null;
+    json['totals'] != null ? Totals.fromJson(json['totals']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.labourDetails != null) {
-      data['labourDetails'] = this.labourDetails!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (labourDetails != null) {
+      data['labourDetails'] = labourDetails!.toJson();
     }
-    if (this.parts != null) {
-      data['parts'] = this.parts!.toJson();
+    if (parts != null) {
+      data['parts'] = parts!.toJson();
     }
-    if (this.fees != null) {
-      data['fees'] = this.fees!.toJson();
+    if (fees != null) {
+      data['fees'] = fees!.toJson();
     }
-    if (this.totals != null) {
-      data['totals'] = this.totals!.toJson();
+    if (totals != null) {
+      data['totals'] = totals!.toJson();
     }
     return data;
   }
@@ -310,9 +310,9 @@ class LabourDetails {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {};
-    data['hours'] = this.hours;
-    data['rate'] = this.rate;
-    data['total'] = this.total;
+    data['hours'] = hours;
+    data['rate'] = rate;
+    data['total'] = total;
     return data;
   }
 }
@@ -332,9 +332,9 @@ class Parts {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {};
-    data['names'] = this.names;
-    data['cost'] = this.cost;
-    data['count'] = this.count;
+    data['names'] = names;
+    data['cost'] = cost;
+    data['count'] = count;
     return data;
   }
 }
@@ -354,9 +354,9 @@ class Fees {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {};
-    data['travel'] = this.travel;
-    data['vat'] = this.vat;
-    data['vatAmount'] = this.vatAmount;
+    data['travel'] = travel;
+    data['vat'] = vat;
+    data['vatAmount'] = vatAmount;
     return data;
   }
 }
@@ -376,9 +376,9 @@ class Totals {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {};
-    data['subtotal'] = this.subtotal;
-    data['vatAmount'] = this.vatAmount;
-    data['grandTotal'] = this.grandTotal;
+    data['subtotal'] = subtotal;
+    data['vatAmount'] = vatAmount;
+    data['grandTotal'] = grandTotal;
     return data;
   }
 }
@@ -394,8 +394,8 @@ class TechnicianInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['technicianId'] = this.technicianId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['technicianId'] = technicianId;
     return data;
   }
 }
@@ -412,9 +412,9 @@ class PaymentStatus {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['lastUpdated'] = this.lastUpdated;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['lastUpdated'] = lastUpdated;
     return data;
   }
 }

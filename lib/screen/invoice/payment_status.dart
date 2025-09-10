@@ -2,36 +2,51 @@ import 'package:technician/logic/cubits/dashboard_cubit/invoice_cubit/details/in
 import 'package:technician/screen/ticket/new_invoice/invoice_summery_card_widget.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/model/invoice_model/payment_status_model.dart';
+import 'package:technician/utils/toast_message.dart';
 import 'package:technician/widget/date_convertor.dart';
+import 'package:technician/widget/report_dispute_sheet.dart';
 
-class PaymentStatus extends StatelessWidget {
-  const PaymentStatus({super.key});
+class PaymentStatus extends StatefulWidget {
+  final String? invoiceId;
+
+  const PaymentStatus({super.key, this.invoiceId});
+
+  @override
+  State<PaymentStatus> createState() => _PaymentStatusState();
+}
+
+class _PaymentStatusState extends State<PaymentStatus> {
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    context.read<InvoiceDetailCubit>().paymentStatusModule(invoiceId: widget.invoiceId ?? '');
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: PreferredSize(
-            preferredSize: Size(0.0, 5.0.h),
-            child: buildAppBar(context: context,
-              title: AppString.paymentStatus,
-              style: AppTextStyles().nunitoSansTextStyle(
-                  fontSize: FontHelper.size_18,
-                  fontWeight: FontWeight.w700,
-                  color: ColorHelper.goldColor),
-            )),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        floatingActionButton: _buildFABs(),
-        body: BlocBuilder<InvoiceDetailCubit, InvoiceDetailState>(
-          builder: (context, state) {
-            if (state is InvoiceDetailInitial || state is InvoiceStatusWait) {
-              return const Center(child: CircularProgressIndicator());
-            } else if (state is InvoiceStatusDone) {
-              return _buildMainBody(state.response.data);
-            } else {
-              return const SizedBox.shrink();
-            }
-          },
-        ),
+      appBar: PreferredSize(
+          preferredSize: Size(0.0, 5.0.h),
+          child: buildAppBar(
+            context: context,
+            title: AppString.paymentStatus,
+            style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_18, fontWeight: FontWeight.w700, color: ColorHelper.goldColor),
+          )),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: _buildFABs(context, widget.invoiceId ?? ''),
+      body: BlocBuilder<InvoiceDetailCubit, InvoiceDetailState>(
+        builder: (context, state) {
+          if (state is InvoiceDetailInitial || state is InvoiceStatusWait) {
+            return fixSizeLoader(color: ColorHelper.primaryColor, size: 40.0);
+          } else if (state is InvoiceStatusDone) {
+            return _buildMainBody(state.response.data);
+          } else {
+            return const SizedBox.shrink();
+          }
+        },
+      ),
     );
   }
 
@@ -39,7 +54,6 @@ class PaymentStatus extends StatelessWidget {
   Widget _buildMainBody(Data? data) {
     final issue = data?.issueDetails;
     final financial = data?.financialDetails;
-
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +67,7 @@ class PaymentStatus extends StatelessWidget {
             ),
           ),
           vGap(2.0.h),
-           InvoiceSummeryCard(
+          InvoiceSummeryCard(
             labelText1: "Labor",
             labelText2: "Parts",
             labelText3: "Travel",
@@ -87,7 +101,6 @@ class PaymentStatus extends StatelessWidget {
       ).paddingAll(DimensHelper.dimens_30),
     );
   }
-
 
   //--------_buildIssueDetail-------
   Widget _buildIssueDetail(IssueDetails? issue) {
@@ -144,7 +157,7 @@ class PaymentStatus extends StatelessWidget {
     );
   }
 
-  Widget _buildFABs() {
+  Widget _buildFABs(BuildContext context, String invoiceId) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
@@ -153,7 +166,59 @@ class PaymentStatus extends StatelessWidget {
           bgColor: ColorHelper.whiteColor,
           borderColor: ColorHelper.goldColor,
           borderWidth: 1.0,
-          onPress: () {},
+          onPress: () {
+            showDialog(
+              context: context,
+              builder: (BuildContext ctx) {
+                return  BlocProvider(
+                  create: (context) => InvoiceDetailCubit(),
+                  child: BlocBuilder<InvoiceDetailCubit, InvoiceDetailState>(
+                    builder: (context, state) {
+                      if (state is SendRMDone) {
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          Navigator.pop(ctx); // Close the dialog
+                          toastMessage('Reminder email sent successfully');
+                        });
+                      }
+                      return
+                        state is SendRMLoading ? fixSizeLoader(color: ColorHelper.primaryColor, size: 40.0) :
+                        AlertDialog(
+                        elevation: 0,
+                        backgroundColor: ColorHelper.whiteColor,
+                        title: Text(
+                          'Confirm Action',
+                          style: AppTextStyles().nunitoSansTextStyle(
+                            fontSize: FontHelper.size_18,
+                            fontWeight: FontWeight.bold,
+                            color: ColorHelper.primaryColor,
+                          ),
+                        ),
+                        content: Text(
+                          'Are you sure you want to send a reminder email?',
+                          style: AppTextStyles().nunitoSansTextStyle(
+                            fontSize: FontHelper.size_16,
+                            color: ColorHelper.primaryColor,
+                          ),
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(ctx),
+                            child: const Text("Cancel"),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              context.read<InvoiceDetailCubit>().sendRmModule(invoiceId: invoiceId);
+                            },
+                            child:Text("Confirm"),
+                          )
+                        ],
+                      );
+                    },
+                  ),
+                );
+              },
+            );
+          },
           child: Text(
             AppString.sendReminderEmail,
             style: AppTextStyles().nunitoSansTextStyle(
@@ -167,70 +232,19 @@ class PaymentStatus extends StatelessWidget {
         CommonButton(
           toolTipMessage: AppString.reportDisputeToAdmin,
           bgColor: ColorHelper.primaryColor,
-          onPress: () {},
+          onPress: () {
+            _showReportDisputeSheet(
+              context,
+              sid: context
+                  .read<InvoiceDetailCubit>()
+                  .invoiceSid,
+            );
+          },
           buttonText: AppString.reportDisputeToAdmin,
         ),
       ],
     ).paddingSymmetric(horizontal: DimensHelper.dimens_30);
   }
-
-
-
-
-// _buildIssueDetail() {
-  //   return Container(
-  //     decoration: BoxDecoration(
-  //       borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
-  //       border: Border.all(color: ColorHelper.grey200),
-  //     ),
-  //     padding: const EdgeInsets.all(DimensHelper.dimens_14),
-  //     margin: const EdgeInsets.symmetric(vertical: DimensHelper.dimens_8),
-  //     child: Column(
-  //       crossAxisAlignment: CrossAxisAlignment.start,
-  //       children: [
-  //
-  //         vGap(1.0.h),
-  //         titleWidget(text: "Reported"),
-  //         subTitleWidget(subText: '02 July, 2025 – 16:22'),
-  //         vGap(1.0.h),
-  //         titleWidget(text: 'Urgency'),
-  //         subTitleWidget(subText: 'High'),
-  //         vGap(1.0.h),
-  //         titleWidget(text: 'Description'),
-  //         subTitleWidget(subText: 'Engine stalls when throttling past 1500 RPM. Rough vibrations, no visible smoke.'),
-  //
-  //         vGap(1.0.h),
-  //         titleWidget(text: 'Attachments'),
-  //         vGap(1.0.h),
-  //         _buildAttachments(image: AppImages.tempImg),
-  //       ],
-  //     ),
-  //   );
-  // }
-
-  //-------attachments---------
-
-
-  // _buildAttachments({image}) {
-  //   return SizedBox(
-  //     height: DimensHelper.dimens_120,
-  //     child: ListView.separated(
-  //         scrollDirection: Axis.horizontal,
-  //         itemCount: 10,
-  //         // padding: EdgeInsets.symmetric(horizontal: 16),
-  //         separatorBuilder: (_, __) => SizedBox(width: 4.0.w),
-  //         itemBuilder: (context, index) =>
-  //             ClipRRect(
-  //               borderRadius: BorderRadius.circular(DimensHelper.dimens_10),
-  //               child: customAssetImage(
-  //                 imgName: image,
-  //               ),
-  //             )
-  //
-  //     ),
-  //   );
-  // }
-
 }
 
 comTile({String? text, subText, icon, h}) {
@@ -242,25 +256,18 @@ comTile({String? text, subText, icon, h}) {
   );
 }
 
-
 Widget titleWidget({String? text}) {
   return Text(
     text ?? AppString.vesselName,
-    style: AppTextStyles().nunitoSansTextStyle(
-        fontSize: FontHelper.size_14,
-        height: 0.2.h,
-        fontWeight: FontWeight.w400,
-        color: ColorHelper.greyTitleText),
+    style: AppTextStyles()
+        .nunitoSansTextStyle(fontSize: FontHelper.size_14, height: 0.2.h, fontWeight: FontWeight.w400, color: ColorHelper.greyTitleText),
   );
 }
 
 Widget subTitleWidget({String? subText}) {
   return Text(
     subText ?? 'Ion Spirit – Bavaria Cruiser 46',
-    style: AppTextStyles().nunitoSansTextStyle(
-        fontSize: FontHelper.size_16,
-        fontWeight: FontWeight.w700,
-        color: ColorHelper.primaryColor),
+    style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_16, fontWeight: FontWeight.w700, color: ColorHelper.primaryColor),
   );
 }
 
@@ -268,18 +275,14 @@ Widget infoContent({String? title, subTitle}) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(title ?? "Name",
-        style: AppTextStyles().nunitoSansTextStyle(
-            fontSize: FontHelper.size_14,
-            fontWeight: FontWeight.w400,
-            color: ColorHelper.greyTitleText),
+      Text(
+        title ?? "Name",
+        style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_14, fontWeight: FontWeight.w400, color: ColorHelper.greyTitleText),
       ),
       // vGap(1.0.h),
-      Text(subTitle ?? "George Petros",
-        style: AppTextStyles().nunitoSansTextStyle(
-            fontSize: FontHelper.size_16,
-            fontWeight: FontWeight.w700,
-            color: ColorHelper.primaryColor),
+      Text(
+        subTitle ?? "George Petros",
+        style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_16, fontWeight: FontWeight.w700, color: ColorHelper.primaryColor),
       ),
     ],
   );
@@ -289,20 +292,35 @@ Widget etsText({title, titleStyle, subTitle, subStyle}) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
-      Text(title ?? 'Service Fee',
-        style: titleStyle ?? AppTextStyles().nunitoSansTextStyle(
-            fontSize: FontHelper.size_14,
-            fontWeight: FontWeight.w500,
-            color: ColorHelper.goldColor),
+      Text(
+        title ?? 'Service Fee',
+        style: titleStyle ??
+            AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_14, fontWeight: FontWeight.w500, color: ColorHelper.goldColor),
       ),
-      Text(subTitle ?? '100.00',
-        style: subStyle ?? AppTextStyles().nunitoSansTextStyle(
-            fontSize: FontHelper.size_14,
-            fontWeight: FontWeight.w700,
-            color: ColorHelper.goldColor),
+      Text(
+        subTitle ?? '100.00',
+        style:
+        subStyle ?? AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_14, fontWeight: FontWeight.w700, color: ColorHelper.goldColor),
       ),
     ],
   ).paddingOnly(bottom: DimensHelper.dimens_14);
 }
 
-
+_showReportDisputeSheet(BuildContext context, {String? sid}) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (_) =>
+        BlocProvider(
+          create: (context) => InvoiceDetailCubit(),
+          child: ReportDisputeSheet(sid: sid ?? ''),
+        ),
+  ).then((res) {
+    if (res == true) {
+      context.pop(true);
+    }
+  });
+}

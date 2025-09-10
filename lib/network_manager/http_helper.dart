@@ -3,8 +3,7 @@ import 'dart:io';
 import 'package:delightful_toast/toast/utils/enums.dart';
 import 'package:http/http.dart' as http;
 import 'package:technician/config/helper/storage_helper.dart';
-import 'package:technician/utils/print_value.dart';
-import '../config/themes/ColorHelper.dart';
+ import '../config/themes/ColorHelper.dart';
 import '../route/route_paths.dart';
 import '../utils/error_response_model/api_error_response_model.dart';
 import '../utils/toast_message.dart';
@@ -97,10 +96,10 @@ class HttpHelper {
       }
 
 
-      printValue(url ,tag: "API POST URL: ",);
-      printValue(body ,tag: "API REQ BODY: ",);
-      printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
-      printValue(apiResponse.body ,tag: "API RESPONSE",);
+      // printValue(url ,tag: "API POST URL: ",);
+      // printValue(body ,tag: "API REQ BODY: ",);
+      // printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
+      // printValue(apiResponse.body ,tag: "API RESPONSE",);
 
       responseData = _returnResponse(response: apiResponse);
     } on SocketException {

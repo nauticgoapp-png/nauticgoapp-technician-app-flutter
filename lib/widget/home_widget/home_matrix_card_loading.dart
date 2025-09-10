@@ -78,14 +78,15 @@ Widget shimmerPlaceholder({double height = 16, double width = 100, radius}) {
 
 
 
-buildDataLoadingWidget(){
+buildDataLoadingWidget({int? itemCount, hight, padding}){
   return ListView.separated(
       physics: const BouncingScrollPhysics(),
-      itemCount: 3,
+      itemCount: itemCount ?? 3,
+      padding: padding,
       shrinkWrap: true,
       separatorBuilder: (_, __) => vGap(2.0.h),
       itemBuilder: (context, index) => shimmerPlaceholder(
-        height: 12.0.h
+        height: hight ?? 12.0.h
       )
   );
 }

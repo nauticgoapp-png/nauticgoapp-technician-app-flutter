@@ -1,67 +1,12 @@
-import 'package:technician/config/helper/storage_helper.dart';
-import 'package:technician/logic/chat_cubit/chat_cubit.dart';
-import 'package:technician/logic/chat_cubit/listing_cubit/chat_listing_cubit.dart';
-import 'package:technician/logic/cubits/auth_cubit/login/login_cubit.dart';
-import 'package:technician/logic/cubits/chat_cubit/chat_cubit.dart';
-import 'package:technician/logic/cubits/contact_support_cubit/contact_support_cubit.dart';
-import 'package:technician/logic/cubits/dashboard_cubit/available_cubit/availablity_status_cubit.dart';
-import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/assigned_job_cubit.dart';
-import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_cubit.dart';
-import 'package:technician/logic/cubits/dashboard_cubit/invoice_cubit/details/invoice_detail_cubit.dart';
-import 'package:technician/logic/cubits/dashboard_cubit/invoice_cubit/invoice_listing_cubit.dart';
-import 'package:technician/logic/cubits/service_history_cubit/service_history_cubit.dart';
-import 'package:technician/logic/cubits/service_status_cubit/service_status_cubit.dart';
-import 'package:technician/logic/cubits/setting_cubit/availablity_cubit/availablity_cubit.dart';
-import 'package:technician/logic/cubits/setting_cubit/notification_setting_cubit/notification_setting_cubit.dart';
-import 'package:technician/logic/cubits/setting_cubit/notification_setting_cubit/pref_notification_cubit.dart';
-import 'package:technician/logic/cubits/setting_cubit/static_cubit/static_page_cubit.dart';
-import 'package:technician/logic/cubits/ticket_cubit/ticket_accept_declined_cubit/ticket_accept_declined_cubit.dart';
-import 'package:technician/logic/cubits/ticket_cubit/ticket_details/ticket_detail_cubit.dart';
-import 'package:technician/logic/cubits/ticket_cubit/ticket_list_cubit/ticket_list_cubit.dart';
-import 'package:technician/main.dart';
-import 'package:technician/route/route_animation.dart';
-import 'package:technician/screen/auths/email_verification_screen.dart';
-import 'package:technician/screen/chat/chat_screen.dart';
-import 'package:technician/screen/chat/client_chat.dart';
-import 'package:technician/screen/settings/contact_admin/contact_admin_view.dart';
-import 'package:technician/screen/settings/settings_screen.dart';
-import 'package:technician/screen/ticket/accept_declined_job_screen.dart';
-import 'package:technician/screen/ticket/update_invoice/update_invoice_cubit.dart';
-import 'package:technician/services/location_service/location_cubit.dart';
-import 'package:technician/services/socket_services/chat_socket_service.dart';
-import '../logic/cubits/service_status_cubit/update_service_status/update_service_ticket_cubit.dart';
-import '../logic/cubits/setting_cubit/change_password_cubit/change_password_cubit.dart';
-import '../logic/cubits/setting_cubit/notification_log/notification_log_cubit.dart';
-import '../model/invoice_model/update_invoice_model.dart';
-import '../screen/auths/forgot_password/forgot_password_screen.dart';
-import '../screen/auths/forgot_password/recover_password_screen.dart';
-import '../screen/auths/login_screen.dart';
-import '../screen/dashboard/dashboard_screen.dart';
-import '../screen/home/home_screen.dart';
-import '../screen/inprogress_screen.dart';
-import '../screen/invoice/invoice_detail_screen.dart';
-import '../screen/invoice/invoice_screen.dart';
+import 'package:technician/logic/cubits/service_status_cubit/update_service_status/update_service_ticket_cubit.dart';
+import 'package:technician/model/setting_model/contact_support_model.dart';
+import 'package:technician/route/route_export_file.dart';
+import 'package:technician/screen/invoice/invoice_detail_screen.dart';
+import 'package:technician/screen/ticket/new_invoice/navigate_to_location.dart';
+import 'package:technician/screen/ticket/service_status/service_status_screen.dart';
+import 'package:technician/screen/ticket/ticket_detail/ticket_detail_view.dart';
+
 import '../screen/invoice/payment_status.dart';
-import '../screen/on_boarding_screen/sliding_on_boarding_screen.dart';
-import '../screen/privacy_policy_page.dart';
-import '../screen/settings/app_notification/app_notification_screen.dart';
-import '../screen/settings/availablity/availablity_screen.dart';
-import '../screen/settings/change_password/change_password_screen.dart';
-import '../screen/settings/contact_admin/contact_admin_form.dart';
-import '../screen/settings/contact_admin/contact_admin_screen.dart';
-import '../screen/settings/notification_pref/notification_pref.screen.dart';
-import '../screen/settings/payment_dispute/dispute_detail_view.dart';
-import '../screen/settings/payment_dispute/payment_disput.dart';
-import '../screen/settings/service_history/service_history_screen.dart';
-import '../screen/settings/term_page.dart';
-import '../screen/splash_screen.dart';
-import '../screen/ticket/new_invoice/invoice_summery_screen.dart';
-import '../screen/ticket/new_invoice/navigate_to_location.dart';
-import '../screen/ticket/new_invoice/new_invoice_screen.dart';
-import '../screen/ticket/service_status/service_status_screen.dart';
-import '../screen/ticket/ticket_detail/ticket_detail_view.dart';
-import '../screen/ticket/ticket_screen.dart';
-import '../utils/export_files.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: RoutePath.splash,
@@ -284,8 +229,8 @@ final GoRouter appRouter = GoRouter(
           context: context,
           state: state,
           child: BlocProvider(
-            create: (context) => InvoiceDetailCubit()..paymentStatusModule(invoiceId: invoiceId ?? ''),
-            child: const PaymentStatus(),
+            create: (context) => InvoiceDetailCubit(),
+            child: PaymentStatus(invoiceId: invoiceId ?? ''),
           ),
           type: 'slideBottom',
         );
@@ -395,7 +340,10 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const PaymentDisputeScreen(),
+          child: BlocProvider(
+            create: (context) => InvoiceListingCubit(),
+            child: const PaymentDisputeScreen(),
+          ),
           type: 'slide',
         );
       },
@@ -405,10 +353,14 @@ final GoRouter appRouter = GoRouter(
       path: RoutePath.disputeDetailScreen,
       name: RoutePath.disputeDetailScreen,
       pageBuilder: (context, state) {
+        final invoice = (state.extra as Map<String, dynamic>?)?['invoice'];
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const DisputeDetailScreen(),
+          child: BlocProvider(
+            create: (context) => InvoiceDetailCubit(),
+            child: DisputeDetailScreen(invoice: invoice),
+          ),
           type: 'slide',
         );
       },
@@ -437,7 +389,7 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const ContactAdminScreen(),
+          child: BlocProvider(lazy: false, create: (context) => ContactAdminCubit(), child: const ContactAdminScreen()),
           type: 'slide',
         );
       },
@@ -447,10 +399,11 @@ final GoRouter appRouter = GoRouter(
       path: RoutePath.contactAdminViewScreen,
       name: RoutePath.contactAdminViewScreen,
       pageBuilder: (context, state) {
+        final contactItem = state.extra as ContactSupport;
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const ContactAdminViewScreen(),
+          child: ContactAdminViewScreen(item: contactItem),
           type: 'slide',
         );
       },
@@ -464,7 +417,8 @@ final GoRouter appRouter = GoRouter(
           context: context,
           state: state,
           child: BlocProvider(
-            create: (context) => ContactSupportCubit(),
+            // create: (context) => ContactSupportCubit(),
+            create: (context) => ContactAdminCubit(),
             child: const ContactAdminFormScreen(),
           ),
           type: 'slide',
@@ -479,7 +433,7 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const TermsConditionScreen(),
+          child: BlocProvider(create: (context) => StaticPageCubit(), child: const TermsConditionScreen()),
           type: 'slide',
         );
       },

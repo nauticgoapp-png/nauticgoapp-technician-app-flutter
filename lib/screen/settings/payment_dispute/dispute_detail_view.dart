@@ -1,8 +1,14 @@
+import 'package:technician/logic/cubits/dashboard_cubit/invoice_cubit/details/invoice_detail_cubit.dart';
+import 'package:technician/model/invoice_model/invoice_listing_model.dart';
 import 'package:technician/screen/settings/payment_dispute/payment_disput.dart';
 import 'package:technician/utils/export_files.dart';
+import 'package:technician/utils/toast_message.dart';
+import 'package:technician/widget/date_convertor.dart';
 
 class DisputeDetailScreen extends StatelessWidget {
-  const DisputeDetailScreen({super.key});
+  final Invoices? invoice;
+
+  const DisputeDetailScreen({super.key, this.invoice});
 
   @override
   Widget build(BuildContext context) {
@@ -23,15 +29,75 @@ class DisputeDetailScreen extends StatelessWidget {
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          CommonButton(onPress: (){},
-            buttonText:AppString.sendReminderEmail,
-            buttonTextColor: ColorHelper.goldColor,
+          CommonButton(
+            toolTipMessage: AppString.sendReminderEmail,
             bgColor: ColorHelper.whiteColor,
-            borderWidth: DimensHelper.dimens_1,
             borderColor: ColorHelper.goldColor,
+            borderWidth: 1.0,
+            onPress: () {
+              showDialog(
+                context: context,
+                builder: (BuildContext ctx) {
+                  return  BlocProvider(
+                    create: (context) => InvoiceDetailCubit(),
+                    child: BlocBuilder<InvoiceDetailCubit, InvoiceDetailState>(
+                      builder: (context, state) {
+                        if (state is SendRMDone) {
+                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                            Navigator.pop(ctx);
+                            toastMessage('Reminder email sent successfully');
+                          });
+                        }
+                        return
+                          state is SendRMLoading ? fixSizeLoader(color: ColorHelper.primaryColor, size: 40.0) :
+                          AlertDialog(
+                            elevation: 0,
+                            backgroundColor: ColorHelper.whiteColor,
+                            title: Text(
+                              'Confirm Action',
+                              style: AppTextStyles().nunitoSansTextStyle(
+                                fontSize: FontHelper.size_18,
+                                fontWeight: FontWeight.bold,
+                                color: ColorHelper.primaryColor,
+                              ),
+                            ),
+                            content: Text(
+                              'Are you sure you want to send a reminder email?',
+                              style: AppTextStyles().nunitoSansTextStyle(
+                                fontSize: FontHelper.size_16,
+                                color: ColorHelper.primaryColor,
+                              ),
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(ctx),
+                                child: const Text("Cancel"),
+                              ),
+                              TextButton(
+                                onPressed: () {
+                                  context.read<InvoiceDetailCubit>().sendRmModule(invoiceId: invoice?.invoiceId??'');
+                                },
+                                child:const Text("Confirm"),
+                              )
+                            ],
+                          );
+                      },
+                    ),
+                  );
+                },
+              );
+            },
+            child: Text(
+              AppString.sendReminderEmail,
+              style: AppTextStyles().nunitoSansTextStyle(
+                fontSize: FontHelper.size_18,
+                fontWeight: FontWeight.bold,
+                color: ColorHelper.goldColor,
+              ),
+            ),
           ),
           vGap(2.0.h),
-          CommonButton(onPress: (){},
+          CommonButton(onPress: () => context.pushNamed(RoutePath.contactAdminScreen),
             buttonText: AppString.contactAdmin.toUpperCase(),
             bgColor: ColorHelper.primaryColor,
           )
@@ -58,13 +124,17 @@ class DisputeDetailScreen extends StatelessWidget {
           ),
         ),
         vGap(2.0.h),
+
+
         paymentDisputeCard(
           labelText1: "Viewed",
           labelText2: "Current Status",
-          labelValue1: "6 July 2025",
+          labelValue1: formatDateWithTime(invoice?.viewedAt??'_'),
           labelValue2: "Under Review",
-          id: "Invoice #: INV-8421",
-          noView: true
+            id: "Invoice #: ${invoice?.invoiceId != null && invoice!.invoiceId!.length >= 4
+                ? invoice!.invoiceId!.substring(invoice!.invoiceId!.length - 4)
+                : 'N/A'}",
+            noView: true
         ),
 
 
@@ -77,12 +147,12 @@ class DisputeDetailScreen extends StatelessWidget {
           labelText5: "Dispute Reason",
           labelText6: "Payment Method",
 
-          labelValue1: "Aegean Pearl",
-          labelValue2: "\$305.00",
-          labelValue3: "5 July 2025",
-          labelValue4: "Disputed",
-          labelValue5: "Payment mismatch",
-          labelValue6: "Visa **** 3421",
+          labelValue1: invoice?.vesselName ?? 'N/A',
+          labelValue2: "\$${invoice?.finalAmount ?? '0.00'}",
+          labelValue3: formatDateWithTime(invoice?.sentDate??'_'),
+          labelValue4: invoice?.status ?? 'N/A',
+            labelValue5: invoice?.disputeReason ?? 'N/A',
+            labelValue6: invoice?.paymentMethod ?? 'N/A',
             noId: true,
           noView: true
         ),
@@ -102,7 +172,7 @@ class DisputeDetailScreen extends StatelessWidget {
         vGap(1.0.h),
 
         Text(
-          AppString.technicalNotesSub,
+          invoice?.technicianNotes??'',
           style: AppTextStyles().nunitoSansTextStyle(
             fontSize: FontHelper.size_16,
             fontWeight: FontWeight.w700,

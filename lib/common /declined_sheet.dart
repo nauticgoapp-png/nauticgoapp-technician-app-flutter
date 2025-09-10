@@ -9,8 +9,7 @@ import 'package:technician/config/helper/string_helper.dart';
 import 'package:technician/config/themes/ColorHelper.dart';
 import 'package:technician/config/themes/text_stying.dart';
 import 'package:technician/logic/cubits/ticket_cubit/ticket_accept_declined_cubit/ticket_accept_declined_cubit.dart';
-import 'package:technician/route/route_paths.dart';
-import 'package:technician/utils/app_images.dart';
+ import 'package:technician/utils/app_images.dart';
 import 'package:technician/widget/app_buttons.dart';
 
 import 'common_image_widget.dart';
