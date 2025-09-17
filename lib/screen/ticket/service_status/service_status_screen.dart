@@ -223,7 +223,7 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
   }
 
   Widget fileAdd({eta, currentStatus, diagnosisNotes}) {
-     return BlocProvider(
+    return BlocProvider(
       create: (_) => UploadStatusCubit(),
       child: BlocBuilder<UploadStatusCubit, UploadStatusState>(
         builder: (context, state) {
@@ -325,6 +325,7 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
                       ],
                     ),
               const SizedBox(height: 30),
+
               CommonButton(
                 bgColor: ColorHelper.primaryColor,
                 onPress: () {
@@ -336,13 +337,13 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
                   } else {
                     context.read<UploadStatusCubit>().updateServiceStatus(
                         context: context,
-                        sId: widget.ticketId,
+                        sId: widget.ticketId.toString()??'',
                         currentStatus: currentStatus.toString().toLowerCase() ?? "",
                         eta: eta ?? '',
                         diagnosisNotes: diagnosisNotes ?? '');
                   }
                 },
-                child: state is UpdateInvoiceWait
+                child: state is StatusLoading
                     ? fixSizeLoader(size: 30.0)
                     : Text(currentStatus == 'completed' ? AppString.markCompleted : AppString.updateText,
                         style: AppTextStyles().nunitoSansTextStyle(
@@ -350,7 +351,7 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
                           fontWeight: FontWeight.bold,
                           color: ColorHelper.whiteColor,
                         )),
-              ),
+              )
             ],
           );
         },

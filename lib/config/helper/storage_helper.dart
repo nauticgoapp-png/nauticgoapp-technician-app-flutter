@@ -113,6 +113,10 @@ class StorageHelper {
   String getClientId(){return _pref.getString('client_id')?? '';}
 
 
+  void setTicketId(value){_pref.setString("ticket_id", value ?? '');}
+  String getTicketId(){return _pref.getString('ticket_id')?? '';}
+
+
 
 
 }

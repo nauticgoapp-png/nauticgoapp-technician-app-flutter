@@ -111,7 +111,8 @@ class InvoiceSummeryScreen extends StatelessWidget {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: CommonButton(
-        onPress: () => context.pushNamed(RoutePath.navigateToLocationScreen),
+        onPress: () {},
+        // => context.pushNamed(RoutePath.navigateToLocationScreen),
         bgColor: ColorHelper.primaryColor,
         toolTipMessage: AppString.awaitingClientApproval,
         buttonText: AppString.awaitingClientApproval.toUpperCase(),

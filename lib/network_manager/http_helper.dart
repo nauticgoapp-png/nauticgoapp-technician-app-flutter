@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:delightful_toast/toast/utils/enums.dart';
 import 'package:http/http.dart' as http;
 import 'package:technician/config/helper/storage_helper.dart';
+import 'package:technician/utils/print_value.dart';
  import '../config/themes/ColorHelper.dart';
 import '../route/route_paths.dart';
 import '../utils/error_response_model/api_error_response_model.dart';
@@ -39,9 +40,9 @@ class HttpHelper {
     try {
       final apiResponse = await http.get(Uri.parse(url), headers: header(isRequireAuthorization));
 
-      // printValue(url ,tag: "API GET URL: ",);
-      // printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
-      // printValue(apiResponse.body ,tag: "API RESPONSE",);
+      printValue(url ,tag: "API GET URL: ",);
+      printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
+      printValue(apiResponse.body ,tag: "API RESPONSE",);
 
       responseData = _returnResponse(response: apiResponse);
     } on SocketException {

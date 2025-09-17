@@ -10,3 +10,10 @@ final class AssignedJobSuccess extends AssignedJobState {
   AssignedJobSuccess(this.assignedResponse);
 }
 final class AssignedJobError extends AssignedJobState {}
+
+final class AssignedSosLoading extends AssignedJobState {}
+final class AssignedSosDone extends AssignedJobState {
+  final AssignedSosList response;
+  AssignedSosDone(this.response);
+}
+final class AssignedSosIssue extends AssignedJobState {}

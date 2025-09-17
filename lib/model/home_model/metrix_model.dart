@@ -36,18 +36,21 @@ class MatrixModel {
 class Data {
   int? assignedTicketCount;
   int? invoiceCount;
+  dynamic totalUnpaidAmount;
 
-  Data({this.assignedTicketCount, this.invoiceCount});
+  Data({this.assignedTicketCount, this.invoiceCount, this.totalUnpaidAmount});
 
   Data.fromJson(Map<String, dynamic> json) {
     assignedTicketCount = json['assignedTicketCount'];
     invoiceCount = json['invoiceCount'];
+    totalUnpaidAmount = json['totalUnpaidAmount'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['assignedTicketCount'] = assignedTicketCount;
     data['invoiceCount'] = invoiceCount;
+    data['totalUnpaidAmount'] = totalUnpaidAmount;
     return data;
   }
 }

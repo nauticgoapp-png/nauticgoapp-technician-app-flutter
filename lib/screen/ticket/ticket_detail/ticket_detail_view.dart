@@ -1,7 +1,6 @@
 import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/logic/cubits/ticket_cubit/ticket_details/ticket_detail_cubit.dart';
-import 'package:technician/screen/ticket/new_invoice/navigate_to_location.dart';
-import 'package:technician/services/location_service/location_cubit.dart';
+ import 'package:technician/services/location_service/location_cubit.dart';
 import 'package:technician/services/location_service/location_cubit_state.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/widget/date_convertor.dart';
@@ -257,31 +256,9 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
 
                 opnMapButton(
                   context: context,
-
+          ticket : widget.ticketId,
           lat : state.dataResponse?.data?.vesselInfo?.unformatLatLngData?.latitude.toString(),
           long: state.dataResponse?.data?.vesselInfo?.unformatLatLngData?.longitude.toString(),
-                  // onPressed: ()  {
-                  //   var lat =   state.dataResponse?.data?.vesselInfo?.unformatLatLngData?.latitude.toString();
-                  //   var long =   state.dataResponse?.data?.vesselInfo?.unformatLatLngData?.longitude.toString();
-                  //   lat : lat;
-                  //   long: long;
-                  //   print('data----${state.dataResponse?.data?.vesselInfo?.unformatLatLngData?.latitude.toString()}');
-                  //   // Navigator.of(context).push(
-                  //   //   MaterialPageRoute(
-                  //   //     builder: (_) => const NavigateToLocationScreen(
-                  //   //       // userLat: '28.621025',
-                  //   //       // userLng: '77.0817868',
-                  //   //       // initialTechLat: '28.62101279306096',
-                  //   //       // initialTechLng: '77.08171654464799',
-                  //   //       // technicianPositionStream: technicianLocationStream,
-                  //   //       // userPositionStream: userLocationStream, // optional
-                  //   //     ),
-                  //   //   ),
-                  //   // );
-                  //
-                  //
-                  //
-                  // },
                 )
 
               ],
@@ -303,7 +280,10 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
         if (state is TicketDetailWaiting) {
           return shimmerPlaceholder(width: double.maxFinite, height: 10.0.h);
         } else if (state is TicketDetailSuccess) {
-          return  Column(
+          return
+            state.dataResponse?.data?.ticketStatus?.toLowerCase() == 'completed' ?
+               const  SizedBox.shrink() :
+            Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               state.dataResponse?.data?.reportDetails?.isAccepted == true ?

@@ -123,7 +123,9 @@ class InvoiceViewDetail extends StatelessWidget {
                 fontWeight: FontWeight.w700,
                 color: ColorHelper.primaryColor,
               )),
-          _buildTechInfo(data.vesselInfo, data.technicianInfo),
+
+          _buildVesselInfo(data.vesselInfo),
+          // _buildTechInfo(data.vesselInfo, data.technicianInfo),
           vGap(2.0.h),
 
           // Invoice Summary
@@ -168,7 +170,7 @@ class InvoiceViewDetail extends StatelessWidget {
     );
   }
 
-  Widget _buildTechInfo(VesselInfo? vesselInfo, TechnicianInfo? technicianInfo) {
+  Widget _buildVesselInfo(VesselInfo? vesselInfo) {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
@@ -178,188 +180,24 @@ class InvoiceViewDetail extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: DimensHelper.dimens_8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: infoContent(title: "Technician", subTitle: technicianInfo?.technicianId ?? "-"),
+            child: infoContent(title: "Name", subTitle: vesselInfo?.vesselName ?? "-"),
           ),
           hGap(4.0.w),
+
           Expanded(
-            child: infoContent(title: "Vessel", subTitle: vesselInfo?.vesselName ?? "-"),
+            child: infoContent(title: "Vessel Id", subTitle: '# ${vesselInfo?.vesselId?.substring(0,4) ?? "-"}'),
           ),
+
+
         ],
       ),
     );
   }
 }
 
-// class InvoiceViewDetail extends StatefulWidget {
-//   final String? sId;
-//   const InvoiceViewDetail({super.key, this.sId});
-//
-//   @override
-//   State<InvoiceViewDetail> createState() => _InvoiceViewDetailState();
-// }
-//
-// class _InvoiceViewDetailState extends State<InvoiceViewDetail> {
-//
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//         appBar: PreferredSize(
-//             preferredSize: Size(0.0, 5.0.h),
-//             child: buildAppBar(context: context,
-//               title: AppString.invoiceDetail,
-//               style:  AppTextStyles().nunitoSansTextStyle(
-//                   fontSize: FontHelper.size_18,
-//                   fontWeight: FontWeight.w700,
-//                   color: ColorHelper.goldColor),
-//             )),
-//         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-//         floatingActionButton: Column(
-//           mainAxisAlignment: MainAxisAlignment.end,
-//           children: [
-//
-//             CommonButton(
-//               toolTipMessage: AppString.pending,
-//               bgColor: ColorHelper.conventedStatusColor,
-//               // borderColor: ColorHelper.conventedStatusColor,
-//               borderWidth: 1.0,
-//               onPress: () => context.pushNamed(RoutePath.paymentStatus),
-//               child: Text(AppString.pending,
-//                 style: AppTextStyles().nunitoSansTextStyle(
-//                     fontSize: FontHelper.size_18,
-//                     fontWeight: FontWeight.bold,
-//                     color: ColorHelper.whiteColor),
-//               ),
-//               // buttonText: AppString.goToDashboard,
-//
-//             ),
-//             vGap(2.0.h),
-//             CommonButton(
-//               toolTipMessage: AppString.trackPayment,
-//               bgColor: ColorHelper.primaryColor,
-//               onPress: () => context.pushNamed(RoutePath.paymentStatus),
-//               buttonText: AppString.trackPayment,
-//             ),
-//             vGap(2.0.h),
-//           ],
-//         ).paddingSymmetric(horizontal: DimensHelper.dimens_30),
-//         body: _buildMainBody()
-//     );
-//   }
-//
-//   //------main - body --------
-//   _buildMainBody(){
-//
-//     return SingleChildScrollView(
-//       child: Column(
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           Text(
-//             AppString.invoiceDetailSub,
-//             style: AppTextStyles().nunitoSansTextStyle(
-//                 fontSize: FontHelper.size_16,
-//                 fontWeight: FontWeight.w400,
-//                 color: ColorHelper.primaryColor),
-//           ),
-//           vGap(2.0.h),
-//
-//           Text(
-//             AppString.clientInfo,
-//             style: AppTextStyles().nunitoSansTextStyle(
-//                 fontSize: FontHelper.size_16,
-//                 fontWeight: FontWeight.w700,
-//                 color: ColorHelper.primaryColor),
-//           ),
-//           _buildInfoSummary(),
-//           vGap(2.0.h),
-//
-//           Text(
-//             AppString.vessel,
-//             style: AppTextStyles().nunitoSansTextStyle(
-//                 fontSize: FontHelper.size_16,
-//                 fontWeight: FontWeight.w700,
-//                 color: ColorHelper.primaryColor),
-//           ),
-//           _buildTechInfo(),
-//           vGap(2.0.h),
-//
-//           InvoiceSummeryCard(
-//               labelText1 : "Labor",
-//               labelText2 : "Parts",
-//               labelText3 : "Travel",
-//               labelText4 : "VAT(24%)",
-//               vessel: "\$160.00",
-//               id: "#NE-8421 – High",
-//               issueCategory: "\$35.00",
-//               client: "\$20.00",
-//               location: "\$51.60",
-//               amount: "266.60",
-//               onEdit: () => print("Edit tapped"),
-//               onDelete: () => print("Delete tapped")
-//           ),
-//
-//           vGap(30.0.h),
-//         ],
-//       ).paddingAll(DimensHelper.dimens_30),
-//     );
-//   }
-//
-//   //--------info summary-------
-//   _buildInfoSummary(){
-//     return Container(
-//       decoration: BoxDecoration(
-//         borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
-//         border: Border.all(color: ColorHelper.grey200),
-//       ),
-//       padding: const EdgeInsets.all(DimensHelper.dimens_14),
-//       margin: const EdgeInsets.symmetric(vertical: DimensHelper.dimens_8),
-//       child: Column(
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//
-//           // vGap(1.0.h),
-//           comTile(
-//               icon: AppImages.personIcon,
-//               h: 26.0,
-//               text: "Name",subText: 'Andreas Nikolaou'),
-//           comTile(
-//               icon: AppImages.emailFileIcon,
-//               h: 22.0,
-//
-//               text: 'Email Address',subText: 'andreas.nik@gmail.com'),
-//           comTile(
-//               icon: AppImages.phoneIcon,
-//               h: 26.0,
-//               text: 'Contact Number', subText: '+30 699 889 3245'),
-//
-//           // _buildAttachments(image : AppImages.tempImg),
-//         ],
-//       ),
-//     );
-//   }
-//
-// //---------technician Info-------
-//   _buildTechInfo(){
-//     return Container(
-//       decoration: BoxDecoration(
-//         borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
-//         border: Border.all(color: ColorHelper.grey200),
-//       ),
-//       padding: const EdgeInsets.all(DimensHelper.dimens_20),
-//       margin: const EdgeInsets.symmetric(vertical: DimensHelper.dimens_8),
-//       child:  Row(
-//         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//         children: [
-//           infoContent(),
-//           infoContent(title: 'Type\t\t\t\t', subTitle: 'Bavaria Cruiser'),
-//         ],
-//       ),
-//
-//     );
-//   }
-// }
 
 comTile({String? text, subText, icon, h}) {
   return ListTile(

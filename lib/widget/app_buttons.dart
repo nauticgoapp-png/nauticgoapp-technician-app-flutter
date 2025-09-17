@@ -73,13 +73,14 @@ commonIconButton({icon,iconColor, bgColor, onPressed, buttonTitle, buttonWidget,
 }
 
 
-Widget opnMapButton({required BuildContext context, lat, long,  VoidCallback? onPressed, buttonText, style}){
+Widget opnMapButton({required BuildContext context, lat, long, ticket, VoidCallback? onPressed, buttonText, style}){
 
   return GestureDetector(
       onTap: onPressed ??  (){
-        StorageHelper().setClientLat(lat);
+         StorageHelper().setClientLat(lat);
         StorageHelper().setClientLong(long);
-        context.pushNamed(RoutePath.navigateToLocationScreen);
+        StorageHelper().setTicketId(ticket);
+        context.pushNamed(RoutePath.navigateToLocationScreen,  queryParameters: {'screenType': 'ticket'});
 
       },
   child: Container(

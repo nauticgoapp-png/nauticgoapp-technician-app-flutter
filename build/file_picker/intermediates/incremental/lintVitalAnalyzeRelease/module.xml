@@ -1,0 +1,26 @@
+<lint-module
+    format="1"
+    dir="/Users/ajaykumar/.pub-cache/hosted/pub.dev/file_picker-10.3.3/android"
+    name=":file_picker"
+    type="LIBRARY"
+    maven="com.mr.flutter.plugin.filepicker:file_picker:1.0-SNAPSHOT"
+    agpVersion="8.6.0"
+    buildFolder="/Users/ajaykumar/Desktop/Worsplace/nauticgo_apps/nauticgo-Technician-App/build/file_picker"
+    bootClassPath="/Users/ajaykumar/Library/Android/sdk/platforms/android-35/android.jar:/Users/ajaykumar/Library/Android/sdk/build-tools/34.0.0/core-lambda-stubs.jar"
+    javaSourceLevel="1.8"
+    compileTarget="android-35"
+    neverShrinking="true">
+  <lintOptions
+      disable="InvalidPackage"
+      abortOnError="true"
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true">
+    <severities>
+      <severity
+        id="InvalidPackage"
+        severity="IGNORE" />
+    </severities>
+  </lintOptions>
+  <variant name="release"/>
+</lint-module>

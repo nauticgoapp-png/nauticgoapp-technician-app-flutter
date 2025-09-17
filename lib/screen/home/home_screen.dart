@@ -1,3 +1,4 @@
+import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/assigned_job_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_state.dart';
@@ -27,14 +28,21 @@ class _HomePageState extends State<HomePage> {
     super.initState();
   }
 
+  bool isSwitched = false;
+
   @override
   Widget build(BuildContext context) {
+
+    // print("userId=------>${StorageHelper().getUserId()}");
+
     return Scaffold(
       body: SingleChildScrollView(
           padding: const EdgeInsets.all(DimensHelper.dimens_30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+
+
               BlocBuilder<MatrixCubit, MatrixState>(
                 builder: (context, state) {
                   if (state is MatrixLoading) {
@@ -52,13 +60,55 @@ class _HomePageState extends State<HomePage> {
                         hGap(8.0.w),
                         Flexible(child: _buildCard(
                           title: AppString.unpaidInvoices,
-                          subtitle: AppString.unpaidInvoicesSub,
-                        )),
+                          subtitle: '\$ ${state.responseData.data?.totalUnpaidAmount.toString()??'_'}',
+                         )),
                       ],
                     );
                   }
                   return const SizedBox.shrink();
                 },
+              ),
+
+              vGap(2.0.h),
+
+              Row(
+                children: [
+                  Expanded(child: CommonButton(
+                    bgColor: !isSwitched ? ColorHelper.goldColor : ColorHelper.whiteColor,
+                    borderColor:  !isSwitched ? ColorHelper.whiteColor : ColorHelper.emptyGrayColor,
+                    borderWidth: 1.0,
+                    onPress: () => setState(() {
+                        isSwitched = false;
+                        WidgetsBinding.instance.addPostFrameCallback((_) =>  context.read<AssignedJobCubit>().fetchHomeAssignJob());
+                      }),
+                    child: Text(AppString.assignedJobs,
+                      style: AppTextStyles().nunitoSansTextStyle(
+                          fontSize: FontHelper.size_14,
+                          fontWeight: FontWeight.w700,
+                          color: !isSwitched ? ColorHelper.whiteColor : ColorHelper.emptyGrayColor),
+                    ),
+                  ),
+                  ),
+                  hGap(3.0.w),
+                  Expanded(child: CommonButton(
+                      bgColor: isSwitched ? ColorHelper.goldColor : ColorHelper.whiteColor,
+                      borderColor:  isSwitched ? ColorHelper.whiteColor : ColorHelper.emptyGrayColor,
+                      borderWidth: 1.0,
+                    onPress: () => setState(() {
+                      print("tech id---->${StorageHelper().getUserId()}");
+                      isSwitched = true;
+                      WidgetsBinding.instance.addPostFrameCallback((_) =>  context.read<AssignedJobCubit>().fetchHomeAssignSos());
+                    }),
+                    child: Text(AppString.assignedSos,
+                      style: AppTextStyles().nunitoSansTextStyle(
+                          fontSize: FontHelper.size_14,
+                          fontWeight: FontWeight.w700,
+                          color:  isSwitched ? ColorHelper.whiteColor : ColorHelper.emptyGrayColor),
+                    ),
+                  ),
+                  ),
+
+                ],
               ),
 
               vGap(2.0.h),
@@ -72,6 +122,7 @@ class _HomePageState extends State<HomePage> {
 
               vGap(2.0.h),
 
+              !isSwitched ?
               BlocBuilder<AssignedJobCubit, AssignedJobState>(
                 builder: (context, state) {
                   if(state is AssignedJobLoading){return const AssignJobCardShimmer();}
@@ -96,6 +147,49 @@ class _HomePageState extends State<HomePage> {
                               fallBack: () => context.pushNamed(RoutePath.ticketViewDetail,  queryParameters: {'ticketId': id}),
                               cardClick: () => context.pushNamed(RoutePath.ticketViewDetail,  queryParameters: {'ticketId': id}),
                               onDelete: () => print("Delete tapped")
+                          ),
+                        );
+                      },
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
+              )
+              :
+              BlocBuilder<AssignedJobCubit, AssignedJobState>(
+                builder: (context, state) {
+                  if(state is AssignedSosLoading){return const AssignJobCardShimmer();}
+                  else if(state is AssignedSosDone) {
+                    return ListView.separated(
+                       itemCount: state.response.data?.sosList?.length??0,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      separatorBuilder: (BuildContext context, int index) => vGap(4.0.h),
+                      itemBuilder: (BuildContext context, int index) {
+                        var valueIdx = state.response.data?.sosList?[index];
+                        // var id = valueIdx.sosId??'';
+                        return GestureDetector(
+                          onTap: () {
+                            StorageHelper().setClientLat(valueIdx?.location?.coordinates?.latitude.toString()??'');
+                            StorageHelper().setClientLong(valueIdx?.location?.coordinates?.longitude.toString()??'');
+                            StorageHelper().setTicketId(valueIdx?.sosId.toString()??'');
+                            context.pushNamed(RoutePath.navigateToLocationScreen, queryParameters: {'screenType': 'sos'});
+                          },
+                          child:
+                          AbsorbPointer(
+                            child: AssignJobCard(
+                                vessel: '',
+                                id: '#SOS - ${valueIdx?.sosId?.substring(0,6)??''}',
+                                issueCategory:'',
+                                client:valueIdx?.client?.name??'',
+                                location: '${valueIdx?.location?.coordinates?.latitude??''} ${valueIdx?.location?.coordinates?.longitude??''}'  ,
+                                onEdit: () => print("Edit tapped"),
+                                fallBack: () {},
+                                // => context.pushNamed(RoutePath.ticketViewDetail,  queryParameters: {'ticketId': id}),
+                                cardClick: (){},
+                                // => context.pushNamed(RoutePath.ticketViewDetail,  queryParameters: {'ticketId': id}),
+                                onDelete: () => print("Delete tapped")
+                            ),
                           ),
                         );
                       },

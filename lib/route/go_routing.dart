@@ -1,4 +1,5 @@
 import 'package:technician/logic/cubits/service_status_cubit/update_service_status/update_service_ticket_cubit.dart';
+import 'package:technician/logic/cubits/ticket_cubit/map_cubit/technician_live_tracking_cubit.dart';
 import 'package:technician/model/setting_model/contact_support_model.dart';
 import 'package:technician/route/route_export_file.dart';
 import 'package:technician/screen/invoice/invoice_detail_screen.dart';
@@ -6,6 +7,7 @@ import 'package:technician/screen/ticket/new_invoice/navigate_to_location.dart';
 import 'package:technician/screen/ticket/service_status/service_status_screen.dart';
 import 'package:technician/screen/ticket/ticket_detail/ticket_detail_view.dart';
 
+import '../logic/update_chat_cubit/chat_cubit.dart';
 import '../screen/invoice/payment_status.dart';
 
 final GoRouter appRouter = GoRouter(
@@ -150,19 +152,64 @@ final GoRouter appRouter = GoRouter(
       path: RoutePath.newInvoiceScreen,
       name: RoutePath.newInvoiceScreen,
       pageBuilder: (context, state) {
-        final ticketSid = state.uri.queryParameters['ticketSid'];
-        final clientId = state.uri.queryParameters['clientId'];
+        final ticketSid   = state.uri.queryParameters['ticketSid'] ?? '';
+        final clientId    = state.uri.queryParameters['clientId'] ?? '';
+        final roomId      = state.uri.queryParameters['roomId'] ?? '';
+        final invoiceId   = state.uri.queryParameters['invoiceId'];
+        final messageId   = state.uri.queryParameters['messageId'];
+
+        // Prefill fields
+        final laborHours  = state.uri.queryParameters['laborHours'];
+        final laborRate   = state.uri.queryParameters['laborRate'];
+        final partName    = state.uri.queryParameters['partName'];
+        final partCost    = state.uri.queryParameters['partCost'];
+        final travelFee   = state.uri.queryParameters['travelFee'];
+        final vat         = state.uri.queryParameters['vat'];
+        final invoiceNotes= state.uri.queryParameters['invoiceNotes'];
+
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
           child: BlocProvider(
             create: (context) => UpdateInvoiceCubit(),
-            child: NewInvoiceScreen(ticketSid: ticketSid ?? '', clientId: clientId ?? ''),
+            child: NewInvoiceScreen(
+              ticketSid: ticketSid,
+              clientId: clientId,
+              roomId: roomId,
+              invoiceId: invoiceId,
+              messageId: messageId,
+              laborHours: laborHours,
+              laborRate: laborRate,
+              partName: partName,
+              partCost: partCost,
+              travelFee: travelFee,
+              vat: vat,
+              invoiceNotes: invoiceNotes,
+            ),
           ),
           type: 'slideBottom',
         );
       },
     ),
+
+    // GoRoute(
+    //   path: RoutePath.newInvoiceScreen,
+    //   name: RoutePath.newInvoiceScreen,
+    //   pageBuilder: (context, state) {
+    //     final ticketSid = state.uri.queryParameters['ticketSid'];
+    //     final clientId = state.uri.queryParameters['clientId'];
+    //     final roomId = state.uri.queryParameters['roomId'];
+    //     return RouterTransitionFactory.getTransitionPage(
+    //       context: context,
+    //       state: state,
+    //       child: BlocProvider(
+    //         create: (context) => UpdateInvoiceCubit(),
+    //         child: NewInvoiceScreen(ticketSid: ticketSid ?? '', clientId: clientId ?? '', roomId: roomId ?? ''),
+    //       ),
+    //       type: 'slideBottom',
+    //     );
+    //   },
+    // ),
 
     GoRoute(
       path: RoutePath.invoiceSummeryScreen,
@@ -193,10 +240,11 @@ final GoRouter appRouter = GoRouter(
       path: RoutePath.navigateToLocationScreen,
       name: RoutePath.navigateToLocationScreen,
       pageBuilder: (context, state) {
+        final screenType = state.uri.queryParameters['screenType'];
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child: const NavigateToLocationScreen(),
+          child:    NavigateToLocationScreen(screenType: screenType),
           type: 'slideBottom',
         );
       },

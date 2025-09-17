@@ -8,8 +8,41 @@ import 'package:technician/widget/text_fiels.dart';
 class NewInvoiceScreen extends StatelessWidget {
   final String ticketSid;
   final String clientId;
+  final String roomId;
+  final String? invoiceId;
+  final String? messageId;
 
-  NewInvoiceScreen({super.key, required this.ticketSid, required this.clientId});
+  // Prefill fields
+  final String? laborHours;
+  final String? laborRate;
+  final String? partName;
+  final String? partCost;
+  final String? travelFee;
+  final String? vat;
+  final String? invoiceNotes;
+
+  NewInvoiceScreen({
+    super.key,
+    required this.ticketSid,
+    required this.clientId,
+    required this.roomId,
+    this.invoiceId,
+    this.messageId,
+    this.laborHours,
+    this.laborRate,
+    this.partName,
+    this.partCost,
+    this.travelFee,
+    this.vat,
+    this.invoiceNotes,
+  });
+
+// class NewInvoiceScreen extends StatelessWidget {
+//   final String ticketSid;
+//   final String clientId;
+//   final String roomId;
+//
+//   NewInvoiceScreen({super.key, required this.ticketSid, required this.clientId, required this.roomId});
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +67,21 @@ class NewInvoiceScreen extends StatelessWidget {
     return BlocBuilder<UpdateInvoiceCubit, UpdateInvoiceState>(
       builder: (context, state) {
         final cubit = context.read<UpdateInvoiceCubit>();
+
+
+// Prefill only if controllers are empty
+        if (cubit.laborHrsController.text.isEmpty && laborHours != null) {
+          cubit.laborHrsController.text = laborHours!;
+          cubit.laborRateController.text = laborRate ?? '';
+          cubit.partNameController.text = partName ?? '';
+          cubit.partCostController.text = partCost ?? '';
+          cubit.travelFeeController.text = travelFee ?? '';
+          cubit.vatPerController.text = vat ?? '';
+          cubit.invoiceNoteController.text = invoiceNotes ?? '';
+        }
+
+
+
         return SingleChildScrollView(
           child: Form(
             key: form,
@@ -218,19 +266,21 @@ class NewInvoiceScreen extends StatelessWidget {
 
   _buildSubmit({required BuildContext context}) {
     return BlocConsumer<UpdateInvoiceCubit, UpdateInvoiceState>(
-      listener: (context, state) {
-        // if (state is UpdateInvoiceSuccess) {
-        //   // context.pushNamed(RoutePath.invoiceSummeryScreen, queryParameters: {"review_data": state.invoiceResponse??''});
-        //   toastMessage(state.invoiceResponse.message ?? "Invoice updated successfully");
-        // }
-      },
+      listener: (context, state) {},
       builder: (context, state) {
         return CommonButton(
           toolTipMessage: AppString.submitText,
           bgColor: ColorHelper.primaryColor,
           onPress: () {
             if (form.currentState!.validate()) {
-              context.read<UpdateInvoiceCubit>().invoiceModule(context: context, ticketId: ticketSid, clientId: clientId);
+              context.read<UpdateInvoiceCubit>().invoiceModule(
+                  context: context,
+                ticketId: ticketSid,
+                clientId: clientId,
+                roomId: roomId,
+                invoiceId: invoiceId,
+                messageId: messageId,
+              );
             }
           },
           child: state is UpdateInvoiceWait

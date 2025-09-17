@@ -78,7 +78,7 @@ class AssignJobCard extends StatelessWidget {
               height: 1.4,
               color:  ColorHelper.grey200,
             ),
-            Row(
+            vessel.isEmpty ? const SizedBox.shrink() :  Row(
               children: [
                 _buildGridItem(
                   // icon: AppImages.vesselIcon,
@@ -93,7 +93,7 @@ class AssignJobCard extends StatelessWidget {
                 ),
               ],
             ),
-            vGap(DimensHelper.dimens_10),
+            vessel.isEmpty ? const SizedBox.shrink() : vGap(DimensHelper.dimens_10),
             // const Divider(height: 0.0),
             vGap(DimensHelper.dimens_4),
             Row(

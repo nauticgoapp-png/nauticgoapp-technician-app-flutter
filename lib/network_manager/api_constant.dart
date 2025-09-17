@@ -32,6 +32,7 @@ class ApiConstant {
   //-------dashboard api------
   static String dashboardMatrixEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/jobs/dashboard-metrics';
   static String dashboardAssignJobEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/jobs/dashboard-available';
+  static String dashboardAssignSosEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/sos';
 
   static String assignTicketDetailsEndPoint ='$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets/';
 
@@ -45,6 +46,7 @@ class ApiConstant {
  static String ticketAcceptAndDeclinedEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets';
  static String ticketListEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets';
  static String updateInvoiceEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs/tickets';
+
  static String invoiceListingEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/invoices';
  static String invoiceSingleViewEndpoint = '$apiBaseUrl$apiBaseVersionUrl/technician/jobs';
  static String invoiceSummeryEndpoint = '$apiBaseUrl$apiBaseVersionUrl//technician/invoices/summary';

@@ -6,15 +6,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
- import 'package:http/http.dart' as http;
+import 'package:http/http.dart' as http;
+import 'package:technician/config/helper/storage_helper.dart';
+
+import '../../../../services/socket_services/tacking_socket_service.dart' show SocketService;
+
 part 'location_map_state.dart';
 
 class LocationMapCubit extends Cubit<LocationMapState> {
-  LocationMapCubit({required this.googleApiKey, required this.destinationLatLng}) : super(LocationMapInitial());
+  LocationMapCubit({required this.screenType, required this.googleApiKey, required this.destinationLatLng}) : super(LocationMapInitial());
 
+  final String screenType;
   final String googleApiKey;
   final LatLng destinationLatLng;
-
+  final socketService = SocketService();
+  DateTime _lastPolylineUpdate = DateTime.now();
   final Completer<GoogleMapController> _controller = Completer();
   late PolylinePoints polylinePoints;
 
@@ -82,18 +88,14 @@ class LocationMapCubit extends Cubit<LocationMapState> {
 
     PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
       request: PolylineRequest(
-        origin: PointLatLng(
-            state.originLatLng!.latitude, state.originLatLng!.longitude),
-        destination:
-        PointLatLng(destinationLatLng.latitude, destinationLatLng.longitude),
+        origin: PointLatLng(state.originLatLng!.latitude, state.originLatLng!.longitude),
+        destination: PointLatLng(destinationLatLng.latitude, destinationLatLng.longitude),
         mode: TravelMode.driving,
       ),
     );
 
     if (result.points.isNotEmpty) {
-      final polylineCoordinates = result.points
-          .map((p) => LatLng(p.latitude, p.longitude))
-          .toList();
+      final polylineCoordinates = result.points.map((p) => LatLng(p.latitude, p.longitude)).toList();
 
       final polyline = Polyline(
         polylineId: const PolylineId("poly"),
@@ -110,32 +112,55 @@ class LocationMapCubit extends Cubit<LocationMapState> {
 
   void _trackLiveLocation() {
     const LocationSettings settings = LocationSettings(
-      accuracy: LocationAccuracy.best,
-      distanceFilter: 1,
+      accuracy: LocationAccuracy.bestForNavigation,
+      distanceFilter: 5,
+      timeLimit: Duration(seconds: 10),
     );
 
-    positionStream =
-        Geolocator.getPositionStream(locationSettings: settings).listen(
-              (Position position) async {
-            final newLatLng = LatLng(position.latitude, position.longitude);
+    positionStream = Geolocator.getPositionStream(locationSettings: settings).listen(
+      (Position position) async {
+        final newLatLng = LatLng(position.latitude, position.longitude);
 
-            final updatedMarkers = Map<MarkerId, Marker>.from(state.markers);
-            updatedMarkers[const MarkerId("origin")] = Marker(
-              markerId: const MarkerId("origin"),
-              position: newLatLng,
-              icon: BitmapDescriptor.defaultMarker,
-            );
+        if (DateTime.now().difference(_lastPolylineUpdate).inSeconds > 10)
+            // || (await _calculateDistance(state.originLatLng!, newLatLng)) > 100)
+        {
+          await getPolyline();
+          _lastPolylineUpdate = DateTime.now();
+        }
 
-            emit(state.copyWith(
-              originLatLng: newLatLng,
-              markers: updatedMarkers,
-            ));
 
-            final controller = await _controller.future;
-            controller.animateCamera(CameraUpdate.newLatLng(newLatLng));
-          },
-        );
+        // Update origin marker
+        final updatedMarkers = Map<MarkerId, Marker>.from(state.markers);
+        updatedMarkers[const MarkerId("origin")] = Marker(
+            markerId: const MarkerId("origin"),
+            position: newLatLng,
+            icon: BitmapDescriptor.defaultMarker,
+            rotation: position.heading,
+            anchor: const Offset(0.5, 0.5));
+
+        socketService.connect(StorageHelper().getUserId() ?? '_', "technician");
+
+        //send my location ------
+        if (screenType == 'sos') {
+          socketService.updateLocation(latitude: position.latitude, longitude: position.longitude, type: "sos");
+        } else {
+          socketService.updateLocation(latitude: position.latitude, longitude: position.longitude, type: "ticket");
+        }
+
+        emit(state.copyWith(
+          originLatLng: newLatLng,
+          markers: updatedMarkers,
+        ));
+
+        await getRouteDetails();
+        await getPolyline();
+        final controller = await _controller.future;
+        controller.animateCamera(CameraUpdate.newLatLng(newLatLng));
+
+      },
+    );
   }
+
 
   void onMapCreated(GoogleMapController controller) {
     if (!_controller.isCompleted) {
@@ -149,3 +174,9 @@ class LocationMapCubit extends Cubit<LocationMapState> {
     return super.close();
   }
 }
+
+//  final socketService = SocketService();
+//   socketService.connect(StorageHelper().getUserId()??'_', "technician");
+//
+//   //send my location ------
+//   socketService.updateLocation(position.latitude, position.longitude);

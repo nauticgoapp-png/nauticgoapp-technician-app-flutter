@@ -3,6 +3,7 @@ import 'package:technician/model/auth_model/otp_verification_model.dart';
 import 'package:technician/model/chat_model/chat_listing_model.dart';
 import 'package:technician/model/chat_model/user_chat_room_model.dart';
 import 'package:technician/model/home_model/assign_job_model.dart';
+import 'package:technician/model/home_model/assign_sos_model.dart';
 import 'package:technician/model/home_model/metrix_model.dart';
 import 'package:technician/model/invoice_model/invoice_detail_model.dart';
 import 'package:technician/model/invoice_model/invoice_listing_model.dart';
@@ -107,6 +108,11 @@ class ClientRequest {
   static Future<AssignedJobModel> assignedJobModule({page,limit}) async {
     var result = await _httpHelper.get(url: '${ApiConstant.dashboardAssignJobEndPoint}?page=1&limit=100', isRequireAuthorization: true);
     return AssignedJobModel.fromJson(result);
+  }
+
+  static Future<AssignedSosList> assignedSosModule({page,limit}) async {
+    var result = await _httpHelper.get(url: '${ApiConstant.dashboardAssignSosEndPoint}?page=1&limit=100', isRequireAuthorization: true);
+    return AssignedSosList.fromJson(result);
   }
 
   static Future<TicketDetailModel> assignedTicketDetailsModule({String? ticketId}) async {

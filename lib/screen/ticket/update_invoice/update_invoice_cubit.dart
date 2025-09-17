@@ -4,13 +4,11 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meta/meta.dart';
-import 'package:path/path.dart';
-import 'package:technician/config/helper/storage_helper.dart';
+ import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/main.dart';
 import 'package:technician/model/invoice_model/update_invoice_model.dart';
 import 'package:technician/network_manager/client_service.dart';
-import 'package:technician/route/route_paths.dart';
-import 'package:technician/utils/check_internet_wrapper.dart';
+ import 'package:technician/utils/check_internet_wrapper.dart';
 import 'package:technician/utils/toast_message.dart';
 
 part 'update_invoice_state.dart';
@@ -35,7 +33,7 @@ class UpdateInvoiceCubit extends Cubit<UpdateInvoiceState> {
 
 
 
-  invoiceModule({ required BuildContext context, String? ticketId, String? clientId}) async {
+  invoiceModule({ required BuildContext context, String? ticketId, String? clientId, roomId, invoiceId, messageId}) async {
     if (!await isNetworkAvailable()) {
       navigatorKey.currentContext?.showCustomSnackBar("please check internet connection.");
       return;
@@ -52,8 +50,15 @@ class UpdateInvoiceCubit extends Cubit<UpdateInvoiceState> {
       return;
     }
 
+
     var params = json.encode({
-      "clientUserId":   clientId.toString().isEmpty ? StorageHelper().getClientId() : clientId.toString(),
+      "type": invoiceId != null ? "updateInvoice" : "createInvoice",
+      "chatRoomId": roomId,
+      "invoiceId": invoiceId ?? "",
+      "messageId": messageId ?? "",
+      "clientUserId": clientId.toString().isEmpty
+          ? StorageHelper().getClientId()
+          : clientId.toString(),
       "labourDetails": {
         "hoursWorked": laborHours,
         "hourlyRate": laborRate,
@@ -94,5 +99,6 @@ class UpdateInvoiceCubit extends Cubit<UpdateInvoiceState> {
       print('Error updating invoice: $e');
     }
   }
+
 
 }

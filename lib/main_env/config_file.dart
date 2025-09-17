@@ -19,10 +19,6 @@ abstract class AppEnvironment {
         baseUrl = 'https://nauticgo-api.alcax.com';
         // baseUrl = 'https://845539fb215d.ngrok-free.app/api/v1';
         break;
-
-      default:
-        baseUrl = "";
-        break;
-    }
+     }
   }
 }

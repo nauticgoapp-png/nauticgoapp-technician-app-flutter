@@ -8,7 +8,7 @@ final class UploadStatusFilesUpdated extends UploadStatusState {}
 
 
 
-final class CreateTicketLoading extends UploadStatusState {}
+final class StatusLoading extends UploadStatusState {}
 final class CreateTicketLoaded extends UploadStatusState {
   final dynamic responseData;
   CreateTicketLoaded({this.responseData});

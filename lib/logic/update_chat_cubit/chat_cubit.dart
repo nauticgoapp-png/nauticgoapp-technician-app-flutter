@@ -2,12 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:socket_io_client/socket_io_client.dart';
+import 'package:technician/main_env/config_file.dart';
 import 'package:technician/model/chat_model/user_chat_room_model.dart';
 import 'package:technician/network_manager/client_service.dart';
 import 'package:technician/services/socket_services/chat_socket_service.dart';
 
 part 'chat_state.dart';
-
 
 
 class ChatCubit extends Cubit<ChatState> {
@@ -32,14 +32,22 @@ class ChatCubit extends Cubit<ChatState> {
         return msg.messageType != "info" && text != "user joined the chat";
       }).toList();
 
-      messages = List<Messages>.from(filteredMessages);
 
-      emit(ChatRoomOk(chatRoom.copyWith(
-        data: chatRoom.data?.copyWith(messages: filteredMessages),
-      )));
+      final reversedMessages = filteredMessages.reversed.toList();
+
+      messages = List<Messages>.from(reversedMessages);
+
+      emit(ChatRoomOk(
+        chatRoom.copyWith(
+          data: chatRoom.data?.copyWith(messages: reversedMessages),
+        ),
+      ));
+
+      // messages = List<Messages>.from(filteredMessages);
+      //
+      // emit(ChatRoomOk(chatRoom.copyWith(data: chatRoom.data?.copyWith(messages: filteredMessages),)));
 
       // Init socket after loading
-
       initSocket(roomSid);
     } catch (e) {
       emit(ChatRoomIssue());
@@ -50,83 +58,113 @@ class ChatCubit extends Cubit<ChatState> {
   void initSocket(String roomId) {
     socketService.connect(
       token: token,
-      socketUrl: 'https://nauticgo-api.alcax.com',
+      socketUrl: Environment.prod == AppEnvironment.environment
+          ? AppEnvironment.baseUrl
+          : 'https://a230aa7fe99a.ngrok-free.app',
     );
 
     socketService.socket.onConnect((_) {
       print("🔌 Socket connected: ${socketService.socket.id}");
-
-      // Join the chat room
       socketService.joinRoom(roomId);
 
       // --- Room list updated listener ---
-      socketService.socket.onConnect((_) {
-        print("✅ Socket connected: ${socketService.socket.id}");
+      socketService.socket.off("room:listUpdated");
 
-        // Remove old listeners (to prevent duplicates)
-        socketService.socket.off("room:listUpdated");
+      socketService.socket.on("room:listUpdated", (data) {
+        print("📃 Room list updated: $data");
+        if (data["roomId"]?.toString() == roomId.toString()) {
+          final lastMsg = data["lastMessage"];
+          if (lastMsg != null &&
+              lastMsg["messageType"] != "info" &&
+              (lastMsg["senderType"] == "admin" ||
+                  lastMsg["senderType"] == "user" ||
+                  lastMsg["senderType"] == "technician")) {
+            final newMsg = Messages.fromJson(lastMsg);
 
-        // --- Room list updated listener ---
-        socketService.socket.on("room:listUpdated", (data) {
-          print("📃 Room list updated: $data");
-          if (data["roomId"]?.toString() == roomId.toString()) {
-            final lastMsg = data["lastMessage"];
-            if (lastMsg != null &&
-                lastMsg["messageType"] != "info" &&
-                (lastMsg["senderType"] == "admin" ||
-                    lastMsg["senderType"] == "user" ||
-                    lastMsg["senderType"] == "technician")) {
-              final newMsg = Messages.fromJson(lastMsg);
-
-              final exists = messages.any((m) => m.sId == newMsg.sId);
-              if (!exists) {
-                messages.add(newMsg);
-                emit(ChatUpdated(messages: List.from(messages)));
-              }
+            final exists = messages.any((m) => m.id == newMsg.id);
+            if (!exists) {
+              messages.add(newMsg);
+              emit(ChatUpdated(messages: List.from(messages)));
             }
           }
-        });
+        }
       });
 
       // --- New message listener ---
-      socketService.socket.on("chat:receiveMessage", (data) {
-      // socketService.socket.on("chat:newMessage", (data) {
-        print("📩 SOCKET NEW MESSAGE:============> $data");
-
-        if (data["messageType"] == "info" || (data["message"]?.toString().toLowerCase() == "user joined the chat")) {
-          print("⏭️ Skipping system message: ${data["message"]}");
+      socketService.socket.on("chat:newMessage", (data) {
+        if (data["messageType"] == "info" ||
+            (data["message"]?.toString().toLowerCase() == "user joined the chat")) {
           return;
         }
 
-        // Normalize payload
-        final normalized = {
-          "_id": data["_id"],
-          "chatRoomId": data["chatRoomId"] ?? roomId,
-          "senderId": data["senderId"] is Map
-              ? data["senderId"]["_id"]
-              : data["senderId"],
-          "senderEmail":
-          data["senderId"] is Map ? data["senderId"]["email"] : null,
-          "message": data["message"] is Map
-              ? data["message"]["text"]
-              : data["message"],
-          "messageType": data["messageType"],
-          "createdAt": data["createdAt"],
-          "updatedAt": data["updatedAt"],
-        };
+        final newMsg = Messages.fromJson(_normalizeMessage(data, roomId));
 
-        final newMsg = Messages.fromJson(normalized);
-
-        // Deduplication
-        final exists = messages.any((m) => m.sId == newMsg.sId);
+        final exists = messages.any((m) => m.id == newMsg.id);
         if (!exists) {
           messages.add(newMsg);
           emit(ChatUpdated(messages: List.from(messages)));
         }
       });
 
+      // --- Updated message listener ---
+      socketService.socket.on("chat:messageUpdated", (data) {
+        if (data["messageType"] == "info" ||
+            (data["message"]?.toString().toLowerCase() == "user joined the chat")) {
+          return;
+        }
 
+        final normalized = _normalizeMessage(Map<String, dynamic>.from(data), roomId);
+        final newMsg = Messages.fromJson(normalized);
+
+        final index = messages.indexWhere((m) => m.id == newMsg.id);
+        if (index != -1) {
+          final oldMsg = messages[index];
+
+          final mergedMeta = (oldMsg.metadata ?? newMsg.metadata)?.copyWith(
+            invoice: newMsg.metadata?.invoice ?? oldMsg.metadata?.invoice,
+            amount: newMsg.metadata?.amount ?? oldMsg.metadata?.amount,
+          );
+
+          final merged = oldMsg.copyWith(
+            message: newMsg.message ?? oldMsg.message,
+            messageType: newMsg.messageType ?? oldMsg.messageType,
+            updatedAt: newMsg.updatedAt ?? oldMsg.updatedAt,
+            metadata: mergedMeta ?? oldMsg.metadata,
+          );
+
+          messages[index] = merged;
+          emit(ChatUpdated(messages: List.from(messages)));
+
+          if (merged.metadata?.invoice != null || merged.messageType == "invoice") {
+            emit(ChatInvoiceUpdated(updatedInvoice: merged));
+          }
+        } else {
+          // new message, just add
+          messages.add(newMsg);
+          emit(ChatUpdated(messages: List.from(messages)));
+
+          if (newMsg.metadata?.invoice != null || newMsg.messageType == "invoice") {
+            emit(ChatInvoiceUpdated(updatedInvoice: newMsg));
+          }
+        }
+      });
     });
+  }
+
+  // --- Normalize message payload ---
+  Map<String, dynamic> _normalizeMessage(Map<String, dynamic> data, String roomId) {
+    return {
+      "_id": data["_id"] ?? data["id"],
+      "chatRoomId": data["chatRoomId"] ?? roomId,
+      "senderId": data["senderId"] is Map ? data["senderId"]["_id"] : data["senderId"],
+      "senderEmail": data["senderEmail"] ?? (data["senderId"] is Map ? data["senderId"]["email"] : null),
+      "senderType": data["senderType"] ?? (data["senderId"] is Map ? data["senderId"]["type"] : null),
+      "message": data["message"] is Map ? (data["message"]["text"] ?? data["message"]["body"]) : data["message"],
+      "messageType": data["messageType"],
+      "createdAt": data["createdAt"],
+      "updatedAt": data["updatedAt"],
+      "metadata": data["metadata"] ?? (data["message"] is Map ? data["message"]["metadata"] : null),
+    };
   }
 
   void sendMessage(String roomId, String message) {
@@ -136,113 +174,10 @@ class ChatCubit extends Cubit<ChatState> {
   @override
   Future<void> close() {
     socketService.socket.off("chat:newMessage");
+    socketService.socket.off("chat:messageUpdated");
     socketService.socket.off("room:listUpdated");
-    // socketService.disconnect();
     return super.close();
   }
 }
 
-
-
-
-
-// class ChatCubit extends Cubit<ChatState> {
-//   ChatCubit() : super(ChatInitial());
-//
-//   final ScrollController scrollController = ScrollController();
-//   final TextEditingController messageController = TextEditingController();
-//   FocusNode messageFocus = FocusNode();
-//
-//   String? replyingToMessage;
-//
-//   /// Holds all chat messages from API + user actions
-//   List<Messages> messages = [];
-//   // --- Reply feature ---
-//
-//    setReplyMessage(String message) async {
-//     replyingToMessage = message;
-//      emit(ChatReplying(message));
-//    // });
-//   }
-//
-//   void clearReply() {
-//     replyingToMessage = null;
-//     emit(ChatInitial());
-//   }
-//
-//   // --- Fetch room messages from API ---
-//   Future<void> roomModule({required String roomSid}) async {
-//     try {
-//       final dataValue = await ClientService.chatRoomModule(roomId: roomSid);
-//       final chatRoom = dataValue;
-//
-//       final rawMessages = chatRoom.data?.messages ?? [];
-//       messages = List<Messages>.from(rawMessages.reversed);
-//       // messages = chatRoom.data?.messages ?? [];
-//       emit(ChatRoomOk(chatRoom));
-//     } catch (e) {
-//       emit(ChatRoomIssue());
-//     }
-//   }
-//
-//
-// //  --send message -----
-//   Future<void> sendMessage({
-//     required String text,
-//     required String chatRoomId,
-//     required String senderType,
-//     required String senderId,
-//   }) async {
-//     final trimmed = text.trim();
-//     if (trimmed.isEmpty) return;
-//
-//     try {
-//       emit(ChatReplyingWait());
-//       final response = await ClientService.sendModule(
-//         body: json.encode({
-//           "roomId": chatRoomId,
-//           "senderId": senderId,
-//           "senderType": senderType,
-//           "message": trimmed,
-//           "messageType": "text",
-//         }),
-//       );
-//
-//       if (response.success == true) {
-//         final newMessage = Messages(
-//           senderId: senderId,
-//           senderType: senderType,
-//           message: trimmed,
-//           messageType: "text",
-//         );
-//
-//         messages.add(newMessage);
-//         emit(ChatUpdated(messages: List.from(messages)));
-//
-//         replyingToMessage = null;
-//         messageController.clear();
-//
-//         Future.delayed(const Duration(milliseconds: 100), () {
-//           if (scrollController.hasClients) {
-//             scrollController.animateTo(
-//               scrollController.position.maxScrollExtent,
-//               duration: const Duration(milliseconds: 300),
-//               curve: Curves.easeOut,
-//             );
-//           }
-//         });
-//       }
-//     } catch (e) {
-//       debugPrint("Send message error: $e");
-//     }
-//   }
-//
-//
-//   @override
-//   Future<void> close() {
-//     messageController.dispose();
-//     messageFocus.dispose();
-//     return super.close();
-//   }
-// }
 

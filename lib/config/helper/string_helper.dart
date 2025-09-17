@@ -377,6 +377,7 @@ static String unpaidInvoices = 'Unpaid Invoices';
 static String unpaidInvoicesSub = '€266.60';
 
 static String assignedJobs = 'Assigned Jobs';
+static String assignedSos = 'Assigned SOS';
 
 
 //------appbar ----
@@ -448,6 +449,7 @@ static const String emptyTicketText = 'You’ll see assigned tickets here once t
   static const String  trackPayment = 'TRACK PAYMENT';
   static const String  markCompleted = 'Mark as Completed';
   static const String  updateText = 'Update';
+  static const String  updateInvoice = 'Update Invoice';
 
   static const String  invoiceSummary = 'Invoice Summary';
   static const String  invoiceSummarySub = 'Final check before client submission';
