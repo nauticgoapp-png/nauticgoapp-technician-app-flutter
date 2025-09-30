@@ -27,7 +27,6 @@ class _RecoverPasswordScreenState extends State<RecoverPasswordScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     emailController = TextEditingController(text: widget.email??'');
     super.initState();
   }

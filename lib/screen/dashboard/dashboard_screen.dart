@@ -1,8 +1,10 @@
+import 'package:flutter/services.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/dashboard_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 
 class DashboardScreen extends StatelessWidget {
   final Widget child;
+
   const DashboardScreen({super.key, required this.child});
 
   @override
@@ -47,6 +49,30 @@ class DashboardScreen extends StatelessWidget {
       },
     );
   }
+
+  _showExitDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Exit App'),
+          content: const Text('Are you sure you want to exit the app?'),
+          actions: [
+            TextButton(
+              child: const Text('No'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: const Text('Yes'),
+              onPressed: () {
+                SystemNavigator.pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
 }
-
-

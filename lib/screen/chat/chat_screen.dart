@@ -3,9 +3,7 @@ import 'package:technician/logic/chat_cubit/listing_cubit/chat_listing_cubit.dar
 import 'package:technician/model/chat_model/chat_listing_model.dart';
 import 'package:technician/widget/date_convertor.dart';
 import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
-
 import '../../utils/export_files.dart';
-
 
 class ChatPage extends StatefulWidget {
   const ChatPage({super.key});
@@ -70,82 +68,122 @@ class _ChatPageState extends State<ChatPage> {
 
           return const SizedBox();
         },
-      ).paddingOnly(top: DimensHelper.dimens_30, left: DimensHelper.dimens_30, right: DimensHelper.dimens_30),
+      ).paddingOnly(top: DimensHelper.dimens_20, left: DimensHelper.dimens_20, right: DimensHelper.dimens_30),
     );
   }
 
   //----chat list cards--------
   _buildChatCards(BuildContext context,Rooms room){
-    return Column(
-      children: [
-        ListTile(
-          onTap: ()  => context.pushNamed(RoutePath.clientChatScreen, queryParameters: {
-             'ticketIssue': room.userId?.fullName ?? '',
-            'roomId': room.sId ?? '',
-            'ticketId': room.ticketId?.sId ?? '',
-            'userId': room.userId?.sId ?? '',
-            'technicianId': room.technicianId?.sId ?? '',
-            'adminId': room.adminId??''
-          }),
-          contentPadding: EdgeInsets.zero,
-          dense: true,
-          leading: CircleAvatar(
-              backgroundColor: ColorHelper.goldColor,
-              child: customAssetImage(imgName: AppImages.personIcon,
-                  bgColor: ColorHelper.whiteColor,
-                  height: DimensHelper.dimens_26)),
-          title: Text(room.userId?.fullName??'', style: AppTextStyles().nunitoSansTextStyle(
-              fontSize: FontHelper.size_18,
-              fontWeight: FontWeight.w600,
-              color: ColorHelper.greenColor)),
-          subtitle: Text(room.lastMessage??'', style: AppTextStyles().nunitoSansTextStyle(
-              fontSize: FontHelper.size_14,
-              fontWeight: FontWeight.w400,
-              color: ColorHelper.greyTitleText)),
-          trailing: Text(formatTime(room.lastMessageAt??''), style: AppTextStyles().nunitoSansTextStyle(
-              fontSize: FontHelper.size_12,
-              fontWeight: FontWeight.w400,
-              color: ColorHelper.greyTitleText)),
+      return GestureDetector(
+        onTap: ()  => context.pushNamed(RoutePath.clientChatScreen, queryParameters: {
+          'ticketIssue': room.userId?.fullName ?? '',
+          'roomId': room.sId ?? '',
+          'ticketId': room.ticketId?.sId ?? '',
+          'userId': room.userId?.sId ?? '',
+          'technicianId': room.technicianId?.sId ?? '',
+          'adminId': room.adminId??''
+        }),
+        child: Container(
+         padding: const EdgeInsets.only(left: DimensHelper.dimens_12, right: DimensHelper.dimens_12, bottom: DimensHelper.dimens_12),
+        decoration: BoxDecoration(
+          color: ColorHelper.whiteColor,
+          borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
+          border: Border.all(color: ColorHelper.greyColor.withOpacity(0.2)),
         ),
-
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Column(
           children: [
-            Expanded(
-              child: Text('Status - ${room.status ?? ''}', style: AppTextStyles().nunitoSansTextStyle(
-                  fontSize: FontHelper.size_14,
-                  fontWeight: FontWeight.w400,
-                  color: ColorHelper.goldColor)),
-            ),
-            hGap(4.0.h),
-            GestureDetector(
-              onTap: () => context.pushNamed(RoutePath.clientChatScreen, queryParameters: {
-                 'ticketIssue':  room.userId?.fullName ?? '',
+            room.ticketId?.ticketDetails?.name.toString() == 'null'
+                ? const SizedBox.shrink()
+                : Align(
+                    alignment: Alignment.topRight,
+                  child: Card(
+                              shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(DimensHelper.dimens_8),
+                     bottomRight: Radius.circular(DimensHelper.dimens_8),
+                  ),
+                              ),
+
+                    child:
+                      Text(room.isSOS == true  ? "# SOS - ${room.sosId.toString().substring(0,5)??'_'}"
+                    : '# ${room.ticketId?.ticketDetails?.name??''} - ''${room.ticketId?.ticketDetails?.code??''}',
+                    style: AppTextStyles().nunitoSansTextStyle(
+                        fontSize: FontHelper.size_14,
+                        fontWeight: FontWeight.w600,
+                        color: ColorHelper.greenColor)).paddingAll(6.0),
+                  ),
+                ),
+            ListTile(
+              onTap: ()  => context.pushNamed(RoutePath.clientChatScreen, queryParameters: {
+                'ticketIssue': room.userId?.fullName ?? '',
                 'roomId': room.sId ?? '',
                 'ticketId': room.ticketId?.sId ?? '',
                 'userId': room.userId?.sId ?? '',
                 'technicianId': room.technicianId?.sId ?? '',
                 'adminId': room.adminId??''
               }),
-              child: Container(decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
-                  color: ColorHelper.primaryColor
-              ),
-                padding: const EdgeInsets.symmetric(horizontal: DimensHelper.dimens_8,vertical: DimensHelper.dimens_4),
-                child: Text(AppString.viewChat,
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              leading: CircleAvatar(
+                  backgroundColor: ColorHelper.goldColor,
+                  child: customAssetImage(imgName: AppImages.personIcon,
+                      bgColor: ColorHelper.whiteColor,
+                      height: DimensHelper.dimens_26)),
+              title: Text(room.userId?.fullName??'',
                   style: AppTextStyles().nunitoSansTextStyle(
-                      fontSize: FontHelper.size_18,
-                      fontWeight: FontWeight.bold,
-                      color: ColorHelper.whiteColor),
+                  fontSize: FontHelper.size_18,
+                  fontWeight: FontWeight.w600,
+                  color: ColorHelper.greenColor)),
+              subtitle: room.lastMessage.toString() == 'null' ? const SizedBox.shrink() : Text(room.lastMessage??'', style: AppTextStyles().nunitoSansTextStyle(
+                  fontSize: FontHelper.size_14,
+                  fontWeight: FontWeight.w400,
+                  color: ColorHelper.greyTitleText)),
+              trailing: Text(formatTime(room.lastMessageAt??''), style: AppTextStyles().nunitoSansTextStyle(
+                  fontSize: FontHelper.size_12,
+                  fontWeight: FontWeight.w400,
+                  color: ColorHelper.greyTitleText)),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text('Status - ${room.status ?? ''}', style: AppTextStyles().nunitoSansTextStyle(
+                      fontSize: FontHelper.size_14,
+                      fontWeight: FontWeight.w400,
+                      color: ColorHelper.goldColor)),
                 ),
-              ),
+                hGap(4.0.h),
+                GestureDetector(
+                  onTap: () => context.pushNamed(RoutePath.clientChatScreen, queryParameters: {
+                     'ticketIssue':  room.userId?.fullName ?? '',
+                    'roomId': room.sId ?? '',
+                    'ticketId': room.ticketId?.sId ?? '',
+                    'userId': room.userId?.sId ?? '',
+                    'technicianId': room.technicianId?.sId ?? '',
+                    'adminId': room.adminId??''
+                  }),
+                  child: Container(decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
+                      color: ColorHelper.primaryColor
+                  ),
+                    padding: const EdgeInsets.symmetric(horizontal: DimensHelper.dimens_8,vertical: DimensHelper.dimens_4),
+                    child: Text(AppString.viewChat,
+                      style: AppTextStyles().nunitoSansTextStyle(
+                          fontSize: FontHelper.size_18,
+                          fontWeight: FontWeight.bold,
+                          color: ColorHelper.whiteColor),
+                    ),
+                  ),
+                ),
+
+              ],
             ),
 
+            // const Divider(),
           ],
         ),
-
-      ],
-    );
+            ),
+      );
   }
 
 }
@@ -165,98 +203,3 @@ _buildEmptyChat() {
     ],
   );
 }
-
-
-// class ChatPage extends StatelessWidget {
-//   ChatPage({super.key});
-//
-//   TextEditingController describeController = TextEditingController();
-//
-//   final FocusNode describeFocusNode = FocusNode();
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: _buildMain(),
-//     );
-//   }
-//
-//   //-------main body-----
-//   _buildMain(){
-//     return ListView(
-//       children: [
-//         vGap(2.0.h),
-//         ListView.separated(
-//           itemCount: 8,
-//           shrinkWrap: true,
-//           physics: const NeverScrollableScrollPhysics(),
-//           separatorBuilder: (BuildContext context, int index) => vGap(DimensHelper.dimens_12),
-//           itemBuilder: (BuildContext context, int index) {
-//             return _buildChatCards(context);
-//           },
-//         ),
-//         vGap(4.0.h),
-//       ],
-//     ).paddingSymmetric(horizontal:DimensHelper.dimens_30);
-//   }
-//
-//   //----chat list cards--------
-//   _buildChatCards(BuildContext context){
-//     return Column(
-//       children: [
-//         ListTile(
-//           onTap: ()  => context.pushNamed(RoutePath.clientChatPage),
-//           contentPadding: EdgeInsets.zero,
-//           dense: true,
-//           leading: CircleAvatar(
-//               backgroundColor: ColorHelper.goldColor,
-//               child: customAssetImage(imgName: AppImages.personIcon,
-//                   bgColor: ColorHelper.whiteColor,
-//                   height: DimensHelper.dimens_26)),
-//           title: Text('John K.', style: AppTextStyles().nunitoSansTextStyle(
-//               fontSize: FontHelper.size_18,
-//               fontWeight: FontWeight.w600,
-//               color: ColorHelper.greenColor)),
-//           subtitle: Text('Sea Breeze – Lagoon 42', style: AppTextStyles().nunitoSansTextStyle(
-//               fontSize: FontHelper.size_14,
-//               fontWeight: FontWeight.w400,
-//               color: ColorHelper.greyTitleText)),
-//           trailing: Text('4:02am', style: AppTextStyles().nunitoSansTextStyle(
-//               fontSize: FontHelper.size_12,
-//               fontWeight: FontWeight.w400,
-//               color: ColorHelper.greyTitleText)),
-//         ),
-//
-//         Row(
-//           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//           children: [
-//             Expanded(
-//               child: Text('Issue resolved. Thanks!', style: AppTextStyles().nunitoSansTextStyle(
-//                   fontSize: FontHelper.size_14,
-//                   fontWeight: FontWeight.w400,
-//                   color: ColorHelper.goldColor)),
-//             ),
-//             hGap(4.0.h),
-//             GestureDetector(
-//               onTap: () => context.pushNamed(RoutePath.clientChatPage),
-//               child: Container(decoration: BoxDecoration(
-//                 borderRadius: BorderRadius.circular(DimensHelper.dimens_8),
-//                 color: ColorHelper.primaryColor
-//               ),
-//               padding: const EdgeInsets.symmetric(horizontal: DimensHelper.dimens_8,vertical: DimensHelper.dimens_4),
-//               child: Text(AppString.viewChat,
-//                 style: AppTextStyles().nunitoSansTextStyle(
-//                     fontSize: FontHelper.size_18,
-//                     fontWeight: FontWeight.bold,
-//                     color: ColorHelper.whiteColor),
-//               ),
-//               ),
-//             ),
-//
-//           ],
-//         ),
-//
-//       ],
-//     );
-//   }
-// }

@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:meta/meta.dart';
  import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/main.dart';
 import 'package:technician/model/invoice_model/update_invoice_model.dart';
@@ -53,6 +52,7 @@ class UpdateInvoiceCubit extends Cubit<UpdateInvoiceState> {
 
     var params = json.encode({
       "type": invoiceId != null ? "updateInvoice" : "createInvoice",
+      "isFinal": invoiceId != null ? true : false,
       "chatRoomId": roomId,
       "invoiceId": invoiceId ?? "",
       "messageId": messageId ?? "",
@@ -70,7 +70,7 @@ class UpdateInvoiceCubit extends Cubit<UpdateInvoiceState> {
       "invoiceNotes": invoiceNoteController.text,
     });
 
-    print('paramsparams----->${params}');
+    print('paramsparams----->$params');
 
 
      emit(UpdateInvoiceWait());
@@ -93,7 +93,7 @@ class UpdateInvoiceCubit extends Cubit<UpdateInvoiceState> {
 
       toastMessage(val.message ?? "Invoice updated successfully");
       // });
-    } catch (e, t) {
+    } catch (e) {
       emit(UpdateInvoiceIssue());
       // Log or handle the error
       print('Error updating invoice: $e');

@@ -136,7 +136,7 @@ class _AvailablityScreenState extends State<AvailablityScreen> {
             "serviceCategories": selectedIds
           };
 
-          print("params------->${params}");
+          print("params------->$params");
 
           // call API
           context.read<AvailablityStatusCubit>().availablityStatus(params: params);

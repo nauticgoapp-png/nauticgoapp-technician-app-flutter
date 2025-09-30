@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
-import 'package:meta/meta.dart';
 import 'package:technician/model/ticket_model/status_model.dart';
 import 'package:technician/network_manager/client_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

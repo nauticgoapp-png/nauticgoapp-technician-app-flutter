@@ -3,11 +3,30 @@ import 'package:technician/main.dart';
 import 'package:technician/network_manager/auth_device_data.dart';
 import '../../utils/export_files.dart';
 
+class StrParam {
+  static String isLogin = 'isLogin';
+  static String name = 'user_name';
+  static String setNotificationPermission = 'setNotificationPermission';
+  static String token = 'token';
+  static String refreshToken = 'refresh_token';
+  static String userEmail = 'user_email';
+  static String userContact = 'user_contact';
+  static String userCountryCode = 'user_country_code';
+  static String appId = 'appId';
+  static String deviceId = 'device_id';
+  static String deviceType = 'device_type';
+  static String resetPasswordToken = 'reset_password_token';
+  static String appLocation = 'app_location';
+  static String clientId = 'client_id';
+  static String ticketId = 'ticket_id';
+}
+
 class StorageHelper {
   StorageHelper._();
+
   static final StorageHelper storageHelper = StorageHelper._();
 
-  factory StorageHelper (){
+  factory StorageHelper() {
     return storageHelper;
   }
 
@@ -18,105 +37,177 @@ class StorageHelper {
   }
 
   Future<void> clear({String? routeName}) async{
-    // try{
-    //   if(StorageHelper().getUserLogInType() == 'google'){
-    //     await GoogleSignIn().signOut();
-    //   }else if (StorageHelper().getUserLogInType() == 'Apple'){
-    //     await FirebaseAuth.instance.signOut();
-    //   }
-    // }catch (e){
-    //   printValue(tag: 'Error while signout && clear data:=====> ',e.toString());
-    // }
     _pref.clear();
     await UserAuthenticationApis().getId();
     navigatorKey.currentContext?.goNamed(RoutePath.loginScreen);
-    // navigatorContext?.pushNamed(RoutePath.loginScreen);
-    // Navigator.pushNamedAndRemoveUntil(navigatorKey.currentContext!, routeName??RouteName.logIn, (route) => false);
     debugPrint("LOGOUT ISSUE: clearing local pref");
   }
 
+   void setLocation(String key, String value) {
+    _pref.setString(key, value);
+  }
 
+  String getLocation(String key) {
+    return _pref.getString(key) ?? '0.0';
+  }
+  void setIsLogin({bool value = true}) {
+    _pref.setBool(StrParam.isLogin, value);
+  }
 
-  void setIsLogin({value}){_pref.setBool("isLogin", value ?? true);}
-  bool getIsLogin(){return _pref.getBool('isLogin')??false;}
+  bool getIsLogin() {
+    return _pref.getBool(StrParam.isLogin) ?? false;
+  }
 
+  void setNotificationPermission({bool value = true}) {
+    _pref.setBool(StrParam.setNotificationPermission, value);
+  }
 
-  void setNotificationPermission({value}){_pref.setBool("setNotificationPermission", value ?? true);}
-  bool getNotificationPermission(){return _pref.getBool('setNotificationPermission')??false;}
+  bool getNotificationPermission() {
+    return _pref.getBool(StrParam.setNotificationPermission) ?? false;
+  }
 
+  void setUserBearerToken(String value) {
+    _pref.setString(StrParam.token, value);
+  }
 
-  void setUserBearerToken(value){_pref.setString("token", value ?? '');}
-  String getUserBearerToken(){return _pref.getString('token')?? '';}
+  String getUserBearerToken() {
+    return _pref.getString(StrParam.token) ?? '';
+  }
 
-  void setUserRefreshToken(value){_pref.setString("refresh_token", value ?? '');}
-  String getUserRefreshToken(){return _pref.getString('refresh_token')?? '';}
+  void setUserRefreshToken(String value) {
+    _pref.setString(StrParam.refreshToken, value);
+  }
 
+  String getUserRefreshToken() {
+    return _pref.getString(StrParam.refreshToken) ?? '';
+  }
 
-  void setUserId(value){_pref.setString("uid", value ?? '');}
-  String getUserId(){return _pref.getString('uid')?? '';}
+  void setUserId(String value) {
+    _pref.setString("uid", value);
+  }
 
+  String getUserId() {
+    return _pref.getString("uid") ?? '';
+  }
 
-  void setUserName(value){_pref.setString("user_name", value ?? '');}
-  String getUserName(){return _pref.getString('user_name')?? '';}
+  void setUserEmail(String value) {
+    _pref.setString(StrParam.userEmail, value);
+  }
 
+  String getUserEmail() {
+    return _pref.getString(StrParam.userEmail) ?? '';
+  }
 
-  void setUserContact(value){_pref.setString("user_contact", value ?? '');}
-  String getUserContact(){return _pref.getString('user_contact')?? '';}
+  void setUserName(String value) {
+    _pref.setString(StrParam.name, value);
+  }
 
+  String getUserName() {
+    return _pref.getString(StrParam.name) ?? '';
+  }
 
+  void setUserContact(String value) {
+    _pref.setString(StrParam.userContact, value);
+  }
 
-  void setCountyCode(value){_pref.setString("user_country_code", value ?? '');}
-  String getCountryCode(){return _pref.getString('user_country_code')?? '';}
+  String getUserContact() {
+    return _pref.getString(StrParam.userContact) ?? '';
+  }
 
+  void setCountryCode(String value) {
+    _pref.setString(StrParam.userCountryCode, value);
+  }
 
-  void setAppVersionId(value){_pref.setString("appId", value ?? '');}
-  String getAppVersionId(){return _pref.getString('ApId')?? '';}
+  String getCountryCode() {
+    return _pref.getString(StrParam.userCountryCode) ?? '';
+  }
 
+  void setAppVersionId(String value) {
+    _pref.setString(StrParam.appId, value);
+  }
 
-  void setDeviceId(value){_pref.setString("device_id", value ?? '');}
-  String getDeviceId(){return _pref.getString('device_id')?? '';}
+  String getAppVersionId() {
+    return _pref.getString(StrParam.appId) ?? '';
+  }
 
+  void setDeviceId(String value) {
+    _pref.setString(StrParam.deviceId, value);
+  }
 
+  String getDeviceId() {
+    return _pref.getString(StrParam.deviceId) ?? '';
+  }
 
-  void setDeviceType(value){_pref.setString("device_type", value ?? '');}
-  String getDeviceType(){return _pref.getString('device_type')?? '';}
+  void setDeviceType(String value) {
+    _pref.setString(StrParam.deviceType, value);
+  }
 
+  String getDeviceType() {
+    return _pref.getString(StrParam.deviceType) ?? '';
+  }
 
-  void setResetPasswordToken(value){_pref.setString("reset_password_token", value ?? '');}
-  String getResetPasswordToken(){return _pref.getString('reset_password_token')?? '';}
+  void setResetPasswordToken(String value) {
+    _pref.setString(StrParam.resetPasswordToken, value);
+  }
 
+  String getResetPasswordToken() {
+    return _pref.getString(StrParam.resetPasswordToken) ?? '';
+  }
 
+  void setAddress(String value) {
+    _pref.setString(StrParam.appLocation, value);
+  }
 
+  String getAddress() {
+    return _pref.getString(StrParam.appLocation) ?? '';
+  }
 
-  void setAddress(value){_pref.setString("app_location", value ?? '');}
-  String getAddress(){return _pref.getString('app_location')?? '';}
+  void setLat(String value) {
+    setLocation('lat', value);
+  }
 
+  String getLat() {
+    return getLocation('lat');
+  }
 
+  void setLong(String value) {
+    setLocation('lng', value);
+  }
 
+  String getLong() {
+    return getLocation('lng');
+  }
 
-  void setLat(value){_pref.setString("lat", value ?? '0.0');}
-  String getLat(){return _pref.getString('lat')?? '0.0';}
+  // Client location
+  void setClientLat(String value) {
+    setLocation('lat', value);
+  }
 
-  void setLong(value){_pref.setString("lng", value ?? '0.0');}
-  String getLong(){return _pref.getString('lng')?? '0.0';}
+  String getClientLat() {
+    return getLocation('lat');
+  }
 
-// --------- client location-----
+  void setClientLong(String value) {
+    setLocation('lng', value);
+  }
 
-  void setClientLat(value){_pref.setString("lat", value ?? '0.0');}
-  String getClientLat(){return _pref.getString('lat')?? '0.0';}
+  String getClientLong() {
+    return getLocation('lng');
+  }
 
-  void setClientLong(value){_pref.setString("lng", value ?? '0.0');}
-  String getClientLong(){return _pref.getString('lng')?? '0.0';}
+  void setClientId(String value) {
+    _pref.setString(StrParam.clientId, value);
+  }
 
+  String getClientId() {
+    return _pref.getString(StrParam.clientId) ?? '';
+  }
 
-  void setClientId(value){_pref.setString("client_id", value ?? '');}
-  String getClientId(){return _pref.getString('client_id')?? '';}
+  void setTicketId(String value) {
+    _pref.setString(StrParam.ticketId, value);
+  }
 
-
-  void setTicketId(value){_pref.setString("ticket_id", value ?? '');}
-  String getTicketId(){return _pref.getString('ticket_id')?? '';}
-
-
-
-
+  String getTicketId() {
+    return _pref.getString(StrParam.ticketId) ?? '';
+  }
 }

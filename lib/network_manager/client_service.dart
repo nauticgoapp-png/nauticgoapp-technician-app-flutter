@@ -5,7 +5,6 @@ import 'package:technician/model/chat_model/user_chat_room_model.dart';
 import 'package:technician/model/home_model/assign_job_model.dart';
 import 'package:technician/model/home_model/assign_sos_model.dart';
 import 'package:technician/model/home_model/metrix_model.dart';
-import 'package:technician/model/invoice_model/invoice_detail_model.dart';
 import 'package:technician/model/invoice_model/invoice_listing_model.dart';
 import 'package:technician/model/invoice_model/payment_status_model.dart';
 import 'package:technician/model/invoice_model/summary.dart';

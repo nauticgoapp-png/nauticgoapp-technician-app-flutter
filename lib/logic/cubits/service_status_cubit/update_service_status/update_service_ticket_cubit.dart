@@ -12,13 +12,11 @@ import 'package:technician/config/helper/string_helper.dart';
 import 'package:technician/config/themes/ColorHelper.dart';
 import 'package:technician/model/dynamic_error_model.dart';
 import 'package:technician/network_manager/api_constant.dart';
-import 'package:technician/route/route_paths.dart';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:technician/utils/check_internet_wrapper.dart';
 import 'package:technician/utils/file_permission.dart';
-import 'package:technician/utils/print_value.dart';
 import 'package:technician/utils/toast_message.dart';
 
 part 'update_service_ticket_state.dart';
@@ -97,6 +95,7 @@ class UploadStatusCubit extends Cubit<UploadStatusState> {
         if (response.statusCode == 200 || response.statusCode == 201) {
           emit(CreateTicketLoaded(responseData: responseBody));
           context.pop(true);
+          // context.goNamed(RoutePath.ticketPage);
           toastMessage(messageJson.message ?? '');
         } else {
           toastMessage(
@@ -119,68 +118,6 @@ class UploadStatusCubit extends Cubit<UploadStatusState> {
 
   }
 
-  // updateServiceStatus ({required BuildContext context, currentStatus, String? eta, diagnosisNotes, sId}) async {
-  //   if (!await isNetworkAvailable()) {
-  //     toastMessage(AppString.connectYourInternet);
-  //   }
-  //   else {
-  //     emit(CreateTicketLoading());
-  //     var url = Uri.parse('${ApiConstant.updateStatusEndpoint}/$sId/update-service');
-  //
-  //     var request = http.MultipartRequest('PUT', url)
-  //       ..headers['Authorization'] = 'Bearer ${StorageHelper().getUserBearerToken()}';
-  //     // Form Fields
-  //     request.fields['status'] = currentStatus?? '';
-  //     request.fields['eta'] = eta ?? '';
-  //     request.fields['diagnosisNote'] = diagnosisNotes;
-  //     for (var file in beforeAttachment) {
-  //       if (await file.exists()) {
-  //         request.files.add(await http.MultipartFile.fromPath(
-  //           'uploadBeforeAttachment',
-  //           file.path,
-  //           filename: basename(file.path),
-  //         ));
-  //       }
-  //     }
-  //     for (var file in fileAttachment) {
-  //       if (await file.exists()) {
-  //         request.files.add(await http.MultipartFile.fromPath(
-  //           'uploadAfterAttachment',
-  //           file.path,
-  //           filename: basename(file.path),
-  //         ));
-  //       }
-  //     }
-  //
-  //
-  //     try {
-  //       final response = await request.send();
-  //       final responseBody = await response.stream.bytesToString();
-  //       printValue(responseBody, tag: responseBody.toString());
-  //       final message = jsonDecode(responseBody);
-  //       final messageJson = ErrorRegisterDocModel.fromJson(message);
-  //       if (response.statusCode == 200 || response.statusCode == 201) {
-  //         if(currentStatus.toString().toLowerCase() == 'completed'){
-  //         //   context.pop();
-  //         //   toastMessage(messageJson.message ?? '');
-  //         }
-  //         context.pop(true);
-  //         toastMessage(messageJson.message ?? '');
-  //       }else{
-  //         toastMessage(messageJson.message??'',color: ColorHelper.unusedColor,position:  DelightSnackbarPosition.top);
-  //       }
-  //       emit(CreateTicketLoaded(responseData: responseBody));
-  //     } catch (e) {
-  //       final exceptionModel = ErrorRegisterDocModel(message: "Something went wrong.");
-  //       // toastMessage(exceptionModel.message!);
-  //       toastMessage(exceptionModel.message??'',color: ColorHelper.unusedColor,position:  DelightSnackbarPosition.top);
-  //       emit(CreateTicketError(exceptionModel));
-  //     }
-  //   }
-  // }
-
-
-  //----------- remove item --------
 
   removeFileByIndex(String fileValue, int index) {
     if (fileValue == "beforeFiles") {

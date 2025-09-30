@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/dashboard_cubit.dart';
 import 'package:technician/services/location_service/location_cubit.dart';
@@ -71,7 +72,9 @@ AppBar buildHomeAppBar({required BuildContext context,
 //------comman app bar widget------
 
 commonAppBar({required BuildContext context, body, bottomNavigationBar, title, subTitle, leadIcon, index}){
-  return Scaffold(
+
+
+  return  Scaffold(
       backgroundColor: ColorHelper.whiteColor,
       appBar: AppBar(
         backgroundColor: ColorHelper.goldColor,
@@ -179,6 +182,7 @@ commonAppBar({required BuildContext context, body, bottomNavigationBar, title, s
 
 //--------------------
 
+
 Widget buildCurvedCardContent({availablityValue}) {
   return Container(
     width: double.infinity,
@@ -211,7 +215,7 @@ Widget buildCurvedCardContent({availablityValue}) {
             return Transform.scale(
               scale: 0.8,
               child: CupertinoSwitch(
-                activeColor: ColorHelper.activeStatusColor,
+                activeTrackColor: ColorHelper.activeStatusColor,
                 value: isSwitchOn,
                 onChanged: (value) async {
                   context.read<DashboardCubit>().toggleSwitch(value);

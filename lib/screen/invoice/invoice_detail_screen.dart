@@ -1,6 +1,5 @@
 import 'package:technician/logic/cubits/dashboard_cubit/invoice_cubit/details/invoice_detail_cubit.dart';
 import 'package:technician/utils/export_files.dart';
-import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
 import '../../model/invoice_model/summary.dart';
 import '../ticket/new_invoice/invoice_summery_card_widget.dart';
 
@@ -134,12 +133,12 @@ class InvoiceViewDetail extends StatelessWidget {
             labelText2: "Parts",
             labelText3: "Travel",
             labelText4: "VAT (${data.invoiceDetails?.fees?.vat ?? 0}%)",
-            vessel: "\$${data.invoiceDetails?.labourDetails?.total ?? 0}",
+            vessel: "€ ${data.invoiceDetails?.labourDetails?.total ?? 0}",
             id: data.invoice?.invoiceNumber ?? "-",
-            issueCategory: "\$${data.invoiceDetails?.parts?.cost ?? 0}",
+            issueCategory: "€ ${data.invoiceDetails?.parts?.cost ?? 0}",
             client: data.invoiceDetails?.parts?.names ?? "-",
-            location: "\$${data.invoiceDetails?.fees?.travel ?? 0}",
-            amount: "\$${(data.invoiceDetails?.totals?.grandTotal ?? 0).toStringAsFixed(2)}",
+            location: "€ ${data.invoiceDetails?.fees?.travel ?? 0}",
+            amount: "€ ${(data.invoiceDetails?.totals?.grandTotal ?? 0).toStringAsFixed(2)}",
             onEdit: () => print("Edit tapped"),
             onDelete: () => print("Delete tapped"),
           ),

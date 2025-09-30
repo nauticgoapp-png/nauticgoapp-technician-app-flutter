@@ -27,6 +27,16 @@ class DashboardCubit extends Cubit<DashboardState> {
   }
 
 
+  // -- get api here
+
+  fetchProfileAvailablity(){
+     ClientRequest.availableProfileModule().then((response){
+       final available = (response.data?.availability) ?? false;
+      emit(DashboardIndexChanged(0, isSwitchOn: available));
+     }).onError((err, stackTrace){});
+
+  }
+
 
   availablityStatus({required BuildContext context, paramsObject}) async {
     if(!await isNetworkAvailable()){

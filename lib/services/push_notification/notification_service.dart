@@ -6,57 +6,69 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:technician/config/helper/storage_helper.dart';
 
 class PushNotification {
+  final _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  final _androidChannel = const AndroidNotificationChannel(
+    'nauticGo_partner',
+    'nauticGo_partner Notifications',
+    importance: Importance.max,
+  );
+
   Future<bool> requestPermission() async {
-    // NotificationSettings settings = await messaging.requestPermission();
-    NotificationSettings settings = await FirebaseMessaging.instance.requestPermission();
+    NotificationSettings settings = await FirebaseMessaging.instance.requestPermission(
+      alert: true,
+      announcement: false,
+      badge: true,
+      carPlay: false,
+      criticalAlert: false,
+      provisional: false,
+      sound: true,
+    );
+
     if (settings.authorizationStatus == AuthorizationStatus.authorized ||
         settings.authorizationStatus == AuthorizationStatus.provisional) {
-      // debugPrint('Notification permission granted.');
       StorageHelper().setNotificationPermission(value: true);
       return true;
     } else {
-      // debugPrint('Notification permission denied. Opening app settings...');
       StorageHelper().setNotificationPermission(value: false);
       return false;
     }
   }
 
-  final _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-  final _androidChannel = const AndroidNotificationChannel(
-    'nauticGo_partner', // id
-    'nauticGo_partner Notifications', // title
-    importance: Importance.max,
-  );
-
   Future<String> getDeviceToken() async {
-    try{
-      String fcmToken = "not have token";
-      if (Platform.isIOS) {
+    try {
+      String? fcmToken;
+
+       await requestPermission();
+
+       if (Platform.isIOS) {
         String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
-        if (apnsToken != null) {
-          fcmToken = await FirebaseMessaging.instance.getToken()??"";
-        } else {
-          await Future<void>.delayed(const Duration(seconds: 1));
+
+         if (apnsToken == null) {
+          await Future.delayed(const Duration(seconds: 3));
           apnsToken = await FirebaseMessaging.instance.getAPNSToken();
-          if (apnsToken != null) {
-            fcmToken = await FirebaseMessaging.instance.getToken()??"";
-          }
+        }
+
+         if (apnsToken != null) {
+          fcmToken = await FirebaseMessaging.instance.getToken();
         }
       } else {
-        fcmToken = await FirebaseMessaging.instance.getToken()??"";
+         fcmToken = await FirebaseMessaging.instance.getToken();
       }
-      print('FCM TOKEN IS:==============> ${fcmToken}');
-      return fcmToken;
-    }catch (e){
+
+      // print('FCM TOKEN IS:==============> ${fcmToken ?? "not have token"}');
+      return fcmToken ?? "not have token";
+    } catch (e) {
       return "not have token";
     }
   }
 
-  notificationHandler() {
-    _flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>()
-        ?.createNotificationChannel(_androidChannel);
+  void notificationHandler() {
+    if (Platform.isAndroid) {
+      _flutterLocalNotificationsPlugin
+          .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>()
+          ?.createNotificationChannel(_androidChannel);
+    }
   }
 
   Future<void> init(BuildContext context) async {
@@ -64,103 +76,102 @@ class PushNotification {
     if (context.mounted) await _initLocalNotifications(context);
   }
 
-  _initFcm(BuildContext context) {
-    FirebaseMessaging.instance.getInitialMessage().then((message) {
-
-      final data = message?.data;
-      final notification = message?.notification;
-      // print("TAP: title ========> ${notification?.title}, body ========> ${notification?.body}, data ==========> $data");
-
+  void _initFcm(BuildContext context) {
+     FirebaseMessaging.instance.getInitialMessage().then((message) {
       if (message != null && context.mounted) {
-        // _onTapNotification(context, message.data);
+        _handleNotificationTap(context, message.data);
       }
     });
-    FirebaseMessaging.onMessageOpenedApp.listen((event) {
-      // if (context.mounted) _onTapNotification(context, event.data);
+
+     FirebaseMessaging.onMessageOpenedApp.listen((event) {
+       if (context.mounted) {
+        _handleNotificationTap(context, event.data);
+      }
     });
-    if (Platform.isAndroid) {
-      FirebaseMessaging.onMessage.listen((event) {
-        // print('🔔 Foreground message received title:=======> ${event.notification?.title}');
-        // print('🔔 Foreground message received body:=======> ${event.notification?.body}');
-        showLocalNotification(event);
-      });
-    }
+
+     FirebaseMessaging.onMessage.listen((event) {
+      // print('Foreground message received:----->  ${event.notification?.title}');
+      showLocalNotification(event);
+    });
   }
 
   Future<void> _initLocalNotifications(BuildContext context) async {
-    _flutterLocalNotificationsPlugin.initialize(
-      const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-          iOS: DarwinInitializationSettings(
-            requestAlertPermission: false,
-            requestBadgePermission: false,
-            requestSoundPermission: false,
-          )),
+    const AndroidInitializationSettings androidSettings =
+    AndroidInitializationSettings('@mipmap/ic_launcher');
+
+    const DarwinInitializationSettings iosSettings = DarwinInitializationSettings(
+      requestAlertPermission: true,
+      requestBadgePermission: true,
+      requestSoundPermission: true,
+      defaultPresentAlert: true,
+      defaultPresentBadge: true,
+      defaultPresentSound: true,
+    );
+
+    const InitializationSettings initSettings = InitializationSettings(
+      android: androidSettings,
+      iOS: iosSettings,
+    );
+
+    await _flutterLocalNotificationsPlugin.initialize(
+      initSettings,
       onDidReceiveNotificationResponse: (response) {
-        if (response.payload != null) {
-          // _onTapNotification(context, jsonDecode(response.payload!));
+        if (response.payload != null && context.mounted) {
+          try {
+            final data = jsonDecode(response.payload!);
+            _handleNotificationTap(context, data);
+          } catch (e) {
+            // print('Error parsing notification payload:------>  $e');
+          }
         }
       },
     );
   }
 
-  void showLocalNotification(RemoteMessage event) async{
+  void showLocalNotification(RemoteMessage event) async {
     final notification = event.notification;
     final data = event.data;
     final title = notification?.title;
     final body = notification?.body;
 
     if (title != null && body != null) {
-      _flutterLocalNotificationsPlugin.show(
-          DateTime.now().microsecondsSinceEpoch ~/ 1000000,
-          title,
-          body,
-          NotificationDetails(
-              android: AndroidNotificationDetails(
-                _androidChannel.id,
-                _androidChannel.name,
-                importance: Importance.max,
-                priority: Priority.high,
-              )
-          ),
-          payload: jsonEncode(data));
+      NotificationDetails notificationDetails;
 
+      if (Platform.isAndroid) {
+        notificationDetails = NotificationDetails(
+          android: AndroidNotificationDetails(
+            _androidChannel.id,
+            _androidChannel.name,
+            importance: Importance.max,
+            priority: Priority.high,
+            icon: '@mipmap/ic_launcher',
+          ),
+        );
+      } else {
+        notificationDetails = const NotificationDetails(
+          iOS: DarwinNotificationDetails(
+            presentAlert: true,
+            presentBadge: true,
+            presentSound: true,
+          ),
+        );
+      }
+
+      await _flutterLocalNotificationsPlugin.show(
+        DateTime.now().microsecondsSinceEpoch ~/ 1000000,
+        title,
+        body,
+        notificationDetails,
+        payload: jsonEncode(data),
+      );
     }
   }
 
-//
-//   static void _onTapNotification (BuildContext context, Map<String, dynamic> data){
-//     // printValue(tag: "This is notification Data:", data.toString());
-//     // printValue(tag: "This is notification Data title:", data["title"].toString());
-//     // printValue(tag: "This is notification Data type:", data["type"].toString());
-//     var id = data['id'].toString()??"";
-//     switch (data['type']) {
-//       case "challenge":
-//         Navigator.pushNamed(
-//           context,
-//           RouteName.challengeDetail,
-//           arguments: {"id": id},
-//         );
-//         // String messageNotification = data['messageNotification'];
-//         // Map<String, dynamic> notificationJson = jsonDecode(messageNotification);
-//         // UserRequestDataModal? bookingModel = UserRequestDataModal.fromJson(notificationJson);
-//         // printValue(tag: "bookingModel++id:",bookingModel.sId);
-//         // print("notificationJson========>${notificationJson}");
-//         break;
-//       case "reward":
-//         Navigator.pushNamed(
-//             navigatorKey.currentContext!,
-//             RouteName.bottomBarTabs,
-//             arguments: {"id": id});
-//         break;
-//
-//       default:
-//         Navigator.pushNamedAndRemoveUntil(context, RouteName.bottomBarTabs, (route) => false);
-//     }
-//
-//     if(data['type'] == "3") {
-//       // print('on Tap cancel or reject notification');
-//     }
-//   }
+  void _handleNotificationTap(BuildContext context, Map<String, dynamic> data) {
+    // Implement your navigation logic here
+    print('Notification tapped with data:========> $data');
+    // Example: Navigator.pushNamed(context, '/notification-screen', arguments: data);
+  }
 }
+
 

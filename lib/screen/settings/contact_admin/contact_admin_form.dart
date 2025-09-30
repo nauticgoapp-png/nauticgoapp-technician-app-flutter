@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' show basename;
 import 'package:technician/logic/cubits/contact_suppor_cubit/contact_admin_cubit.dart';
-import 'package:technician/logic/cubits/contact_support_cubit/contact_support_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/widget/text_fiels.dart';
 import '../../../common /showPermission_dialog.dart';

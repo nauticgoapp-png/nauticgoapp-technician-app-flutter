@@ -1,4 +1,3 @@
-import 'package:technician/model/invoice_model/update_invoice_model.dart';
 import 'package:technician/screen/ticket/new_invoice/invoice_summery_card_widget.dart';
 import 'package:technician/utils/export_files.dart';
 
@@ -98,7 +97,7 @@ class InvoiceSummeryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(60),
+        preferredSize: const Size.fromHeight(60),
         child: buildAppBar(
           context: context,
           title: AppString.invoiceSummary,

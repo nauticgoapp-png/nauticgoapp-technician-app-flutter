@@ -17,7 +17,7 @@ class AvailabilityModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -46,7 +46,7 @@ class Data {
     if (json['serviceCategories'] != null) {
       serviceCategories = <ServiceCategories>[];
       json['serviceCategories'].forEach((v) {
-        serviceCategories!.add(new ServiceCategories.fromJson(v));
+        serviceCategories!.add(ServiceCategories.fromJson(v));
       });
     }
   }

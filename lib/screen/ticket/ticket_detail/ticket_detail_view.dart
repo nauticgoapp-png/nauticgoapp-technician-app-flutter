@@ -1,5 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/logic/cubits/ticket_cubit/ticket_details/ticket_detail_cubit.dart';
+import 'package:technician/widget/single_image.dart';
  import 'package:technician/services/location_service/location_cubit.dart';
 import 'package:technician/services/location_service/location_cubit_state.dart';
 import 'package:technician/utils/export_files.dart';
@@ -117,14 +119,36 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
                     icon: AppImages.personIcon,
                     h: 26.0,
                     text: "Name", subText: state.dataResponse?.data?.clientInfo?.fullName ?? ''),
-                comTile(
-                    icon: AppImages.emailFileIcon,
-                    h: 22.0,
-                    text: 'Email Address', subText: state.dataResponse?.data?.clientInfo?.email ?? ''),
-                comTile(
-                    icon: AppImages.phoneIcon,
-                    h: 26.0,
-                    text: 'Contact Number', subText: state.dataResponse?.data?.clientInfo?.phoneNumber ?? '')
+                // comTile(
+                //     icon: AppImages.emailFileIcon,
+                //     h: 22.0,
+                //     text: 'Email Address', subText: state.dataResponse?.data?.clientInfo?.email ?? ''),
+                // comTile(
+                //     icon: AppImages.phoneIcon,
+                //     h: 26.0,
+                //     text: 'Contact Number', subText: state.dataResponse?.data?.clientInfo?.phoneNumber ?? '')
+
+                commonIconButton(
+                    onPressed: () {
+                      context.pushNamed(RoutePath.clientChatScreen, queryParameters: {
+                        'ticketIssue':state.dataResponse?.data?.clientInfo?.fullName??'',
+                        'roomId': state.dataResponse?.data?.clientRoomId??'',
+                        'ticketId': state.dataResponse?.data?.ticketId??'',
+                        'userId': state.dataResponse?.data?.clientInfo?.clientId??'',
+                        'technicianId': StorageHelper().getUserId()??'',
+                        'adminId': ''
+                      });
+                    },
+                    icon: CupertinoIcons.chat_bubble_text,
+                    isBorder: "1",
+                    iconColor: ColorHelper.primaryColor,
+                    buttonWidget: Text(
+                      'chat with client',
+                      style: AppTextStyles()
+                          .nunitoSansTextStyle(fontSize: FontHelper.size_14, fontWeight: FontWeight.w700, color: ColorHelper.primaryColor),
+                    )),
+
+
               ],
             ),
           );
@@ -189,14 +213,23 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
                 itemCount: state.dataResponse?.data?.reportDetails?.attachments?.length ?? 0,
                 separatorBuilder: (_, __) => SizedBox(width: 4.0.w),
                 itemBuilder: (context, index) =>
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(DimensHelper.dimens_10),
-                      child: customNetworkImage(
-                          width: 20.0.w,
-                          fit: BoxFit.cover,
-                          imgUrl: state.dataResponse?.data?.reportDetails?.attachments?[index].url ?? '',
-                          loadingWidget: imageLoadingEffect(decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10.0)),
-                          )
+                    GestureDetector(
+                      onTap: () =>
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ImagePreviewScreen(imageUrl:  state.dataResponse?.data?.reportDetails?.attachments?[index].url ?? ''),
+                            ),
+                          ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(DimensHelper.dimens_10),
+                        child: customNetworkImage(
+                            width: 20.0.w,
+                            fit: BoxFit.cover,
+                            imgUrl: state.dataResponse?.data?.reportDetails?.attachments?[index].url ?? '',
+                            loadingWidget: imageLoadingEffect(decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10.0)),
+                            )
+                        ),
                       ),
                     ));
           }
@@ -292,7 +325,10 @@ class _TicketViewDetailState extends State<TicketViewDetail> {
                 bgColor: ColorHelper.whiteColor,
                 borderColor: ColorHelper.goldColor,
                 borderWidth: 1.0,
-                onPress: () => context.pushNamed(RoutePath.serviceStatusScreen, queryParameters: {'ticketId': widget.ticketId}),
+                onPress: () => context.pushNamed(RoutePath.serviceStatusScreen, queryParameters: {'ticketId': widget.ticketId}).then((result){
+                  context.read<TicketDetailCubit>().ticketDetailCaller(ticketId: widget.ticketId ?? '');
+                }),
+
                 child: Text(AppString.serviceStatus,
                   style: AppTextStyles().nunitoSansTextStyle(
                       fontSize: FontHelper.size_18,

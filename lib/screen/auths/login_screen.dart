@@ -123,7 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
       child: BlocBuilder<LoginCubit, LoginState>(
         builder: (context, state) {
           if (state is LoginLoaded) {
-            // toastMessage(state.resData.message??'');
+             // toastMessage(state.resData.message??'');
             // context.go(RoutePath.homePage);
           }
           return CommonButton(
@@ -133,7 +133,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 if (formKey.currentState!.validate()) {
                   context.read<LoginCubit>().loginApi(context: context,
                       email: emailController.text,
-                      pass: passwordController.text
+                      password: passwordController.text,
                   );
                 }else{}
               },

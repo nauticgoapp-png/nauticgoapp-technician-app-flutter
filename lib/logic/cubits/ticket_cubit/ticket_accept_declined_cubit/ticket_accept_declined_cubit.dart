@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
-import 'package:meta/meta.dart';
 import 'package:technician/config/helper/string_helper.dart';
 import 'package:technician/network_manager/client_service.dart';
 import 'package:technician/route/route_paths.dart';

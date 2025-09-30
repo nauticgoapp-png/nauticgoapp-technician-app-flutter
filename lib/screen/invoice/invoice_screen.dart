@@ -139,8 +139,8 @@ class _InvoicePageState extends State<InvoicePage> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  titleWidget(text: "Amount (\$)"),
-                  subTitleWidget(subText: "\$${invoice.finalAmount ?? '0.00'}"),
+                  titleWidget(text: "Amount (€)"),
+                  subTitleWidget(subText: "€${invoice.finalAmount ?? '0.00'}"),
                 ],
               ),
               Container(width: 2, color: ColorHelper.textFieldFillColor, height: DimensHelper.dimens_40),

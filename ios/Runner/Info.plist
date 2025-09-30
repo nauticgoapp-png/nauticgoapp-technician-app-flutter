@@ -36,14 +36,21 @@
 	<string>We use your location to provide accurate weather details based on your current area. Location access is required for this feature to work properly.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>We use your location to provide accurate weather details based on your current area. Location access is required for this feature to work properly.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>We need your location to keep sharing your boat or yacht position with the technician, even if the app is in the background.</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>We need your location to help technicians navigate to your boat or yacht, even when the app is not active.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>We’d like to access your photo library so you can choose a profile picture to personalize your account.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+     <key>NSUserNotificationUsageDescription</key>
+    <string>We need permission to send you notifications</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
 		<string>remote-notification</string>
+		<string>location</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>

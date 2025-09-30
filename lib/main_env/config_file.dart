@@ -12,7 +12,7 @@ abstract class AppEnvironment {
     switch (env){
 
       case Environment.prod:
-        baseUrl = 'https://nauticgo-api.alcax.com';
+         baseUrl = 'https://nauticgo-api.alcax.com';
         break;
 
       case Environment.dev:

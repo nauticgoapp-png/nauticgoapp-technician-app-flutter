@@ -1,8 +1,5 @@
-import 'package:bloc/bloc.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:meta/meta.dart';
 import 'package:technician/model/temp_model_and_list.dart';
 
 import "package:technician/utils/export_files.dart";

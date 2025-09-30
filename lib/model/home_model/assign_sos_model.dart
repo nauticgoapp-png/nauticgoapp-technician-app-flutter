@@ -17,15 +17,15 @@ class AssignedSosList {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['statusCode'] = this.statusCode;
-    data['codeMessage'] = this.codeMessage;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['codeMessage'] = codeMessage;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -43,21 +43,21 @@ class Data {
     if (json['sosList'] != null) {
       sosList = <SosList>[];
       json['sosList'].forEach((v) {
-        sosList!.add(new SosList.fromJson(v));
+        sosList!.add(SosList.fromJson(v));
       });
     }
     pagination = json['pagination'] != null
-        ? new Pagination.fromJson(json['pagination'])
+        ? Pagination.fromJson(json['pagination'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.sosList != null) {
-      data['sosList'] = this.sosList!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (sosList != null) {
+      data['sosList'] = sosList!.map((v) => v.toJson()).toList();
     }
-    if (this.pagination != null) {
-      data['pagination'] = this.pagination!.toJson();
+    if (pagination != null) {
+      data['pagination'] = pagination!.toJson();
     }
     return data;
   }
@@ -89,35 +89,35 @@ class SosList {
     description = json['description'];
     severity = json['severity'];
     client =
-    json['client'] != null ? new Client.fromJson(json['client']) : null;
+    json['client'] != null ? Client.fromJson(json['client']) : null;
     location = json['location'] != null
-        ? new Location.fromJson(json['location'])
+        ? Location.fromJson(json['location'])
         : null;
     assignment = json['assignment'] != null
-        ? new Assignment.fromJson(json['assignment'])
+        ? Assignment.fromJson(json['assignment'])
         : null;
     timestamps = json['timestamps'] != null
-        ? new Timestamps.fromJson(json['timestamps'])
+        ? Timestamps.fromJson(json['timestamps'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['sosId'] = this.sosId;
-    data['status'] = this.status;
-    data['description'] = this.description;
-    data['severity'] = this.severity;
-    if (this.client != null) {
-      data['client'] = this.client!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['sosId'] = sosId;
+    data['status'] = status;
+    data['description'] = description;
+    data['severity'] = severity;
+    if (client != null) {
+      data['client'] = client!.toJson();
     }
-    if (this.location != null) {
-      data['location'] = this.location!.toJson();
+    if (location != null) {
+      data['location'] = location!.toJson();
     }
-    if (this.assignment != null) {
-      data['assignment'] = this.assignment!.toJson();
+    if (assignment != null) {
+      data['assignment'] = assignment!.toJson();
     }
-    if (this.timestamps != null) {
-      data['timestamps'] = this.timestamps!.toJson();
+    if (timestamps != null) {
+      data['timestamps'] = timestamps!.toJson();
     }
     return data;
   }
@@ -137,10 +137,10 @@ class Client {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    data['phone'] = this.phone;
-    data['email'] = this.email;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['name'] = name;
+    data['phone'] = phone;
+    data['email'] = email;
     return data;
   }
 }
@@ -161,18 +161,18 @@ class Location {
     country = json['country'];
     address = json['address'];
     coordinates = json['coordinates'] != null
-        ? new Coordinates.fromJson(json['coordinates'])
+        ? Coordinates.fromJson(json['coordinates'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['city'] = this.city;
-    data['state'] = this.state;
-    data['country'] = this.country;
-    data['address'] = this.address;
-    if (this.coordinates != null) {
-      data['coordinates'] = this.coordinates!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['city'] = city;
+    data['state'] = state;
+    data['country'] = country;
+    data['address'] = address;
+    if (coordinates != null) {
+      data['coordinates'] = coordinates!.toJson();
     }
     return data;
   }
@@ -190,9 +190,9 @@ class Coordinates {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['latitude'] = this.latitude;
-    data['longitude'] = this.longitude;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['latitude'] = latitude;
+    data['longitude'] = longitude;
     return data;
   }
 }
@@ -209,9 +209,9 @@ class Assignment {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['assignedAt'] = this.assignedAt;
-    data['etaMinutes'] = this.etaMinutes;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['assignedAt'] = assignedAt;
+    data['etaMinutes'] = etaMinutes;
     return data;
   }
 }
@@ -228,9 +228,9 @@ class Timestamps {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
     return data;
   }
 }
@@ -261,13 +261,13 @@ class Pagination {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['page'] = this.page;
-    data['limit'] = this.limit;
-    data['totalRecords'] = this.totalRecords;
-    data['totalPages'] = this.totalPages;
-    data['hasNextPage'] = this.hasNextPage;
-    data['hasPrevPage'] = this.hasPrevPage;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['page'] = page;
+    data['limit'] = limit;
+    data['totalRecords'] = totalRecords;
+    data['totalPages'] = totalPages;
+    data['hasNextPage'] = hasNextPage;
+    data['hasPrevPage'] = hasPrevPage;
     return data;
   }
 }

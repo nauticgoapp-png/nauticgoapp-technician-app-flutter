@@ -2,7 +2,6 @@ import 'package:technician/logic/cubits/setting_cubit/static_cubit/static_page_c
 import 'package:technician/utils/export_files.dart';
 
 import 'package:flutter_html/flutter_html.dart';
-import '../../../utils/export_files.dart';
  
 
 // class TermsConditionScreen extends StatelessWidget {

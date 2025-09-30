@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:meta/meta.dart';
 import 'package:technician/model/invoice_model/invoice_listing_model.dart';
 import 'package:technician/network_manager/client_service.dart';
 

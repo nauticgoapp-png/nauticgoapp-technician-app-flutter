@@ -1,6 +1,4 @@
-import 'package:bloc/bloc.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:meta/meta.dart';
 import 'package:technician/utils/export_files.dart';
 
 part 'contact_support_state.dart';

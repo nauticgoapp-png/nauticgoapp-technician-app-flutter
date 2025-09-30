@@ -72,11 +72,11 @@ class _PaymentStatusState extends State<PaymentStatus> {
             labelText2: "Parts",
             labelText3: "Travel",
             labelText4: "VAT(${financial?.fees?.vat ?? 0}%)",
-            vessel: "\$${financial?.labourDetails?.total ?? 0}",
+            vessel: "${financial?.labourDetails?.total ?? 0}",
             id: "#${data?.invoiceDetails?.invoiceNumber ?? '-'}",
-            issueCategory: "\$${financial?.parts?.cost ?? 0}",
-            client: "\$${financial?.fees?.travel ?? 0}",
-            location: "\$${financial?.fees?.vatAmount?.toStringAsFixed(2) ?? '0.00'}",
+            issueCategory: "${financial?.parts?.cost ?? 0}",
+            client: "€${financial?.fees?.travel ?? 0}",
+            location: "€${financial?.fees?.vatAmount?.toStringAsFixed(2) ?? '0.00'}",
             amount: financial?.totals?.grandTotal?.toStringAsFixed(2) ?? '0.00',
             onEdit: () => print("Edit tapped"),
             onDelete: () => print("Delete tapped"),
@@ -209,7 +209,7 @@ class _PaymentStatusState extends State<PaymentStatus> {
                             onPressed: () {
                               context.read<InvoiceDetailCubit>().sendRmModule(invoiceId: invoiceId);
                             },
-                            child:Text("Confirm"),
+                            child:const Text("Confirm"),
                           )
                         ],
                       );

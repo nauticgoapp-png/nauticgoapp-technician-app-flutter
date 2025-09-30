@@ -108,7 +108,7 @@ class InvoiceSummeryCard extends StatelessWidget {
               ),
 
               Text(
-                " \$$amount",
+                " €$amount",
                 style: AppTextStyles().nunitoSansTextStyle(
                     fontSize: FontHelper.size_16,
                     fontWeight: FontWeight.bold,

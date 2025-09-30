@@ -94,7 +94,7 @@ class _PaymentDisputeScreenState extends State<PaymentDisputeScreen> {
                             labelText3: "Sent Date",
                             labelText4: "Status",
                             labelValue1: invoice.vesselName??'',
-                            labelValue2: '\$${invoice.finalAmount??'0.00'}',
+                            labelValue2: invoice.finalAmount??'0.00',
                             labelValue3:  formatDateWithTime(invoice.sentDate??''),
                             labelValue4: invoice.status??'',
                             id: "Invoice #: ${invoice.invoiceId?.substring(invoice.invoiceId!.length - 4)}",

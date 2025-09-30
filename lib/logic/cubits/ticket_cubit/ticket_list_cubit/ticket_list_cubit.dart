@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/model/ticket_model/technician_job_model.dart';
 import 'package:technician/network_manager/client_service.dart';
+import 'package:technician/services/app_session/session_helper.dart';
+import 'package:technician/services/app_session/token_helper.dart';
 part 'ticket_list_state.dart';
 
 class TicketListCubit extends Cubit<TicketListState> {
@@ -23,12 +26,13 @@ class TicketListCubit extends Cubit<TicketListState> {
   String? filterStatus;
 
   fetchTickets({
+    required BuildContext context,
     bool isInitial = false,
     bool? yesRefresh,
     int? pageNo,
     String? date,
     String? location,
-    String? status,
+    String? status
   }) async {
     if (yesRefresh != true) {
       if (isLoadingMore || !hasMoreData) return;
@@ -48,52 +52,59 @@ class TicketListCubit extends Cubit<TicketListState> {
     }
 
     try {
-      final res = await ClientRequest.ticketListModule(
-        page: pageNo ?? pageValue,
-        limit: limitValue,
-        date: filterDate,
-        location: filterLocation,
-        status: filterStatus,
-      );
-      if (isClosed) return;
+      String brToken = (StorageHelper().getUserBearerToken());
+      if (JwtHelper.isExpired(brToken)) {
+      // if (JwtHelper.isExpired(StorageHelper().getUserBearerToken())) {
+        SessionHandler.showExpiryDialog(context);
+        return {};
+      }else {
+        final res = await ClientRequest.ticketListModule(
+          page: pageNo ?? pageValue,
+          limit: limitValue,
+          date: filterDate,
+          location: filterLocation,
+          status: filterStatus,
+        );
+        if (isClosed) return;
 
-      final newList = res.data?.assignedTicketList ?? [];
-      final pagination = res.data?.pagination;
+        final newList = res.data?.assignedTicketList ?? [];
+        final pagination = res.data?.pagination;
 
-      if (isInitial) {
-        _tickets = List<AssignedTicketList>.from(newList);
-        totalCount = _tickets.length??0;
+        if (isInitial) {
+          _tickets = List<AssignedTicketList>.from(newList);
+          totalCount = _tickets.length??0;
 
-      } else {
-        _tickets.addAll(newList);
-        totalCount = _tickets.length??0;
+        } else {
+          _tickets.addAll(newList);
+          totalCount = _tickets.length??0;
+        }
 
-      }
+        if (pagination != null) {
+          hasMoreData = pagination.currentPage! < pagination.totalPages!;
+        } else {
+          hasMoreData = newList.isNotEmpty;
+        }
 
-      if (pagination != null) {
-        hasMoreData = pagination.currentPage! < pagination.totalPages!;
-      } else {
-        hasMoreData = newList.isNotEmpty;
-      }
+        if (newList.isNotEmpty) {
+          pageValue++;
+        }
 
-      if (newList.isNotEmpty) {
-        pageValue++;
-      }
-
-      emit(
-        TicketListDone(
-          TechnicianJobModel(
-            success: res.success,
-            statusCode: res.statusCode,
-            codeMessage: res.codeMessage,
-            message: res.message,
-            data: Data(
-              assignedTicketList: List<AssignedTicketList>.from(_tickets),
-              pagination: pagination,
+        emit(
+          TicketListDone(
+            TechnicianJobModel(
+              success: res.success,
+              statusCode: res.statusCode,
+              codeMessage: res.codeMessage,
+              message: res.message,
+              data: Data(
+                assignedTicketList: List<AssignedTicketList>.from(_tickets),
+                pagination: pagination,
+              ),
             ),
           ),
-        ),
-      );
+        );
+      }
+
     } catch (error) {
       if (isClosed) return;
       emit(TicketListError());
@@ -102,12 +113,13 @@ class TicketListCubit extends Cubit<TicketListState> {
     }
   }
 
-  applyFilter({String? date, String? location, String? status}) {
+  applyFilter({required BuildContext context, String? date, String? location, String? status}) {
     filterDate = date;
     filterLocation = location;
     filterStatus = status;
 
     fetchTickets(
+      context: context,
       isInitial: true,
       yesRefresh: true,
       pageNo: 1,
@@ -118,12 +130,12 @@ class TicketListCubit extends Cubit<TicketListState> {
     emit(TicketListLoading());
   }
 
-  void resetFilters() {
+  void resetFilters(BuildContext context) {
     filterDate = null;
     filterLocation = null;
     filterStatus = null;
     pageValue = 1;
-    fetchTickets(isInitial: true, yesRefresh: true);
+    fetchTickets(context: context, isInitial: true, yesRefresh: true);
     emit(TicketListLoading());
   }
 }

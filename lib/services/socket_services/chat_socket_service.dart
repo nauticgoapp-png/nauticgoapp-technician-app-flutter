@@ -1,12 +1,15 @@
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:technician/config/helper/storage_helper.dart';
+import 'package:technician/main_env/config_file.dart';
 
 
  class SocketService {
    late IO.Socket socket;
    void connect({required String token, required String socketUrl}) {
      socket = IO.io(
-       'https://nauticgo-api.alcax.com',
+       Environment.prod == AppEnvironment.environment
+           ? AppEnvironment.baseUrl
+           : 'https://nauticgo-api.alcax.com',
         // socketUrl,
        IO.OptionBuilder()
             .setTransports(['websocket'])

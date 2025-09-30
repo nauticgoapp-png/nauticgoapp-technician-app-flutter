@@ -10,8 +10,6 @@ class ForgotScreen extends StatefulWidget {
 }
 
 class _ForgotScreenState extends State<ForgotScreen> {
-
-
   @override
   void initState() {
     super.initState();
@@ -22,13 +20,10 @@ class _ForgotScreenState extends State<ForgotScreen> {
     });
   }
 
-
   final TextEditingController emailController = TextEditingController();
   final FocusNode emailFocusNode = FocusNode();
 
-
   final _formKey = GlobalKey<FormState>();
-
 
   @override
   void dispose() {
@@ -37,7 +32,6 @@ class _ForgotScreenState extends State<ForgotScreen> {
     }
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -57,70 +51,48 @@ class _ForgotScreenState extends State<ForgotScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             const BackButtonWidget(),
-
             vGap(4.0.h),
-
-            Text('Recover Access', style: AppTextStyles().nunitoSansTextStyle(
-                fontSize: FontHelper.size_18,
-                fontWeight: FontWeight.w700,
-                color: ColorHelper.goldColor),),
-
-            Text('Enter email to reset your password', style: AppTextStyles().nunitoSansTextStyle(
-                fontSize: FontHelper.size_16,
-                fontWeight: FontWeight.w400,
-                color: ColorHelper.primaryColor),),
-
+            Text(
+              'Recover Access',
+              style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_18, fontWeight: FontWeight.w700, color: ColorHelper.goldColor),
+            ),
+            Text(
+              'Enter email to reset your password',
+              style: AppTextStyles().nunitoSansTextStyle(fontSize: FontHelper.size_16, fontWeight: FontWeight.w400, color: ColorHelper.primaryColor),
+            ),
             vGap(4.0.h),
-
-            const Text(AppString.emailAddress, style: TextStyle(
-                fontSize: FontHelper.size_14,
-                color: ColorHelper.primaryColor)),
-
-
+            const Text(AppString.emailAddress, style: TextStyle(fontSize: FontHelper.size_14, color: ColorHelper.primaryColor)),
             vGap(2.0.h),
-
             EmailTextField(
               readOnly: false,
               controller: emailController,
               currentFocus: emailFocusNode,
               nextFocus: emailFocusNode,
             ),
-
-
             vGap(8.0.h),
-
             BlocProvider(
               create: (context) => ForgotPasswordCubit(),
               child: BlocBuilder<ForgotPasswordCubit, ForgotPasswordState>(
                 builder: (context, state) {
                   return CommonButton(
-                    bgColor: ColorHelper.primaryColor,
-                    onPress: () {
-                      if (_formKey.currentState!.validate()) {
-                        context.read<ForgotPasswordCubit>().forgotPassword(emailController.text.toString()??'', context);
-                      }else{}
+                      bgColor: ColorHelper.primaryColor,
+                      onPress: () {
+                        if (_formKey.currentState!.validate()) {
+                          context.read<ForgotPasswordCubit>().forgotPassword(emailController.text.toString() ?? '', context);
+                        } else {}
                       },
-                      child: state is ForgotPasswordLoading ? fixSizeLoader() :
-                      Text(AppString.sendOtp.toUpperCase(),
-                        style: AppTextStyles().nunitoSansTextStyle(
-                            fontSize: FontHelper.size_16,
-                            fontWeight: FontWeight.w700,
-                            color: ColorHelper.whiteColor),
-                      )
-                  );
+                      child: state is ForgotPasswordLoading
+                          ? fixSizeLoader()
+                          : Text(
+                              AppString.sendOtp.toUpperCase(),
+                              style: AppTextStyles()
+                                  .nunitoSansTextStyle(fontSize: FontHelper.size_16, fontWeight: FontWeight.w700, color: ColorHelper.whiteColor),
+                            ));
                 },
               ),
             ),
           ],
-        )
-    ).paddingAll(DimensHelper.dimens_30);
+        )).paddingAll(DimensHelper.dimens_30);
   }
-
 }
-
-
-
-
-

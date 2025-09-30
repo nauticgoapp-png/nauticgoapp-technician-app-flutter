@@ -17,7 +17,7 @@ class StaticPageModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -42,7 +42,7 @@ class Data {
     if (json['pageContent'] != null) {
       pageContent = <PageContent>[];
       json['pageContent'].forEach((v) {
-        pageContent!.add(new PageContent.fromJson(v));
+        pageContent!.add(PageContent.fromJson(v));
       });
     }
   }

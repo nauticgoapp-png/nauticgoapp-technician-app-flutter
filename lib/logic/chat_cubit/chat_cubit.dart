@@ -1,10 +1,3 @@
- import 'package:bloc/bloc.dart';
-import 'package:flutter/material.dart';
-import 'package:meta/meta.dart';
-import 'package:socket_io_client/socket_io_client.dart';
-import 'package:technician/model/chat_model/user_chat_room_model.dart';
-import 'package:technician/network_manager/client_service.dart';
-import 'package:technician/services/socket_services/chat_socket_service.dart';
 
 // part 'chat_state.dart';
 

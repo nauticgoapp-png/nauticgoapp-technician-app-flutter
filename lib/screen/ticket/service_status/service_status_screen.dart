@@ -6,7 +6,6 @@ import 'package:technician/common%20/showPermission_dialog.dart';
 import 'package:technician/logic/cubits/service_status_cubit/service_status_cubit.dart';
 import 'package:technician/logic/cubits/service_status_cubit/update_service_status/update_service_ticket_cubit.dart';
 import 'package:technician/model/ticket_model/status_model.dart';
-import 'package:technician/screen/ticket/update_invoice/update_invoice_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/utils/toast_message.dart';
 import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
@@ -67,7 +66,7 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
           statusHistory = state.response?.data?.statusHistory ?? [];
 
           eta = state.response?.data?.eta ?? '';
-          // cubit.etaController.text = eta ?? '';
+           // cubit.etaController.text = eta ?? '';
           // cubit.diagnosisNotesController.text = diagnosisNote ??'';
         }
 
@@ -138,21 +137,16 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
                                 color: ColorHelper.primaryColor,
                               ),
                       ),
-                      // secondary: Icon(
-                      //   statusItem.completed == true ? Icons.check : Icons.info_outline,
-                      //   color: statusItem.completed == true
-                      //       ? ColorHelper.goldColor
-                      //       : ColorHelper.unusedColor,
-                      // ),
+                      secondary:statusItem.completed == true ?  const Icon(Icons.check) : const SizedBox.shrink(),
                     );
                   },
                 ),
 
                 // cubit.etaController.text.isEmpty ?
-                cubit.selectedValue?.toLowerCase() == 'assigned' ||
-                        cubit.selectedValue?.toLowerCase() == 'en_route' ||
-                        cubit.selectedValue?.toLowerCase() == 'accepted' ||
-                        cubit.selectedValue?.toLowerCase() == 'arrived'
+                // cubit.selectedValue?.toLowerCase() == 'assigned' ||
+                cubit.selectedValue?.toLowerCase() == 'en_route'
+                    // cubit.selectedValue?.toLowerCase() == 'accepted' ||
+                    // cubit.selectedValue?.toLowerCase() == 'arrived'
                     ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         // ------ ETA -----
                         Text(
@@ -203,9 +197,6 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
                               vGap(2.0.h),
                             ],
                           ),
-
-                    // cubit.selectedValue?.toLowerCase() != 'completed' ? const SizedBox.shrink():
-                    // FileUploadScreen(ticketId: widget.ticketId??'')
                     fileAdd(
                         eta: cubit.etaController.text ?? '',
                         currentStatus: cubit.selectedValue?.toLowerCase() ?? '',
@@ -278,7 +269,6 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
 
                         vGap(2.0.h),
                         fileListView(cubit.beforeAttachment, cubit, 'beforeFiles'),
-
                         const SizedBox(height: 20),
 
                         // ------ After Upload ------
@@ -325,7 +315,6 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
                       ],
                     ),
               const SizedBox(height: 30),
-
               CommonButton(
                 bgColor: ColorHelper.primaryColor,
                 onPress: () {
@@ -337,7 +326,7 @@ class _ServiceStatusScreenState extends State<ServiceStatusScreen> {
                   } else {
                     context.read<UploadStatusCubit>().updateServiceStatus(
                         context: context,
-                        sId: widget.ticketId.toString()??'',
+                        sId: widget.ticketId.toString() ?? '',
                         currentStatus: currentStatus.toString().toLowerCase() ?? "",
                         eta: eta ?? '',
                         diagnosisNotes: diagnosisNotes ?? '');

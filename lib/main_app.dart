@@ -16,17 +16,24 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-
   late PushNotification pushNotification;
+
   @override
   void initState() {
-    pushNotification = PushNotification();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      pushNotification.init(context);
-      pushNotification.requestPermission();
-      // pushNotification.getDeviceToken();
-    });
     super.initState();
+    pushNotification = PushNotification();
+    _initializeNotifications();
+  }
+
+  Future<void> _initializeNotifications() async {
+    await pushNotification.init(context);
+    final permissionGranted = await pushNotification.requestPermission();
+    // print('Notification permission granted: $permissionGranted');
+
+    // final token = await pushNotification.getDeviceToken();
+    // print('FCM Token: $token');
+
+    pushNotification.notificationHandler();
   }
 
   @override
@@ -35,34 +42,28 @@ class _MyAppState extends State<MyApp> {
       behavior: HitTestBehavior.opaque,
       onTap: () {
         FocusScopeNode currentFocus = FocusScope.of(context);
-        if (!currentFocus.hasPrimaryFocus &&
-            currentFocus.focusedChild != null) {
+        if (!currentFocus.hasPrimaryFocus && currentFocus.focusedChild != null) {
           FocusManager.instance.primaryFocus!.unfocus();
         }
       },
-
-      child: Sizer(
-          builder: (context, orientation, deviceType) {
-            return
-              MultiBlocProvider(
-                providers: [
-                  BlocProvider<RegisterCubit>(lazy: false, create: (context) => RegisterCubit()),
-                  BlocProvider<DashboardCubit>(lazy: false, create: (context) => DashboardCubit()),
-                  BlocProvider<LocationCubit>(lazy: false, create: (context) => LocationCubit()),
-                  // BlocProvider(create: (context) => SplashCubit()),
-                ],
-                child: AnnotatedRegion<SystemUiOverlayStyle>(
-                  value: SystemUiOverlayStyle.dark,
-                  child: MaterialApp.router(
-                    debugShowCheckedModeBanner: false,
-                    theme: buildTheme(),
-                    routerConfig: appRouter,
-                     scaffoldMessengerKey: snackbarKey,
-                  ),
-                ),
-              );
-          }
-      ),
+      child: Sizer(builder: (context, orientation, deviceType) {
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider<RegisterCubit>(lazy: false, create: (context) => RegisterCubit()),
+            BlocProvider<DashboardCubit>(lazy: false, create: (context) => DashboardCubit()..fetchProfileAvailablity()),
+            BlocProvider<LocationCubit>(lazy: false, create: (context) => LocationCubit()),
+          ],
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.dark,
+            child: MaterialApp.router(
+              debugShowCheckedModeBanner: false,
+              theme: buildTheme(),
+              routerConfig: appRouter,
+              scaffoldMessengerKey: snackbarKey,
+            ),
+          ),
+        );
+      }),
     );
   }
 }

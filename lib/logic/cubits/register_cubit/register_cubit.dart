@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:technician/model/temp_model_and_list.dart';
 import 'package:technician/utils/export_files.dart';
 part 'register_state.dart';

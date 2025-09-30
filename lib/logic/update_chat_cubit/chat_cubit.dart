@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:socket_io_client/socket_io_client.dart';
@@ -25,7 +24,6 @@ class ChatCubit extends Cubit<ChatState> {
     emit(ChatRoomOkWait());
     try {
       final chatRoom = await ClientRequest.chatRoomModule(roomId: roomSid);
-
       final rawMessages = chatRoom.data?.messages ?? [];
       final filteredMessages = rawMessages.where((msg) {
         final text = msg.message?.toString().toLowerCase() ?? '';

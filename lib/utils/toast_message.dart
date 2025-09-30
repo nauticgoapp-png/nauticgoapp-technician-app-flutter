@@ -7,12 +7,12 @@ import '../config/themes/ColorHelper.dart';
 import '../main.dart';
 import 'app_images.dart';
 
-void toastMessage(String message,{DelightSnackbarPosition? position, color}) {
+void toastMessage(String message,{DelightSnackbarPosition? position, color, snackbarDuration}) {
   final context = navigatorKey.currentContext;
   if (context == null) return;
   DelightToastBar(
       autoDismiss: true,
-      snackbarDuration: const Duration(seconds: 2),
+      snackbarDuration: snackbarDuration ?? const Duration(seconds: 2),
       position: position ?? DelightSnackbarPosition.bottom,
       builder: (context) => Container(
         decoration: BoxDecoration(

@@ -46,6 +46,7 @@ class ColorHelper {
 
   static const  Color whiteColor = Colors.white;
   static const  Color lightGreen = Color(0xFFcfb38c);
+  static const  Color darkGreen = Colors.green;
   static const  Color unusedColor = Color(0xFFD8530C);
   static const  Color inProgressColor = Color(0xFFB36E00);
   static const  Color blackColor = Colors.black;

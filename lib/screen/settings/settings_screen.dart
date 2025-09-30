@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:technician/config/helper/storage_helper.dart';
 import 'package:technician/screen/settings/setting_navigation.dart';
 
 import '../../utils/export_files.dart';
@@ -63,8 +64,8 @@ class _SettingsPageState extends State<SettingsPage> {
               },
               separatorBuilder: (context, index) => const SizedBox(height: DimensHelper.dimens_14),
             ),
-      
-            vGap(1.0.h),
+
+            vGap(0.5.h),
 
 
             InkWell(
@@ -87,7 +88,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       height: 4.0.h,
                       boxFit: BoxFit.contain),
                 ),
-              ),
+              ).paddingSymmetric(horizontal: 20.0,vertical: 1.0),
             ),
 
             vGap(4.0.h),

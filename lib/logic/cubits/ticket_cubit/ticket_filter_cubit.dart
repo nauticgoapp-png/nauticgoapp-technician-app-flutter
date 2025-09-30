@@ -16,10 +16,16 @@ class TicketFilterCubit extends Cubit<TicketFilterState> {
   String? dropdownQuestion;
 
   List dropdownQuestionList = [
+    SelectTypeModel(title: 'assigned'),
+    SelectTypeModel(title: 'accepted'),
+    SelectTypeModel(title: 'en_route'),
+    SelectTypeModel(title: 'diagnosis_in_progress'),
+    SelectTypeModel(title: 'arrived'),
+    SelectTypeModel(title: 'completed'),
+    SelectTypeModel(title: 'declined'),
     SelectTypeModel(title: 'Pending'),
     SelectTypeModel(title: 'Submitted'),
-    SelectTypeModel(title: 'Ongoing')
-  ];
+   ];
 
   List<DropdownMenuItem<String>> get dropDownQuestion {
     return dropdownQuestionList.map<DropdownMenuItem<String>>((item) => DropdownMenuItem(

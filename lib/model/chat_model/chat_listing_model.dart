@@ -66,6 +66,8 @@ class Data {
 class Rooms {
   String? sId;
   TicketId? ticketId;
+  dynamic isSOS;
+  dynamic sosId;
   UserId? userId;
   String? adminId;
   TechnicianId? technicianId;
@@ -89,6 +91,8 @@ class Rooms {
     this.sId,
     this.ticketId,
     this.userId,
+    this.isSOS,
+    this.sosId,
     this.adminId,
     this.technicianId,
     this.roomType,
@@ -110,6 +114,8 @@ class Rooms {
 
   Rooms.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
+    isSOS = json['isSOS'];
+    sosId = json['sosId'];
     ticketId = json['ticketId'] != null ? TicketId.fromJson(json['ticketId']) : null;
     userId = json['userId'] != null ? UserId.fromJson(json['userId']) : null;
     adminId = json['adminId'];
@@ -136,6 +142,8 @@ class Rooms {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> json = {};
     json['_id'] = sId;
+    json['isSOS'] = isSOS;
+    json['sosId'] = sosId;
     if (ticketId != null) {
       json['ticketId'] = ticketId!.toJson();
     }

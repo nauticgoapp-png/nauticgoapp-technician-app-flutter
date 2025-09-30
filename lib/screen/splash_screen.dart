@@ -1,5 +1,5 @@
 import 'package:technician/config/helper/storage_helper.dart';
-import 'package:technician/utils/export_files.dart';
+ import 'package:technician/utils/export_files.dart';
 
 
 class SplashScreen extends StatefulWidget {
@@ -15,10 +15,11 @@ class _SplashScreenState extends State<SplashScreen> {
 
 
 
+
   _buildNavigator () {
     if(StorageHelper().getIsLogin()) {
       context.go(RoutePath.homePage);
-    }
+     }
     else {
       context.go(RoutePath.slidingOnBoardingScreen);
     }

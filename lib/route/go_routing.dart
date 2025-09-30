@@ -1,13 +1,11 @@
-import 'package:technician/logic/cubits/service_status_cubit/update_service_status/update_service_ticket_cubit.dart';
-import 'package:technician/logic/cubits/ticket_cubit/map_cubit/technician_live_tracking_cubit.dart';
+ import 'package:technician/logic/cubits/service_status_cubit/update_service_status/update_service_ticket_cubit.dart';
 import 'package:technician/model/setting_model/contact_support_model.dart';
-import 'package:technician/route/route_export_file.dart';
+ import 'package:technician/route/route_export_file.dart';
 import 'package:technician/screen/invoice/invoice_detail_screen.dart';
 import 'package:technician/screen/ticket/new_invoice/navigate_to_location.dart';
 import 'package:technician/screen/ticket/service_status/service_status_screen.dart';
 import 'package:technician/screen/ticket/ticket_detail/ticket_detail_view.dart';
-
-import '../logic/update_chat_cubit/chat_cubit.dart';
+ import '../logic/update_chat_cubit/chat_cubit.dart';
 import '../screen/invoice/payment_status.dart';
 
 final GoRouter appRouter = GoRouter(
@@ -20,6 +18,8 @@ final GoRouter appRouter = GoRouter(
       name: RoutePath.splash,
       builder: (context, state) => const SplashScreen(),
     ),
+
+
 
     /// 👇 Sliding Onboarding Screen (Full screen)
     GoRoute(
@@ -46,6 +46,8 @@ final GoRouter appRouter = GoRouter(
         type: 'slideBottom',
       ),
     ),
+
+
 
     GoRoute(
       path: RoutePath.forgotScreen,
@@ -86,6 +88,9 @@ final GoRouter appRouter = GoRouter(
         );
       },
     ),
+
+
+
 
     GoRoute(
       path: RoutePath.ticketViewDetail,
@@ -152,20 +157,20 @@ final GoRouter appRouter = GoRouter(
       path: RoutePath.newInvoiceScreen,
       name: RoutePath.newInvoiceScreen,
       pageBuilder: (context, state) {
-        final ticketSid   = state.uri.queryParameters['ticketSid'] ?? '';
-        final clientId    = state.uri.queryParameters['clientId'] ?? '';
-        final roomId      = state.uri.queryParameters['roomId'] ?? '';
-        final invoiceId   = state.uri.queryParameters['invoiceId'];
-        final messageId   = state.uri.queryParameters['messageId'];
+        final ticketSid = state.uri.queryParameters['ticketSid'] ?? '';
+        final clientId = state.uri.queryParameters['clientId'] ?? '';
+        final roomId = state.uri.queryParameters['roomId'] ?? '';
+        final invoiceId = state.uri.queryParameters['invoiceId'];
+        final messageId = state.uri.queryParameters['messageId'];
 
         // Prefill fields
-        final laborHours  = state.uri.queryParameters['laborHours'];
-        final laborRate   = state.uri.queryParameters['laborRate'];
-        final partName    = state.uri.queryParameters['partName'];
-        final partCost    = state.uri.queryParameters['partCost'];
-        final travelFee   = state.uri.queryParameters['travelFee'];
-        final vat         = state.uri.queryParameters['vat'];
-        final invoiceNotes= state.uri.queryParameters['invoiceNotes'];
+        final laborHours = state.uri.queryParameters['laborHours'];
+        final laborRate = state.uri.queryParameters['laborRate'];
+        final partName = state.uri.queryParameters['partName'];
+        final partCost = state.uri.queryParameters['partCost'];
+        final travelFee = state.uri.queryParameters['travelFee'];
+        final vat = state.uri.queryParameters['vat'];
+        final invoiceNotes = state.uri.queryParameters['invoiceNotes'];
 
         return RouterTransitionFactory.getTransitionPage(
           context: context,
@@ -244,7 +249,7 @@ final GoRouter appRouter = GoRouter(
         return RouterTransitionFactory.getTransitionPage(
           context: context,
           state: state,
-          child:    NavigateToLocationScreen(screenType: screenType),
+          child: NavigateToLocationScreen(screenType: screenType),
           type: 'slideBottom',
         );
       },
@@ -301,7 +306,7 @@ final GoRouter appRouter = GoRouter(
           state: state,
           child: BlocProvider(
             create: (context) => ChatCubit(socketService: SocketService(), token: StorageHelper().getUserBearerToken()),
-            child: ClientChatScreen(
+          child: ClientChatScreen(
                 ticketIssue: ticketIssue, roomId: roomId, ticketId: ticketId, userId: userId, adminId: adminId, technicianId: technicianId),
           ),
           type: 'slideBottom',
@@ -503,10 +508,22 @@ final GoRouter appRouter = GoRouter(
       },
     ),
 
+
+    // GoRoute(
+    //   path: RoutePath.nextGenAdminDashboard,
+    //   name: RoutePath.nextGenAdminDashboard,
+    //   pageBuilder: (context, state) => RouterTransitionFactory.getTransitionPage(
+    //     context: context,
+    //     state: state,
+    //     child:   NextGenAdminDashboard(),
+    //     type: 'slideBottom',
+    //   ),
+    // ),
+
     /// 🧱 Main App Shell for Bottom Navigation etc.
     ShellRoute(
       builder: (context, state, child) {
-        return DashboardScreen(child: child);
+        return  DashboardScreen(child: child);
       },
       routes: [
         ///  Dashboard
@@ -603,5 +620,12 @@ final GoRouter appRouter = GoRouter(
         ),
       ],
     ),
+
+
+
+
   ],
 );
+
+
+

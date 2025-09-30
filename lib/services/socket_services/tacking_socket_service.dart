@@ -1,11 +1,13 @@
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:technician/config/helper/storage_helper.dart';
+import 'package:technician/main_env/config_file.dart';
 
 class SocketService {
   late IO.Socket socket;
   void connect(String userId, String role) {
-    socket = IO.io(
-      'https://nauticgo-api.alcax.com',
+    socket = IO.io(Environment.prod == AppEnvironment.environment
+        ? AppEnvironment.baseUrl
+        : 'https://nauticgo-api.alcax.com',
       // socketUrl,
       IO.OptionBuilder()
           .setTransports(['websocket'])
@@ -18,7 +20,7 @@ class SocketService {
     socket.connect();
     // Listen for updates
     socket.on('technicianLocationUpdated', (data) {
-      print("My location updated:------> $data");
+      // print("My location updated:------> $data");
     });
 
     socket.on('socketError', (data) {
@@ -51,7 +53,6 @@ class SocketService {
 }
 
 
-//
 // socket.on('sosTechnicianLocationUpdate', (data) {
 //   print("SOS location update:------> $data");
 // });

@@ -30,7 +30,7 @@ class LocationCubit extends Cubit<LocationState> {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
           emit(LocationError(AppString.locationPermissionDenied));
-          showLocationPermissionDialog(context);
+          await Geolocator.openLocationSettings();
           return;
         }
       }

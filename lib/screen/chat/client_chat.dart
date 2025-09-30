@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:technician/model/chat_model/user_chat_room_model.dart';
 import 'package:technician/widget/text_fiels.dart';
 import '../../logic/update_chat_cubit/chat_cubit.dart';
@@ -338,8 +336,11 @@ class ChatBubble extends StatelessWidget {
                 ),
 
                 vGap(1.4.h),
-                CommonButton(
-                  onPress: () {
+     CommonButton(
+                  onPress:
+                  msg.metadata?.invoice?.paymentStatus  == "paid"
+                  ? (){} :
+                    () {
                     context.pushNamed(
                       RoutePath.newInvoiceScreen,
                       queryParameters: {
@@ -358,10 +359,12 @@ class ChatBubble extends StatelessWidget {
                       },
                     );
                   },
-                  buttonText: AppString.updateInvoice,
-                  borderColor: Colors.transparent,
+                  buttonText: msg.metadata?.invoice?.paymentStatus  == "paid" ? ' ✔️ Completed' :'Final Invoice',
+                   borderColor: Colors.transparent,
                   borderWidth: 0.0,
-                  bgColor: ColorHelper.goldColor,
+                  bgColor:  msg.metadata?.invoice?.paymentStatus  == "paid" ?
+                  ColorHelper.lightGreen
+                  : ColorHelper.goldColor,
                   buttonTextColor: ColorHelper.whiteColor,
                 ),
 

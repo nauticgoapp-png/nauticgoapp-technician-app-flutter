@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:flutter/cupertino.dart';
 import 'package:technician/network_manager/client_service.dart';
 import 'package:technician/utils/check_internet_wrapper.dart';
 import 'package:technician/utils/export_files.dart';

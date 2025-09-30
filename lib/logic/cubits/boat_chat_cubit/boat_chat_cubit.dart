@@ -1,5 +1,3 @@
-import 'package:bloc/bloc.dart';
-import 'package:meta/meta.dart';
 import 'package:technician/utils/export_files.dart';
 part 'boat_chat_state.dart';
 

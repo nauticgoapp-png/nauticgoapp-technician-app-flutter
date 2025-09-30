@@ -1,7 +1,6 @@
 import 'package:technician/logic/cubits/setting_cubit/notification_log/notification_log_cubit.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/widget/date_convertor.dart';
-import 'package:technician/widget/home_widget/home_assigned_job_loading.dart';
 
 class AppNotificationScreen extends StatefulWidget {
   const AppNotificationScreen({super.key});

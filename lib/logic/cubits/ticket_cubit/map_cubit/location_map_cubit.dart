@@ -1,21 +1,21 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
+ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:technician/config/helper/storage_helper.dart';
-
-import '../../../../services/socket_services/tacking_socket_service.dart' show SocketService;
-
+ import '../../../../services/socket_services/tacking_socket_service.dart' show SocketService;
+import 'movement_notification.dart';
 part 'location_map_state.dart';
 
 class LocationMapCubit extends Cubit<LocationMapState> {
-  LocationMapCubit({required this.screenType, required this.googleApiKey, required this.destinationLatLng}) : super(LocationMapInitial());
-
+  LocationMapCubit({required this.screenType, required this.googleApiKey, required this.destinationLatLng}) : super(LocationMapInitial()){
+    _notificationService.init();
+  }
   final String screenType;
   final String googleApiKey;
   final LatLng destinationLatLng;
@@ -25,6 +25,7 @@ class LocationMapCubit extends Cubit<LocationMapState> {
   late PolylinePoints polylinePoints;
 
   StreamSubscription<Position>? positionStream;
+  final NotificationMapService _notificationService = NotificationMapService();
 
   Future<void> init() async {
     polylinePoints = PolylinePoints(apiKey: googleApiKey);
@@ -34,7 +35,7 @@ class LocationMapCubit extends Cubit<LocationMapState> {
     );
 
     final originLatLng = LatLng(position.latitude, position.longitude);
-
+    // final originLatLng = LatLng(20.081729, 79.826033);
     final markers = <MarkerId, Marker>{
       const MarkerId("origin"): Marker(
         markerId: const MarkerId("origin"),
@@ -137,8 +138,7 @@ class LocationMapCubit extends Cubit<LocationMapState> {
             icon: BitmapDescriptor.defaultMarker,
             rotation: position.heading,
             anchor: const Offset(0.5, 0.5));
-
-        socketService.connect(StorageHelper().getUserId() ?? '_', "technician");
+         socketService.connect(StorageHelper().getUserId() ?? '_', "technician");
 
         //send my location ------
         if (screenType == 'sos') {
@@ -146,6 +146,14 @@ class LocationMapCubit extends Cubit<LocationMapState> {
         } else {
           socketService.updateLocation(latitude: position.latitude, longitude: position.longitude, type: "ticket");
         }
+
+
+        _notificationService.showTechnicianUpdateNotification(
+          title: 'Location Updated',
+          body: 'You\'r now at ${position.latitude.toStringAsFixed(4)}, ${position.longitude.toStringAsFixed(4)}',
+          payload: 'technician_update:${position.latitude.toString()??'0.0'},${position.longitude.toString()??'0.0'}',
+        );
+
 
         emit(state.copyWith(
           originLatLng: newLatLng,
@@ -174,9 +182,3 @@ class LocationMapCubit extends Cubit<LocationMapState> {
     return super.close();
   }
 }
-
-//  final socketService = SocketService();
-//   socketService.connect(StorageHelper().getUserId()??'_', "technician");
-//
-//   //send my location ------
-//   socketService.updateLocation(position.latitude, position.longitude);

@@ -38,7 +38,7 @@ class ValidityDateFormatter extends TextInputFormatter {
     String formattedText = '';
     int selectionOffset = newValue.selection.end; // Default cursor position
 
-    if (digitsOnly.length > 0) {
+    if (digitsOnly.isNotEmpty) {
       if (digitsOnly.length <= 2) {
         // Month part (MM)
         formattedText = digitsOnly;

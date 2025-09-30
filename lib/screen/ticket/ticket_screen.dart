@@ -30,14 +30,14 @@ class _TicketPageState extends State<TicketPage> {
     cubit.scrollController.addListener(_onScroll);
 
     // fetch initial tickets
-    cubit.fetchTickets(isInitial: true);
+    cubit.fetchTickets(context: context, isInitial: true);
   }
 
   void _onScroll() {
     if (cubit.scrollController.position.pixels >=
         cubit.scrollController.position.maxScrollExtent - 200) {
       if (cubit.hasMoreData) {
-        cubit.fetchTickets();
+        cubit.fetchTickets(context: context);
       }
     }
   }
@@ -80,6 +80,7 @@ class _TicketPageState extends State<TicketPage> {
                       toastMessage('can\'t apply empty filter.', color: ColorHelper.unusedColor, position: DelightSnackbarPosition.top);
                     } else {
                       context.read<TicketListCubit>().applyFilter(
+                        context: context,
                         date: selectedDate,
                         location: selectedLocation,
                         status: selectedStatus,
@@ -87,7 +88,7 @@ class _TicketPageState extends State<TicketPage> {
                     }
                   },
                   resetFilter: () {
-                    context.read<TicketListCubit>().resetFilters();
+                    context.read<TicketListCubit>().resetFilters(context);
                     context.pop();
                   },
                 ),

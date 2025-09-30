@@ -36,6 +36,7 @@ class TicketDetailModel {
 class Data {
   String? ticketId;
   String? ticketStatus;
+  dynamic clientRoomId;
   String? ticketAssignedTime;
   TicketCodeDetails? ticketCodeDetails;
   ClientInfo? clientInfo;
@@ -45,6 +46,7 @@ class Data {
   Data({
     this.ticketId,
     this.ticketStatus,
+    this.clientRoomId,
     this.ticketAssignedTime,
     this.ticketCodeDetails,
     this.clientInfo,
@@ -55,6 +57,7 @@ class Data {
   Data.fromJson(Map<String, dynamic> json) {
     ticketId = json['ticketId'];
     ticketStatus = json['ticketStatus'];
+    clientRoomId = json['clientRoomId'];
     ticketAssignedTime = json['ticketAssignedTime'];
     ticketCodeDetails = json['ticketCodeDetails'] != null
         ? TicketCodeDetails.fromJson(json['ticketCodeDetails'])
@@ -74,6 +77,7 @@ class Data {
     final Map<String, dynamic> data = {};
     data['ticketId'] = ticketId;
     data['ticketStatus'] = ticketStatus;
+    data['clientRoomId'] = clientRoomId;
     data['ticketAssignedTime'] = ticketAssignedTime;
     if (ticketCodeDetails != null) {
       data['ticketCodeDetails'] = ticketCodeDetails!.toJson();

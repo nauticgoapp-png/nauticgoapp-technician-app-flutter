@@ -148,7 +148,7 @@ class DisputeDetailScreen extends StatelessWidget {
           labelText6: "Payment Method",
 
           labelValue1: invoice?.vesselName ?? 'N/A',
-          labelValue2: "\$${invoice?.finalAmount ?? '0.00'}",
+          labelValue2: "€${invoice?.finalAmount ?? '0.00'}",
           labelValue3: formatDateWithTime(invoice?.sentDate??'_'),
           labelValue4: invoice?.status ?? 'N/A',
             labelValue5: invoice?.disputeReason ?? 'N/A',

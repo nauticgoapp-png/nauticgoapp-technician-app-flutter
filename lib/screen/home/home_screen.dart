@@ -3,6 +3,7 @@ import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/assigned_job_
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_cubit.dart';
 import 'package:technician/logic/cubits/dashboard_cubit/home_cubit/matrix_state.dart';
 import 'package:technician/services/location_service/location_cubit.dart';
+import 'package:technician/services/push_notification/notification_service.dart';
 import 'package:technician/utils/export_files.dart';
 import 'package:technician/widget/home_widget/home_assigned_job_loading.dart';
 import 'package:technician/widget/home_widget/home_matrix_card_loading.dart';
@@ -20,21 +21,29 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void initState() {
+
     WidgetsBinding.instance.addPostFrameCallback((stamp) {
-      context.read<MatrixCubit>().fetchHomeMatrix();
+      context.read<MatrixCubit>().fetchHomeMatrix(context);
       context.read<AssignedJobCubit>().fetchHomeAssignJob();
       context.read<LocationCubit>().getCurrentLocation(context: context);
+
+
     });
+    token();
     super.initState();
   }
 
   bool isSwitched = false;
 
+  var tokenOk = '';
+  token() async {
+    tokenOk = await PushNotification().getDeviceToken();
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
-
-    // print("userId=------>${StorageHelper().getUserId()}");
-
     return Scaffold(
       body: SingleChildScrollView(
           padding: const EdgeInsets.all(DimensHelper.dimens_30),
@@ -60,7 +69,7 @@ class _HomePageState extends State<HomePage> {
                         hGap(8.0.w),
                         Flexible(child: _buildCard(
                           title: AppString.unpaidInvoices,
-                          subtitle: '\$ ${state.responseData.data?.totalUnpaidAmount.toString()??'_'}',
+                          subtitle: '€ ${state.responseData.data?.totalUnpaidAmount.toString()??'_'}',
                          )),
                       ],
                     );
@@ -95,8 +104,7 @@ class _HomePageState extends State<HomePage> {
                       borderColor:  isSwitched ? ColorHelper.whiteColor : ColorHelper.emptyGrayColor,
                       borderWidth: 1.0,
                     onPress: () => setState(() {
-                      print("tech id---->${StorageHelper().getUserId()}");
-                      isSwitched = true;
+                       isSwitched = true;
                       WidgetsBinding.instance.addPostFrameCallback((_) =>  context.read<AssignedJobCubit>().fetchHomeAssignSos());
                     }),
                     child: Text(AppString.assignedSos,
@@ -173,7 +181,7 @@ class _HomePageState extends State<HomePage> {
                             StorageHelper().setClientLat(valueIdx?.location?.coordinates?.latitude.toString()??'');
                             StorageHelper().setClientLong(valueIdx?.location?.coordinates?.longitude.toString()??'');
                             StorageHelper().setTicketId(valueIdx?.sosId.toString()??'');
-                            context.pushNamed(RoutePath.navigateToLocationScreen, queryParameters: {'screenType': 'sos'});
+                              context.pushNamed(RoutePath.navigateToLocationScreen, queryParameters: {'screenType': 'sos'});
                           },
                           child:
                           AbsorbPointer(

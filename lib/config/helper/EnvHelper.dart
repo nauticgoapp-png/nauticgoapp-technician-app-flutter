@@ -12,7 +12,4 @@ class EnvHelper {
   static  String iosGcpKey = 'AIzaSyBWRbYiBHLhtmez-jXIzviOY7MlZvia6Pg';
   static  String androidGcpKey = 'AIzaSyA2NE7jXM0y_u9wLYaCLyc1tElZCWjFgLw';
 
-  //       googleApiKey: Platform.isAndroid
-//             ? 'AIzaSyA2NE7jXM0y_u9wLYaCLyc1tElZCWjFgLw'
-//             : 'AIzaSyBWRbYiBHLhtmez-jXIzviOY7MlZvia6Pg',
 }

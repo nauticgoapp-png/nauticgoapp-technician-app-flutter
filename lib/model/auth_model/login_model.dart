@@ -17,7 +17,7 @@ class LoginModel {
     statusCode = json['statusCode'];
     codeMessage = json['codeMessage'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -37,15 +37,32 @@ class Data {
   UserInfo? userInfo;
   String? accessToken;
   String? refreshToken;
+  dynamic requiresConfirmation;
+  dynamic hasActiveSessions;
+  dynamic activeSessionCount;
+  //affectedDevices
+  dynamic message;
 
-  Data({this.userInfo, this.accessToken, this.refreshToken});
+
+  Data({this.userInfo,
+    this.accessToken,
+    this.refreshToken,
+    this.requiresConfirmation,
+    this.hasActiveSessions,
+    this.activeSessionCount,
+    this.message,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     userInfo = json['userInfo'] != null
-        ? new UserInfo.fromJson(json['userInfo'])
+        ? UserInfo.fromJson(json['userInfo'])
         : null;
     accessToken = json['accessToken'];
     refreshToken = json['refreshToken'];
+    requiresConfirmation = json['requiresConfirmation'];
+    hasActiveSessions = json['hasActiveSessions'];
+    activeSessionCount = json['activeSessionCount'];
+    message = json['message'];
   }
 
   Map<String, dynamic> toJson() {
@@ -55,6 +72,10 @@ class Data {
     }
     data['accessToken'] = accessToken;
     data['refreshToken'] = refreshToken;
+    data['requiresConfirmation'] = requiresConfirmation;
+    data['hasActiveSessions'] = hasActiveSessions;
+    data['activeSessionCount'] = activeSessionCount;
+    data['message'] = message;
     return data;
   }
 }

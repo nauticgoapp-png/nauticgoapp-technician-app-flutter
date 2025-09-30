@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:delightful_toast/toast/utils/enums.dart';
 import 'package:http/http.dart' as http;
-import 'package:technician/config/helper/storage_helper.dart';
-import 'package:technician/utils/print_value.dart';
- import '../config/themes/ColorHelper.dart';
-import '../route/route_paths.dart';
+ import 'package:technician/config/helper/storage_helper.dart';
+  import '../config/themes/ColorHelper.dart';
+ import '../route/route_paths.dart';
 import '../utils/error_response_model/api_error_response_model.dart';
+import '../utils/print_value.dart';
 import '../utils/toast_message.dart';
 import 'api_exceptions.dart';
 
@@ -20,17 +20,21 @@ class HttpHelper {
   }
 
   Map<String, String> header (bool isRequireAuthorization) {
-    if(isRequireAuthorization){
-      return {
-        "Content-type": "application/json",
-        "Authorization": 'Bearer ${StorageHelper().getUserBearerToken()}',
-      };
-    }else{
-      return {
-        "Content-type": "application/json",
-      };
+
+      if(isRequireAuthorization){
+        return {
+          "Content-type": "application/json",
+          "Authorization": 'Bearer ${StorageHelper().getUserBearerToken()}',
+          "refreshToken": 'Bearer ${StorageHelper().getUserRefreshToken()}',
+          "deviceId": StorageHelper().getDeviceId(),
+        };
+      }else{
+        return {
+          "Content-type": "application/json",
+        };
+      }
     }
-  }
+
 
 
 
@@ -66,10 +70,10 @@ class HttpHelper {
     try {
       final apiResponse = await http.post(Uri.parse(url), body: body, headers: header(isRequireAuthorization));
 
-      // printValue(url ,tag: "API POST URL: ",);
-      // printValue(body ,tag: "API REQ BODY: ",);
-      // printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
-      // printValue(apiResponse.body ,tag: "API RESPONSE");
+      printValue(url ,tag: "API POST URL: ",);
+      printValue(body ,tag: "API REQ BODY: ",);
+      printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
+      printValue(apiResponse.body ,tag: "API RESPONSE");
 
       responseData = _returnResponse(response: apiResponse);
     } on SocketException {
@@ -95,13 +99,6 @@ class HttpHelper {
       } else {
         apiResponse = await http.put(Uri.parse(url), headers: header(isRequireAuthorization), body: body);
       }
-
-
-      // printValue(url ,tag: "API POST URL: ",);
-      // printValue(body ,tag: "API REQ BODY: ",);
-      // printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
-      // printValue(apiResponse.body ,tag: "API RESPONSE",);
-
       responseData = _returnResponse(response: apiResponse);
     } on SocketException {
       Map<String, dynamic> responseData = {};
@@ -128,12 +125,6 @@ class HttpHelper {
         apiResponse = await http.patch(Uri.parse(url), headers: header(isRequireAuthorization), body: body);
       }
 
-
-      // printValue(url ,tag: "API POST URL: ",);
-      // printValue(body ,tag: "API REQ BODY: ",);
-      // printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
-      // printValue(apiResponse.body ,tag: "API RESPONSE",);
-
       responseData = _returnResponse(response: apiResponse);
     } on SocketException {
       Map<String, dynamic> responseData = {};
@@ -151,11 +142,6 @@ class HttpHelper {
     try {
       final apiResponse =
       await http.delete(Uri.parse(url), headers: header(isRequireAuthorization));
-
-     //  printValue(url ,tag: "API DELETE URL: ",);
-     // // printValue(body ,tag: "API REQ BODY: ",);
-     //  printValue(header(isRequireAuthorization) ,tag: "API Header: ",);
-     //  printValue(apiResponse.body ,tag: "API RESPONSE",);
       responseData = _returnResponse(response: apiResponse);
     } on SocketException {
       Map<String, dynamic> responseData = {};
@@ -236,15 +222,9 @@ class HttpHelper {
       if (isRequireAuthorization) {
         request.headers.addAll(header(isRequireAuthorization));
       }
-
-      // Send Request
       final res = await request.send();
       final responseString = await res.stream.bytesToString();
-
-      // Decode JSON response
       Map<String, dynamic> responseData = jsonDecode(responseString);
-      // printValue("responseData----->${responseData}");
-
       return responseData;
     } catch (e) {
       return {"error": "Failed to upload support form"};
@@ -257,9 +237,6 @@ Map<String, dynamic> _returnResponse({required http.Response response}) {
   switch (response.statusCode) {
     case 200:
       var responseJson = json.decode(response.body.toString()) as Map<String, dynamic>;
-      // ScaffoldMessenger.of(navigatorContext!).showSnackBar(const SnackBar(
-      //   content: Text("testing----------"),
-      // ));
       return responseJson;
 
     case 201:
@@ -270,7 +247,8 @@ Map<String, dynamic> _returnResponse({required http.Response response}) {
     case 400:
       var decodeError = json.decode(response.body.toString()) as Map<String, dynamic>;
       // toastMessage(decodeError['message']??'');
-      toastMessage(decodeError['message']??'',color: ColorHelper.unusedColor,position:  DelightSnackbarPosition.top);
+      toastMessage(decodeError['message']??'',color: ColorHelper.unusedColor,position:  DelightSnackbarPosition.top,
+          snackbarDuration:  const Duration(seconds: 5));
       throw BadRequestException(response.body.toString());
     case 401:
       StorageHelper().clear(routeName: RoutePath.loginScreen);
@@ -282,8 +260,9 @@ Map<String, dynamic> _returnResponse({required http.Response response}) {
 
     case 422:
       var decodeError = json.decode(response.body.toString()) as Map<String, dynamic>;
-      toastMessage(decodeError['message']??'',color: ColorHelper.unusedColor,position:  DelightSnackbarPosition.top);
-      throw BadRequestException(response.body.toString());
+      toastMessage(decodeError['message']??'',color: ColorHelper.unusedColor,position:  DelightSnackbarPosition.top,
+          snackbarDuration:  const Duration(seconds: 5));
+       throw BadRequestException(response.body.toString());
 
 
     // case 401:

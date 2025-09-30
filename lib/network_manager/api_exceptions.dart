@@ -4,6 +4,7 @@ class ApiException implements Exception {
 
   ApiException([this._message]);
 
+  @override
   String toString() {
     return _message;
   }
